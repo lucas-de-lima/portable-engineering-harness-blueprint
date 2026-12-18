@@ -1,5 +1,16 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Blueprint evolved with OTLP protobuf and reusable target-runner contracts
+
+- Updated `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md` (`Phoenix role`) to specify `otlp-http-proto` (`application/x-protobuf`) for `/v1/traces` export via a reusable Harness helper with redacted local fallback (resolving the `HTTP 415` JSON rejection observed in pilot runs).
+- Updated `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` (`Runner deterministic`) to require a reusable, stack-agnostic target-runner helper/template parameterized by approved project commands.
+- Updated `MEMORY.md` and `PACKAGE_MANIFEST.json` before propagating these refinements to `portable-engineering-harness`.
+
+## 2026-12-18 — Root entrypoint and daily delivery protocol promoted from Round 2 pilot
+
+- Unassisted Round 2 target-project test revealed that omitting a root-level `AGENTS.md` pointer and a daily delivery protocol in `.harness/AGENTS.md` caused a fresh session to bypass the Harness entirely.
+- Updated `04_AI_FIRST_ONBOARDING.md` (Pass 6), `MEMORY.md`, and `portable-engineering-harness` (`docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, `scripts/test-h2-02-bootstrap.mjs`) to require a thin root `AGENTS.md` pointing to `.harness/AGENTS.md` and an explicit Daily Delivery Protocol before `onboarding_status: completed`.
+
 ## 2026-12-18 — Target-installation isolation rule reinforced
 
 - Recorded explicit bidirectional isolation in `AGENTS.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: agents operating in the blueprint or `harness_source` may inspect target `.harness/` installations in **read-only mode** for compliance auditing and gap discovery, but must never directly modify or interfere with files inside any target or experimentation project unless concrete evidence, valid justification, and explicit owner authorization are provided.

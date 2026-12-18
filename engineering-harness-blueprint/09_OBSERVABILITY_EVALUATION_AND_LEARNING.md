@@ -55,6 +55,8 @@ Do not store raw prompt/response payloads by default. If content capture is expl
 
 Phoenix may be configured as an optional local or hosted UI/analysis backend for traces, datasets and experiments. It is not required for the core pipeline. The harness must still operate and produce a local run report if Phoenix is unavailable.
 
+When exporting traces to a local Phoenix OTLP/HTTP collector (`/v1/traces`), use **`otlp-http-proto` (`Content-Type: application/x-protobuf`)** rather than `application/json` (which Phoenix rejects with HTTP `415`), and expose a reusable exporter helper from the Harness rather than requiring each target project to hand-roll OTLP serialization. When export fails or is unconfigured, persist redacted local fallback trace and export-result artifacts indexed in the run's `evidence-index.json`.
+
 Do not run Phoenix and Harness² as two mandatory competing optimization engines. Use Phoenix for inspection/analysis and Harness²-inspired methods for controlled harness refinement unless a clear division is documented.
 
 ## 4. Evaluation model

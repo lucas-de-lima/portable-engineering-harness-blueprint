@@ -116,6 +116,8 @@ The agent must:
 - Validate schemas/configuration.
 - Confirm `.gitignore` exists and actually ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts) before marking onboarding `completed`.
 - Confirm `project-manifest.yaml` and other committed `.harness/` files contain no machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
+- Confirm at least one **thin root-level native entrypoint** (such as `AGENTS.md` at the repository root, plus executor-native pointers like `.agents/rules/` or `CLAUDE.md` when applicable) exists and points to `.harness/AGENTS.md` before marking `onboarding_status: completed`.
+- Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate): on every post-onboarding task, read canonical `.harness/` context, define Spec/acceptance criteria, apply TDD (Red → Green), delegate independent review without write scope, execute the deterministic local runner, record telemetry/fallback, and update `.harness/MEMORY.md` / `.harness/LOG.md`.
 - Confirm native agent entrypoints point to the right instructions.
 - Run harmless self-checks or a small representative discovery/verification action.
 - Report created/modified files, detected project facts, evidence, assumptions, missing integrations, user decisions required, and how to run the pipeline.

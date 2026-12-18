@@ -104,6 +104,13 @@
   1. Explicitly verify `.gitignore` exists and ignores `.harness/runs/` and `.harness-local/` before marking `onboarding_status: completed`.
   2. Do not leave machine-specific absolute host paths in committed `.harness/project-manifest.yaml` when `.harness/blueprint/providers.snapshot.json` is present.
   3. Owner-approved `CONFIRMED` baselines must be promoted into canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, `decisions/`), not only into auxiliary `ai-memory`.
+- Unassisted Round 2 pilot test (2026-12-18) exposed why a fresh session bypassed `.harness/` and fell back to direct vibe coding:
+  1. No thin root-level `AGENTS.md` (or `.agents/rules/` / `CLAUDE.md`) existed at the target repository root, so fresh sessions never auto-loaded `.harness/AGENTS.md`.
+  2. `.harness/AGENTS.md` only covered onboarding/isolation and lacked a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate).
+  - Updated `04_AI_FIRST_ONBOARDING.md` and `portable-engineering-harness` (`docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`) to make both mandatory before `onboarding_status: completed`.
+- Round 1–3 consolidated pilot refinement (2026-12-18):
+  - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
+  - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
 ## Current session handoff checkpoint — 2026-12-18
 

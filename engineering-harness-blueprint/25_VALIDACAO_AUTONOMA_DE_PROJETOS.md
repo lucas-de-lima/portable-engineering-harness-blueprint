@@ -87,6 +87,12 @@ O runner local deve:
 O runner coleta fatos. O agente interpreta resultados e separa fatos observados
 de hipoteses.
 
+O Harness deve fornecer um helper/template reutilizavel e agnostico de stack
+para o runner local (parametrizado pelos comandos aprovados do projeto), evitando
+que cada projeto-alvo reescreva do zero a geracao de `run_id`, metadados
+Git/toolchain, indice SHA-256, `checkpoint`/`handoff` e exportacao OTLP
+(`otlp-http-proto`) com fallback local.
+
 ## 6. Evidencias persistentes
 
 Cada execucao gera no alvo:
