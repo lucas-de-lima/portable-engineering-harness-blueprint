@@ -9,5 +9,5 @@ release_version: "0.2.0"
 active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
 active_work_item: null
 next_required_work_item: null
-next_required_work: Maintain the 0.2.0 release and complete evidence-backed live provider verification; no H9/H10 work exists.
-status_updated_at: "2026-11-21T21:25:36-03:00"
+next_required_work: Maintain the 0.2.0 release, validate fresh target-project installation with updated onboarding/OTLP/target-runner safeguards, and complete remaining live provider checks (codegraph on PATH, OmniRoute upstream model smoke); no H9/H10 work exists.
+status_updated_at: "2026-12-18T01:34:00-03:00"

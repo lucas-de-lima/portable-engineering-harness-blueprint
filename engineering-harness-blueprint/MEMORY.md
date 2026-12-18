@@ -114,6 +114,6 @@
 
 ## Current session handoff checkpoint — 2026-12-18
 
-- **Blueprint repo:** `https://github.com/lucas-de-lima/portable-engineering-harness-blueprint` (up to date with pilot refinements).
-- **Executable Harness repo:** `https://github.com/lucas-de-lima/portable-engineering-harness` (`0.2.0`, commit `b99c88a`, 26/26 scripts passing, 11/11 providers in `config/providers.v1.json` verified including global `codegraph` 1.6.7, `graphify` 0.9.115, `omniroute`, `ai-memory` 3.7.5 + Antigravity MCP/hooks, `matt-pocock` + `ecc`, `spec-kit`, `anthropic-publications`, `opentelemetry` + `phoenix`, and `harness2` in isolated Python 3.12 Docker).
-- **Next step:** Continue isolated target-project validation (approve target profile, run deterministic local runner with persisted run artifacts, verify `ai-memory` MCP write/query, verify `codegraph --version`, and probe `OmniRoute` `/api/health`).
+- **Blueprint repo:** `https://github.com/lucas-de-lima/portable-engineering-harness-blueprint` (synced with pilot Rounds 1–3, read-only target audit rule, and OTLP/target-runner refinements).
+- **Executable Harness repo:** `https://github.com/lucas-de-lima/portable-engineering-harness` (`0.2.0`, commit `41ad446`, 27/27 scripts passing, live Phoenix `otlp-http-proto` verified at `HTTP 200`, schema-aligned `target-runner.mjs` and hardened `AI_FIRST_BOOTSTRAP.md`).
+- **Next step:** Install the updated Harness into a fresh target project in a new session and run unassisted E2E validation to verify zero recurrence of pilot gaps (`.gitignore`, root `AGENTS.md` + Daily Delivery Protocol, portable manifest refs, canonical `CONFIRMED` baseline, and live Phoenix OTLP export).
