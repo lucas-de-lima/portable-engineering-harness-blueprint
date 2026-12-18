@@ -43,7 +43,7 @@ Supplementary article: https://dev.to/arshtechpro/codegraph-stop-your-ai-agent-f
 
 **Contribution:** current repository describes a local-first graph of code symbols and relationships, exposed through MCP/CLI/library for supported agents. It is paired with Graphify in Lucas's target design.
 
-**Apply:** use the article as a reference when evaluating structural knowledge solutions and graph-query UX.
+**Apply:** install the CodeGraph CLI globally on `PATH` (do not rely on `npx` temporary caches) and verify its version/smoke behavior before onboarding target projects; use the article as a reference when evaluating structural knowledge solutions and graph-query UX.
 
 **Caveat:** repository claims and release support change. Recheck version, license, install chain, telemetry, platform support, index freshness, Windows/WSL2 limitations, and adapter behavior before adoption. Do not rely on secondary articles for compatibility.
 

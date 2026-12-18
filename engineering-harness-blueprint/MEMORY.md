@@ -99,3 +99,4 @@
   1. Target `.harness/blueprint/` should carry a self-contained `providers.snapshot.json` for cross-machine portability instead of relying solely on an absolute host path.
   2. Provider entries should document explicit invocation/health-probe commands (e.g., `npx` fallback or loopback health endpoint) so target agents do not guess when tools are outside `PATH`.
   3. Clarified `pending` onboarding persistence: `OBSERVED` discovery facts go to `LOG.md`, while architecture/profile baselines become `CONFIRMED` in `MEMORY.md` only after owner approval.
+- Pilot verification also caught that a core structural CLI (`CodeGraph`) was missing from `PATH` despite earlier smoke status; updated `05_COMPONENT_INTEGRATION_CATALOG.md` to require global `PATH` installation (no `npx` temporary cache) and live version verification before target onboarding.

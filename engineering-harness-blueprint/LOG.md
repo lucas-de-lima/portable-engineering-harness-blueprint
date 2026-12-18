@@ -6,6 +6,7 @@
   - Self-contained `providers.snapshot.json` inside `.harness/blueprint/` for host-independent portability.
   - Explicit invocation/health-probe hints for configured providers.
   - Clear separation between `OBSERVED` discovery notes in `LOG.md` during `pending` onboarding and `CONFIRMED` baselines in `MEMORY.md` after owner approval.
+  - Updated `05_COMPONENT_INTEGRATION_CATALOG.md` to require global `PATH` installation (no `npx` temporary cache) and live version verification for core structural CLI providers such as CodeGraph.
 
 ## 2026-11-21 — Stack-agnostic autonomous project validation corrected
 
