@@ -1,5 +1,9 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Session handoff checkpoint
+
+- Recorded current handoff state in `MEMORY.md`: Blueprint and Harness `0.2.0` (`b99c88a`) are synced on GitHub with all 11 providers verified and pilot refinements applied; next step is continuing isolated target-project validation (deterministic runner, `ai-memory` MCP round-trip, `codegraph` on `PATH`, and `OmniRoute` health check).
+
 ## 2026-12-18 — Target onboarding pilot refinements
 
 - Generalized three findings from the first isolated target-onboarding run into `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `MEMORY.md` (without target-specific identifiers):

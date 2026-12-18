@@ -100,3 +100,9 @@
   2. Provider entries should document explicit invocation/health-probe commands (e.g., `npx` fallback or loopback health endpoint) so target agents do not guess when tools are outside `PATH`.
   3. Clarified `pending` onboarding persistence: `OBSERVED` discovery facts go to `LOG.md`, while architecture/profile baselines become `CONFIRMED` in `MEMORY.md` only after owner approval.
 - Pilot verification also caught that a core structural CLI (`CodeGraph`) was missing from `PATH` despite earlier smoke status; updated `05_COMPONENT_INTEGRATION_CATALOG.md` to require global `PATH` installation (no `npx` temporary cache) and live version verification before target onboarding.
+
+## Current session handoff checkpoint — 2026-12-18
+
+- **Blueprint repo:** `https://github.com/lucas-de-lima/portable-engineering-harness-blueprint` (up to date with pilot refinements).
+- **Executable Harness repo:** `https://github.com/lucas-de-lima/portable-engineering-harness` (`0.2.0`, commit `b99c88a`, 26/26 scripts passing, 11/11 providers in `config/providers.v1.json` verified including global `codegraph` 1.6.7, `graphify` 0.9.115, `omniroute`, `ai-memory` 3.7.5 + Antigravity MCP/hooks, `matt-pocock` + `ecc`, `spec-kit`, `anthropic-publications`, `opentelemetry` + `phoenix`, and `harness2` in isolated Python 3.12 Docker).
+- **Next step:** Continue isolated target-project validation (approve target profile, run deterministic local runner with persisted run artifacts, verify `ai-memory` MCP write/query, verify `codegraph --version`, and probe `OmniRoute` `/api/health`).
