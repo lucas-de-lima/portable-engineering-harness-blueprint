@@ -91,3 +91,11 @@
   reconciliation, deterministic runners, persistent run evidence, result
   classification, independent review and terminal states. Platform-specific
   procedures belong only in target-local runners and adapters.
+
+## Target onboarding pilot refinement — 2026-12-18
+
+- Verified in a live isolated target-onboarding run that progressive AI-first discovery, epistemic tagging (`OBSERVED`/`UNKNOWN`), proportional structural-tool restraint, and `ai-memory` MCP/hooks operate as designed.
+- Generalized three upstream improvements into `04_AI_FIRST_ONBOARDING.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` (without target-specific data):
+  1. Target `.harness/blueprint/` should carry a self-contained `providers.snapshot.json` for cross-machine portability instead of relying solely on an absolute host path.
+  2. Provider entries should document explicit invocation/health-probe commands (e.g., `npx` fallback or loopback health endpoint) so target agents do not guess when tools are outside `PATH`.
+  3. Clarified `pending` onboarding persistence: `OBSERVED` discovery facts go to `LOG.md`, while architecture/profile baselines become `CONFIRMED` in `MEMORY.md` only after owner approval.

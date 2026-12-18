@@ -1,5 +1,12 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Target onboarding pilot refinements
+
+- Generalized three findings from the first isolated target-onboarding run into `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `MEMORY.md` (without target-specific identifiers):
+  - Self-contained `providers.snapshot.json` inside `.harness/blueprint/` for host-independent portability.
+  - Explicit invocation/health-probe hints for configured providers.
+  - Clear separation between `OBSERVED` discovery notes in `LOG.md` during `pending` onboarding and `CONFIRMED` baselines in `MEMORY.md` after owner approval.
+
 ## 2026-11-21 — Stack-agnostic autonomous project validation corrected
 
 - Replaced the former platform-specific legacy procedure with

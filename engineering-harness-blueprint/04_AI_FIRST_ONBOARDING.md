@@ -92,7 +92,7 @@ Use AI reasoning and selected skills to identify project vocabulary, design prin
 - `CONVENTIONS.md` — coding/testing practices discovered.
 - `decisions/` — only confirmed durable decisions, not speculative notes.
 
-Do not invent ADRs or claim a particular architecture solely from folder names.
+Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile and architecture baselines are promoted to `CONFIRMED` in `MEMORY.md` and `decisions/` only after explicit owner approval.
 
 ### Pass 5 — integration and configuration
 
