@@ -92,7 +92,7 @@ Use AI reasoning and selected skills to identify project vocabulary, design prin
 - `CONVENTIONS.md` — coding/testing practices discovered.
 - `decisions/` — only confirmed durable decisions, not speculative notes.
 
-Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile and architecture baselines are promoted to `CONFIRMED` in `MEMORY.md` and `decisions/` only after explicit owner approval.
+Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile and architecture baselines are promoted to `CONFIRMED` in canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, and `decisions/`) only after explicit owner approval; writing to auxiliary memory (`ai-memory`) does not replace updating these canonical local files.
 
 ### Pass 5 — integration and configuration
 
@@ -114,7 +114,8 @@ The agent must:
 
 - Read back generated files.
 - Validate schemas/configuration.
-- Confirm ignored runtime paths are actually ignored.
+- Confirm `.gitignore` exists and actually ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts) before marking onboarding `completed`.
+- Confirm `project-manifest.yaml` and other committed `.harness/` files contain no machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
 - Confirm native agent entrypoints point to the right instructions.
 - Run harmless self-checks or a small representative discovery/verification action.
 - Report created/modified files, detected project facts, evidence, assumptions, missing integrations, user decisions required, and how to run the pipeline.

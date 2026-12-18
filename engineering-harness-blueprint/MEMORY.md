@@ -100,6 +100,10 @@
   2. Provider entries should document explicit invocation/health-probe commands (e.g., `npx` fallback or loopback health endpoint) so target agents do not guess when tools are outside `PATH`.
   3. Clarified `pending` onboarding persistence: `OBSERVED` discovery facts go to `LOG.md`, while architecture/profile baselines become `CONFIRMED` in `MEMORY.md` only after owner approval.
 - Pilot verification also caught that a core structural CLI (`CodeGraph`) was missing from `PATH` despite earlier smoke status; updated `05_COMPONENT_INTEGRATION_CATALOG.md` to require global `PATH` installation (no `npx` temporary cache) and live version verification before target onboarding.
+- Follow-up read-only pilot audit (2026-12-18) identified three additional onboarding safeguards, now generalized in `04_AI_FIRST_ONBOARDING.md` and fixed in `portable-engineering-harness` (`docs/bootstrap/AI_FIRST_BOOTSTRAP.md` and `src/application/ai-first-bootstrap.mjs`):
+  1. Explicitly verify `.gitignore` exists and ignores `.harness/runs/` and `.harness-local/` before marking `onboarding_status: completed`.
+  2. Do not leave machine-specific absolute host paths in committed `.harness/project-manifest.yaml` when `.harness/blueprint/providers.snapshot.json` is present.
+  3. Owner-approved `CONFIRMED` baselines must be promoted into canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, `decisions/`), not only into auxiliary `ai-memory`.
 
 ## Current session handoff checkpoint — 2026-12-18
 

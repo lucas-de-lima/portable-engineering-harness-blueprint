@@ -1,5 +1,16 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Target-installation isolation rule reinforced
+
+- Recorded explicit bidirectional isolation in `AGENTS.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: agents operating in the blueprint or `harness_source` may inspect target `.harness/` installations in **read-only mode** for compliance auditing and gap discovery, but must never directly modify or interfere with files inside any target or experimentation project unless concrete evidence, valid justification, and explicit owner authorization are provided.
+
+## 2026-12-18 — Pilot onboarding safeguards promoted to blueprint and portable Harness
+
+- Generalized three findings from read-only pilot auditing into `04_AI_FIRST_ONBOARDING.md` and `MEMORY.md`, and applied matching fixes in `portable-engineering-harness` (`docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, `src/application/ai-first-bootstrap.mjs`, and `scripts/test-h2-02-bootstrap.mjs`):
+  - Require `.gitignore` existence and coverage of `.harness/runs/` and `.harness-local/` before `onboarding_status: completed`.
+  - Prohibit machine-specific absolute host paths in committed `.harness/project-manifest.yaml` (prefer `.harness/blueprint/providers.snapshot.json` and portable refs).
+  - Require promoting owner-approved `CONFIRMED` baselines to canonical local `.harness/` artifacts, not only auxiliary `ai-memory`.
+
 ## 2026-12-18 — Session handoff checkpoint
 
 - Recorded current handoff state in `MEMORY.md`: Blueprint and Harness `0.2.0` (`b99c88a`) are synced on GitHub with all 11 providers verified and pilot refinements applied; next step is continuing isolated target-project validation (deterministic runner, `ai-memory` MCP round-trip, `codegraph` on `PATH`, and `OmniRoute` health check).

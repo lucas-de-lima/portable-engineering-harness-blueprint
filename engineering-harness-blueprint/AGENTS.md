@@ -32,6 +32,7 @@ This directory is the specification package for the Portable Engineering Harness
 - Before installing an upstream component, verify its official source, pinned version, license, platform support, data handling, installation side effects, and removal path.
 - When changing this specification package, update `PACKAGE_MANIFEST.json` and verify the recorded file sizes and SHA-256 hashes.
 - Do not infer that production deployment or an irreversible external action is in scope.
+- **Target-installation isolation (read-only audit permitted; write prohibited):** Agents operating in this blueprint or in `harness_source` may **inspect target/experimentation project `.harness/` installations in read-only mode** to audit compliance and identify blueprint/harness gaps, but must **never** directly modify, edit, or interfere with files inside any target project. Only the target project's own agent operates and writes to its installed instance; any write exception requires concrete evidence, a valid justification, and explicit owner authorization.
 
 ## Inviolable memory persistence rule
 

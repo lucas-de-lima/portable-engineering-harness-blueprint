@@ -42,6 +42,15 @@ Ela nao pode alterar diretamente:
 Promover uma evidencia ou padrao ao blueprint oficial exige generalizacao,
 remocao de dados/nomes/paths, fixture sintetica, revisao e aprovacao.
 
+Da mesma forma, agentes operando no blueprint oficial ou no repositorio central
+`portable-engineering-harness` podem realizar **auditoria em modo leitura** nas
+instalacoes `.harness/` de projetos-alvo ou de experimentacao para validar
+conformidade e identificar melhorias no blueprint/Harness, mas **nunca** devem
+modificar, editar ou interferir diretamente nos arquivos de um projeto-alvo.
+Apenas o agente proprio do projeto-alvo opera e grava em sua instancia; qualquer
+excecao de escrita exige evidencia concreta, justificativa valida e autorizacao
+explicita do dono.
+
 ## 4. Descoberta de ferramentas
 
 O agente nao assume uma stack ou runner.
