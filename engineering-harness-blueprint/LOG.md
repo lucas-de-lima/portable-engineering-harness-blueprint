@@ -1,5 +1,33 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-18 — Gatekeeper E2E validation checkpoint & "Gap da Passividade" (Challenger posture) logged for next session
+
+- **Gatekeeper E2E validation (`US-01`):** Verified two-phase installation/onboarding separation, Master + specialist pillar delegation with curated `SKILL.md` reading (`tdd/SKILL.md`, `code-review/SKILL.md`), TDD Red → Green, read-only independent review, `target-runner.mjs` recovery from Windows `-race` failure, live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence.
+- **New finding ("Gap da Passividade"):** Lucas observed that Master and specialists accepted `Go 1.23` from old docs without questioning `go1.27.2` installed locally or asking about modernization/refactoring intent.
+- **Verdict recorded (pending implementation in next session):** Add "challenger" intelligence to strategic specialists (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`), add `grill-me` to `engineering-specialist`, and require a specialist-backed Critical Challenges / Risks / Modernization check before `CONFIRMED` — with Lucas's nuance: do not accept old versions/legacy stacks passively *unless* the operator explicitly stated from the outset to preserve them, and still confirm with the operator.
+- **Next session resume point:** Implement this fix in Blueprint (`04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`), propagate to `portable-engineering-harness`, and sync `gatekeeper/.harness/` before `US-02`.
+
+## 2026-12-18 — Mandatory specialist skill loading per roleId
+
+- Screenshot audit of target subagent traces showed `architecture-specialist` read its curated `SKILL.md` files, whereas `engineering-specialist` and `backlog-specialist` acted from prompt instructions alone without reading their `SKILL.md` files.
+- Updated `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md` to make passing and reading mapped `SKILL.md` files non-negotiable for every specialist delegation.
+- Enriched `portable-engineering-harness/config/skills-registry.v1.json` with exact `role_ids` and `config/roles-catalog.v1.json` with explicit `curated_skills` paths per `roleId`.
+- Updated `MEMORY.md`, `BLUEPRINT_STATUS.yaml`, `PACKAGE_MANIFEST.json`, and (with owner permission) `gatekeeper/.harness/` (`roles-catalog.json`, `skills-registry.v1.json`, `AGENTS.md`, `blueprint/`).
+
+## 2026-12-18 — Pillar orchestration, curated skills payload, and onboarding Turn-1 safeguards
+
+- Target-project validation audit exposed four gaps in Turn-1 onboarding: ignoring `providers.snapshot.json`, skipping `ai-memory`, bundling onboarding with `US-01`, and generalist "agentic vibe coding" without delegating to specialist pillars (`role-registry.mjs`) or curated skills (`skills-registry.v1.json`).
+- Updated `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md` to enforce Master-to-specialist delegation with curated skills, explicit reporting of all providers (including deferred justifications), `ai-memory` lookup in Pass 1, and strict separation between onboarding completion and backlog execution.
+- Exported `portable-engineering-harness/config/roles-catalog.v1.json` (9 roles) and verified all 17 curated `SKILL.md` files for inclusion in target `.harness/roles/` and `.harness/skills/`.
+- Updated `MEMORY.md`, `BLUEPRINT_STATUS.yaml`, and `PACKAGE_MANIFEST.json`.
+
+## 2026-12-18 — Two-phase boundary: Physical Installation (Phase A) vs. AI-First Onboarding (Phase B)
+
+- Updated `AGENTS.md`, `04_AI_FIRST_ONBOARDING.md`, and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` (plus `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md`) to explicitly separate:
+  - **Phase A (Physical Harness Installation)**: owner-authorized copy/vendor of the portable Harness payload (`AGENTS.md` root pointer, `.gitignore`, `.harness/` with `onboarding_status: pending`, `blueprint/`, reusable runtime helpers/schemas) into a target repo without performing target discovery or writing `PROFILE.md`/`ARCHITECTURE.md`.
+  - **Phase B (AI-First Onboarding & Operation)**: progressive discovery (Passes 0–6), stack runner specialization, and target operation performed exclusively by the target project's own agent session.
+- Updated `MEMORY.md`, `BLUEPRINT_STATUS.yaml`, and `PACKAGE_MANIFEST.json`.
+
 ## 2026-12-18 — Blueprint evolved with OTLP protobuf and reusable target-runner contracts
 
 - Updated `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md` (`Phoenix role`) to specify `otlp-http-proto` (`application/x-protobuf`) for `/v1/traces` export via a reusable Harness helper with redacted local fallback (resolving the `HTTP 415` JSON rejection observed in pilot runs).
@@ -270,3 +298,16 @@
 - Repeated promotion persistence is idempotent; only review-required can
   become promoted or rejected, and terminal states cannot regress.
 - The focused H3-10 test passed. H4-01 is the next required item.
+
+## 2026-12-22 — `challenger-specialist` & clean-session US-04 validation checkpoint
+
+- Recorded canonical propagation rule: **Blueprint → `portable-engineering-harness` → target `.harness/`** (surgical sync when small & owner-approved; delete + reinstall Phase A from `portable-engineering-harness` when medium/large).
+- Implemented **Option C (Hybrid):** dedicated `challenger-specialist` (`cross_cutting`, `read_only`) with curated skills `grill-me`, `grill-with-docs`, `change-impact`, `agent-security-hardening`, invoked at the end of each pillar (or via `challenge_pending` mechanical routing by Master when nested delegation is unsupported).
+- Verified clean-session `US-04` (Login & JWT Auth) in `M:\Projetos\gatekeeper` with a 1-line prompt (zero babysitting):
+  - `backlog-specialist` → `AC-01..AC-08`
+  - `engineering-specialist` → read all 7 skills (incl. `grill-me`), emitted `challenge_pending`
+  - `challenger-specialist` (separate read-only subagent) → read all 4 skills, returned `PROCEED` with security guardrails (`JWT_SECRET` ≥ 32B, `JWT_TTL > 0`, `WithValidMethods(HS256)`, `http.MaxBytesReader`, dummy bcrypt, log redaction)
+  - `development-specialist` → TDD Red→Green across 8 packages
+  - `review-specialist` (read-only) → `approved`, 0 blocking findings
+  - `node .harness/runner.mjs` (`run-2026-12-23T01-36-41-747Z`, `completed`) + `MEMORY.md`/`LOG.md` updated.
+- Moved `ai-memory` `ValAgentBridge`/GABS rule out of global cross-project `scope: "profile"` and pinned it inside `default/lucas-de-lima-mods-valheim-oficina`.

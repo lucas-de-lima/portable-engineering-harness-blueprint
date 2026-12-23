@@ -20,6 +20,18 @@ The intended user experience is conversational:
 
 The user should not need to manually edit a dozen files or run a suite of opaque commands.
 
+### Two-phase boundary: Physical Installation vs. AI-First Onboarding
+
+To prevent role confusion across sessions, separate two distinct moments:
+
+- **Phase A — Physical Harness Installation (Copy/Vendor of the portable payload):**
+  - Triggered when the owner asks to install the Portable Engineering Harness into a target repository (including from a `blueprint_package` or `harness_source` session).
+  - Copies **only** the portable, stack-agnostic Harness payload from `portable-engineering-harness` into `<target>/.harness/` (including `AGENTS.md`, `project-manifest.yaml` with `onboarding_status: pending` and `work_mode: onboarding`, `MEMORY.md`, `LOG.md`, `blueprint/` with `providers.snapshot.json`, and reusable runtime helpers/schemas), plus a thin root `AGENTS.md` pointer and `.gitignore` exclusions for `.harness/runs/` and `.harness-local/`.
+  - **Does NOT** copy `harness_source` build artifacts (`.git`, `harness-build.yaml`, `build/`, internal `scripts/test-h*`), **does NOT** run target discovery or probe target language toolchains, and **does NOT** create `PROFILE.md`, `ARCHITECTURE.md`, or stack-specific runners.
+- **Phase B — AI-First Onboarding (Passes 0–6 below):**
+  - Performed **exclusively** by the AI agent inside a session opened directly in the target repository.
+  - Reads `.harness/AGENTS.md` and `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, runs progressive discovery (Passes 0–6), proposes `PROFILE.md` / `ARCHITECTURE.md`, adapts the stack-specific `.harness/runner.mjs`, validates Pass 6, and promotes `onboarding_status: completed`.
+
 ## 3. Bootstrap entrypoint
 
 Provide one concise, executor-neutral bootstrap instruction file/skill that tells the agent:
@@ -52,6 +64,8 @@ Use native agent tools first:
 - Inspect Git metadata and status.
 - Identify likely manifests (package files, build files, project files, dependency manifests, lockfiles, CI workflows).
 - Detect existing `.harness/`, `.agents/`, `.claude/`, `AGENTS.md`, and other relevant configuration.
+- Read `.harness/blueprint/providers.snapshot.json`, `.harness/roles/roles-catalog.json`, and `.harness/skills/skills-registry.v1.json` (when present) so provider capabilities, specialist pillars, and curated skills are loaded before making proposals.
+- Query `ai-memory` (when configured/available) for prior project context or decisions, and explicitly report if no prior entries exist or if `ai-memory` is unavailable.
 
 Do not read every source file.
 
@@ -73,7 +87,7 @@ Run commands only when safe and useful. Do not execute application code or insta
 
 ### Pass 3 — structural intelligence
 
-Decide whether a structural knowledge provider is useful. If yes:
+Decide whether a structural knowledge provider is useful (`CodeGraph`, `Graphify`). **Always report this decision explicitly to the operator** — if deferred or skipped (for example, an empty/greenfield repository with no source code yet), state the exact reason why instead of silently omitting it. If yes:
 
 - Explain why graph construction will help this project.
 - Use the selected provider (Graphify or an alternative) through a narrow adapter.
@@ -82,9 +96,26 @@ Decide whether a structural knowledge provider is useful. If yes:
 - Store generated indexes/caches outside Git unless a specific project policy says otherwise.
 - Do not treat inferred edges as facts.
 
-### Pass 4 — domain and workflow discovery
+### Pass 4 — domain and workflow discovery (Master + Specialist Pillars + Curated Skills)
 
-Use AI reasoning and selected skills to identify project vocabulary, design principles, conventions, and decision history. Use a grilling/interview skill only for material gaps. Generate or update:
+Do **not** perform "agentic vibe coding" where a single generalist agent invents architecture, library choices, or backlog plans on its own. The main session agent acts as the **Master** (`master`) and delegates analysis/proposals across the four pillars to real specialist subagents equipped with the curated skills in `.harness/skills/` (when the runtime supports subagents; otherwise declare the runtime limitation explicitly):
+
+- **Non-negotiable skill-loading rule:** Every role in `.harness/roles/roles-catalog.json` explicitly lists its `curated_skills` (`skill_id` and `.harness/skills/curated/<skill_id>/SKILL.md` path). Every Master delegation MUST include those exact `SKILL.md` paths in the subagent's prompt/system prompt, and every specialist subagent MUST read its assigned `SKILL.md` files before producing its output (never act on role-name prompting alone).
+
+- `architecture-specialist` (with `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `api-design`, `architecture-decision-records`, `brownfield-retrospective`) for architectural constraints, alternatives, and **challenger review** of outdated patterns/decisions;
+- `engineering-specialist` (with `codebase-design`, `improve-codebase-architecture`, `agent-security-hardening`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `grill-me`) for stack/library/tooling compatibility and **challenger review** of doc vs. installed runtime vs. state of the art;
+- `backlog-specialist` (with `grill-with-docs`, `to-spec`) for scope decomposition, acceptance criteria, and **challenger review** of assumptions and missing edge cases.
+
+### Constructive-challenge gate (`challenger-specialist`, end-of-pillar before handoff)
+
+A dedicated **`challenger-specialist`** (`cross_cutting`, `read_only`) provides fresh, adversarial context without confirmation bias. Its curated skills are `grill-me`, `grill-with-docs`, `change-impact`, and `agent-security-hardening` (all already in the curated `matt-pocock` / `ecc` registry).
+
+- **Triggered at the end of each pillar (not by the Master judging technical merit):** Before a pillar specialist (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, or `review-specialist`) hands its consolidated proposal to the Master, it invokes `challenger-specialist` to critique the proposal across docs, current code, locally installed runtimes/tooling, and current industry best practices.
+- **Runtime fallback for non-nested hosts:** If the host runtime does not allow specialist subagents to spawn nested subagents, the pillar specialist emits `challenge_pending` in its output contract and the Master **mechanically routes** that package to `challenger-specialist` without evaluating its technical merit or acting as the Challenger itself.
+- **Mature handoff to the Master:** The Master receives `initial_proposal → challenger_critique → adjusted_proposal_or_open_tradeoffs`, and synthesizes a **"Critical Challenges / Risks / Modernization"** section before promoting any baseline to `CONFIRMED`.
+- **Operator-intent nuance:** Do **not** passively accept outdated versions, legacy stacks, or old documentation choices as absolute truth — **unless** the operator explicitly stated from the outset to preserve them (e.g., keep a legacy version or avoid refactoring); even then, confirm with the operator whether that constraint still holds. Raising a challenge never authorizes editing code or upgrading dependencies without explicit operator approval.
+
+Generate or update:
 
 - `PROFILE.md` — project summary and observed stack.
 - `ARCHITECTURE.md` — architecture evidence and known uncertainties.
@@ -96,7 +127,7 @@ Do not invent ADRs or claim a particular architecture solely from folder names. 
 
 ### Pass 5 — integration and configuration
 
-Configure only what is useful and supported:
+Report the observed/configured state of **every** declared provider in `.harness/blueprint/providers.snapshot.json` (`ai-memory`, `codegraph`, `graphify`, `opentelemetry`/`phoenix`, `omniroute`, `ecc`, `matt-pocock`, etc.), explicitly explaining any deferred or unconfigured item and why. Configure only what is useful and supported:
 
 - Native agent adapter and instruction pointer.
 - Selected skills and workflow catalog.
@@ -117,7 +148,8 @@ The agent must:
 - Confirm `.gitignore` exists and actually ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts) before marking onboarding `completed`.
 - Confirm `project-manifest.yaml` and other committed `.harness/` files contain no machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
 - Confirm at least one **thin root-level native entrypoint** (such as `AGENTS.md` at the repository root, plus executor-native pointers like `.agents/rules/` or `CLAUDE.md` when applicable) exists and points to `.harness/AGENTS.md` before marking `onboarding_status: completed`.
-- Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate): on every post-onboarding task, read canonical `.harness/` context, define Spec/acceptance criteria, apply TDD (Red → Green), delegate independent review without write scope, execute the deterministic local runner, record telemetry/fallback, and update `.harness/MEMORY.md` / `.harness/LOG.md`.
+- Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate): on every post-onboarding task, read canonical `.harness/` context, define Spec/acceptance criteria, run **`challenger-specialist`** (`read_only`, with `grill-me`, `grill-with-docs`, `change-impact`, `agent-security-hardening`) at the end of each planning/assessment pillar (or via `challenge_pending` mechanical routing by Master when nested delegation is unsupported), apply TDD (Red → Green), delegate independent review without write scope, execute the deterministic local runner, record telemetry/fallback, and update `.harness/MEMORY.md` / `.harness/LOG.md`.
+- Complete and validate onboarding (`onboarding_status: completed`, `work_mode: ready`) **separately before** executing any backlog implementation story (such as `US-01`); never bundle onboarding completion and backlog implementation into a single unconfirmed batch.
 - Confirm native agent entrypoints point to the right instructions.
 - Run harmless self-checks or a small representative discovery/verification action.
 - Report created/modified files, detected project facts, evidence, assumptions, missing integrations, user decisions required, and how to run the pipeline.
@@ -185,7 +217,7 @@ Onboarding must not:
 - Rewrite existing documentation wholesale.
 - Modify CI/CD without an explicit project need and approval.
 
-It should first document what exists and identify optional opportunities separately.
+It should first document what exists and identify optional opportunities separately. **Counterweight (non-passive posture):** not altering anything during onboarding does *not* mean accepting outdated versions, legacy stacks, or old documentation choices passively as absolute truth. Unless the operator explicitly stated from the outset to preserve them, specialists must flag discrepancies (e.g., docs vs. installed runtime vs. current best practices) and confirm with the operator before locking `CONFIRMED`.
 
 ## 8. Existing and empty repositories
 

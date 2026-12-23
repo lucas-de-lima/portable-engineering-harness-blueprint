@@ -19,10 +19,33 @@ A nova sessao abre o repositorio-alvo como workspace primario e le:
 4. `.harness/MEMORY.md`
 5. `.harness/LOG.md`
 6. `.harness/blueprint/` (incluindo `providers.snapshot.json` local para portabilidade sem depender de path absoluto externo)
-7. arquivos canonicos da stack do projeto
+7. `.harness/roles/` e `.harness/skills/` (catalogo dos 9 papeis especialistas por pilar e skills curadas)
+8. consultar `ai-memory` (quando disponivel) por contexto previo do projeto
+9. arquivos canonicos da stack do projeto
 
 Antes de executar, confirme Git root, remote, branch, estado do worktree,
 `workspace_kind=managed_target`, work mode e versao pinned do Harness.
+Reportar explicitamente ao operador o estado de cada provedor/etapa (inclusive
+quando adiado por falta de insumos, explicando o porquê), atuar como **Master**
+delegando aos especialistas por pilar com suas skills curadas (nunca "vibe coding
+agentico" generalista — toda delegacao deve passar os paths exatos das
+`SKILL.md` mapeadas ao `roleId` em `.harness/roles/roles-catalog.json`, e o
+subagente deve ler suas `SKILL.md` antes de responder), e concluir
+`onboarding_status: completed` **antes** de iniciar qualquer entrega de backlog.
+
+Antes de travar qualquer baseline como `CONFIRMED`, cada pilar aciona o
+**`challenger-specialist`** (`cross_cutting`, `read_only`, com `grill-me`,
+`grill-with-docs`, `change-impact` e `agent-security-hardening`) **ao final da
+propria etapa**, antes de entregar ao Master (se o host nao permitir delegacao
+aninhada, o pilar marca `challenge_pending` e o Master apenas roteia
+mecanicamente sem julgar o merito). O Master recebe o pacote maduro
+(`proposta inicial -> critica do Challenger -> proposta ajustada / trade-offs`)
+e sintetiza a secao **"Critical Challenges / Risks / Modernization"** sem
+alterar codigo ou dependencias sem aprovacao. Nao aceitar passivamente versoes
+antigas, stacks legadas ou escolhas de doc antigo como verdade absoluta,
+**a menos que** o operador tenha dito explicitamente desde o inicio para
+preserva-las; mesmo assim, confirmar com o operador antes de promover para
+`CONFIRMED`.
 
 Sem identificacao suficiente, produza `needs_input` ou `blocked`. Nao inferir
 apenas pelo nome da pasta.
@@ -43,13 +66,24 @@ Promover uma evidencia ou padrao ao blueprint oficial exige generalizacao,
 remocao de dados/nomes/paths, fixture sintetica, revisao e aprovacao.
 
 Da mesma forma, agentes operando no blueprint oficial ou no repositorio central
-`portable-engineering-harness` podem realizar **auditoria em modo leitura** nas
-instalacoes `.harness/` de projetos-alvo ou de experimentacao para validar
-conformidade e identificar melhorias no blueprint/Harness, mas **nunca** devem
-modificar, editar ou interferir diretamente nos arquivos de um projeto-alvo.
-Apenas o agente proprio do projeto-alvo opera e grava em sua instancia; qualquer
-excecao de escrita exige evidencia concreta, justificativa valida e autorizacao
-explicita do dono.
+`portable-engineering-harness` podem:
+
+- realizar **auditoria em modo leitura** nas instalacoes `.harness/` de projetos-alvo
+  ou de experimentacao para validar conformidade e identificar melhorias no
+  blueprint/Harness;
+- executar a **Fase A (Instalacao Fisica / Vendor do payload portatil)** em um
+  novo projeto-alvo **somente quando explicitamente autorizado pelo dono**: copiar
+  apenas o payload portatil do `portable-engineering-harness` para `<alvo>/.harness/`
+  (com `onboarding_status: pending`, `work_mode: onboarding`, `blueprint/` e
+  helpers reutilizaveis), `AGENTS.md` fino na raiz e `.gitignore`, **sem**
+  executar descoberta do alvo, ler arquitetura/stack do alvo ou gerar
+  `PROFILE.md`/`ARCHITECTURE.md`/runner de stack.
+
+Esses agentes **nunca** devem executar a **Fase B (Onboarding AI-First Passes 0–6 ou
+operacao do alvo)**, nem modificar ou interferir em arquivos de um projeto-alvo ja
+onboardado. Apenas a sessao do agente aberta diretamente no projeto-alvo opera e
+grava em sua instancia; qualquer excecao de escrita em alvo onboardado exige
+evidencia concreta, justificativa valida e autorizacao explicita do dono.
 
 ## 4. Descoberta de ferramentas
 
@@ -141,6 +175,7 @@ Para mudanca de codigo:
 - revisor sem write scope verifica diff e evidencias
 - QA verifica testes
 - Master coordena sem substituir especialistas
+- especialistas estrategicos (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`) exercem postura **Challenger** (questionam versoes, riscos e escolhas antigas sem alterar nada sem aprovacao)
 - findings bloqueantes impedem encerramento
 
 Somente quando aplicavel: arquitetura autoriza fronteiras, Lucas autoriza
