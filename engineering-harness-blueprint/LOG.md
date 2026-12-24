@@ -1,5 +1,10 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.5.0` Live E2E Validation SUCCESS (6th Pillar + Delta Re-validation Gate)
+
+- Verified live on `projeto-dilema-assambleia-virtual-de-moradores`: adding Google OAuth 2.0/OIDC + 2FA TOTP triggered `delta_proposed` automatically (while keeping Whisper self-hosted + Go session as `option_selected`).
+- Parallel real subagents executed with exact `contextMode`: `architecture-specialist` (`continuity`) separated global identity vs. RLS multi-tenant tables, and a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` and produced `AC-SEC-11`..`AC-SEC-15`. Audit trail recorded in target `.harness/LOG.md`. Marked for future README feature list.
+
 ## 2026-12-24 — `v0.5.0`: Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate
 
 - Formalized the 4-piece mechanism preventing silent operator pivots and ensuring stateless specialists receive the exact right context without bias:

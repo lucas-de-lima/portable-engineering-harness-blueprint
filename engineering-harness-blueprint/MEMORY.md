@@ -122,6 +122,10 @@
   2. `createDelegationRequest` enforces `contextMode`, sets `isolateAuthorReasoning: true` for `"fresh_adversarial"`, and accepts `previousDecisionRef` + `operatorDelta` for delta re-validation.
   3. Binary **Delta Re-validation Gate** in `AI_FIRST_BOOTSTRAP.md` and `.harness/AGENTS.md`: classify operator replies as `option_selected` (may confirm directly) vs. `delta_proposed` (must re-route `previousDecisionRef` + `operatorDelta` to affected pillars before `CONFIRMED`).
   4. Auditable `LOG.md` fields: `roleId`, `contextMode`, `contextRefs`, `decision_type` (`option_selected` | `delta_revalidated`).
+- **Live E2E validation — SUCCESS (2026-12-24):** Tested on `projeto-dilema-assambleia-virtual-de-moradores` right after introducing unvetted requirements (Google OAuth 2.0/OIDC + 2FA TOTP).
+  - Orchestrator automatically separated `option_selected` (Whisper self-hosted + Go session) from `delta_proposed` (OAuth + 2FA TOTP).
+  - Dispatched parallel real subagents: `architecture-specialist` (`continuity` with literal refs) separated global identity tables from RLS multi-tenant tables (`users`, `user_identities`, `unit_invites`, `totp_factors`, `totp_recovery_codes`, `sessions.aal`), while a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` (OAuth PKCE/`nonce`, `email_verified=true` + immutable `sub`, `mfa_pending` → `mfa_verified` session rotation, encrypted `totp_secret` + hashed recovery codes, anti-brute-force/anti-replay) and emitted `AC-SEC-11`..`AC-SEC-15`.
+  - Logged complete audit trail in `.harness/LOG.md` (`roleId`, `contextMode`, `contextRefs`, `decision_type: delta_revalidated`). Ready to highlight in future README feature list.
 
 ## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
 
