@@ -112,6 +112,12 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
+## Next planned Blueprint checkpoint — Cyber Security (PENDING)
+
+- **Topic:** Dedicated **Cyber Security** capability (adversarial, ruthless security review similar in posture to `challenger-specialist`).
+- **Context:** Not yet addressed as a first-class discipline in the Harness; high priority given modern security risks.
+- **Open design question:** Evaluate whether it should become a **6th Pillar** (alongside `Produto`, `Arquitetura`, `Engenharia`, `Gestão de Backlog`, `Desenvolvimento`) or a dedicated `cross_cutting` specialist role. Needs deeper discussion before editing specs.
+
 ## Greenfield validation checkpoint — 2026-12-23 (SUCCESS)
 
 - **Live greenfield test (`projeto-dilema-assambleia-virtual-de-moradores`, empty dir + raw dump):**
