@@ -112,6 +112,14 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
+## Greenfield validation checkpoint — 2026-12-23 (SUCCESS)
+
+- **Live greenfield test (`projeto-dilema-assambleia-virtual-de-moradores`, empty dir + raw dump):**
+  - **Pass 0 (Product Discovery):** `Orchestrator` delegated to real `product-specialist` (read `grill-me`, `product-brainstorming`, `write-spec`), distilled structured mirror, ran 6 business `grill-me` questions, and ran `challenger-specialist` (caught 5 concrete risks: legal `1 voto por unidade`, video cost/peak, LGPD/RLS, CSV import for administradoras, sync/async vote idempotency). Closed with owner-approved `PRODUCT-BRIEF.md`.
+  - **Architecture & Engineering:** Parallel delegation to `architecture-specialist` + `engineering-specialist` → `challenger-specialist` (caught 4 required mitigations: RLS `SET LOCAL`/pooler, LiveKit JWT hardening, vote integrity/UTC, media egress bounds/DLQ).
+- **Phase A guardrail added:** Created `portable-engineering-harness/scripts/verify-phase-a.mjs` (zero-dependency, read-only) to verify all required files and **every physical `SKILL.md` referenced in `roles-catalog.json`**. Exit code `1` on any missing file; verified `PASSED` (exit code `0`) after populating all 25 curated `SKILL.md` files (including `anthropics/knowledge-work-plugins` Product Management skills).
+- **Status:** Blueprint and executable Harness `v0.3.0` pushed to `main` on GitHub.
+
 ## Current session handoff checkpoint — 2026-12-23
 
 - **Greenfield / Product Discovery gap resolved in Blueprint:**

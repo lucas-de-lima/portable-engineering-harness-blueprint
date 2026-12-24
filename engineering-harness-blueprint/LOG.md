@@ -1,5 +1,11 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-23 — Greenfield Pass 0 E2E validation SUCCESS & Phase A guardrail (`verify-phase-a.mjs`)
+
+- **Live greenfield E2E validation:** Tested `v0.3.0` in an empty directory with a raw brainstorming dump (`projeto-dilema-assambleia-virtual-de-moradores`). Verified Turn-1 auto-load, real `product-specialist` delegation with physical `SKILL.md` reads, `grill-me` interview, `challenger-specialist` review, `PRODUCT-BRIEF.md` gate, and parallel `architecture-specialist` + `engineering-specialist` → `challenger-specialist` flow.
+- **Guardrail added:** Created `portable-engineering-harness/scripts/verify-phase-a.mjs` so Phase A can never pass silently with missing `SKILL.md` files (caught all 25 missing skills on first run; passed with exit code `0` once all 25 skills including `anthropics/knowledge-work-plugins` were copied).
+- **Status:** Checkpoint marked **SUCCESS** and pushed to `main` on both repositories.
+
 ## 2026-12-23 — 5th Pillar (Produto), Pass 0 Product Discovery, and Master → Orchestrator rename
 
 - **Gap identified:** Greenfield / empty-directory projects with raw brainstorming ideas had only 2 generic lines in `04_AI_FIRST_ONBOARDING.md` and no product/business discovery flow.
