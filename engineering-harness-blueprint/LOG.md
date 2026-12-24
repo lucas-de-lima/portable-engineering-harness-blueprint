@@ -1,5 +1,9 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — Future checkpoint: Self-update mechanism for installed target `.harness/`
+
+- Recorded open design topic in `MEMORY.md`: how installed target `.harness/` copies (non-nested Git) can know their current version, store the canonical `portable-engineering-harness` GitHub URL, detect newer upstream releases, and safely update themselves while preserving target-project artifacts and operator approval.
+
 ## 2026-12-24 — 6th Pillar (Cyber Security), 3-Gate Open-Source Supply Chain & `v0.4.0` Execution Plan
 
 - **Architecture decision (Option A3 approved by Lucas):** Designed and specified the **6th Pillar — Cyber Security (`security-specialist`, `pillar: "security"`, `writeScope: "read_only"`)** as a cross-cutting, continuous-governance pillar with veto authority over `CRITICAL`/`HIGH` vulnerabilities and supply-chain risks.

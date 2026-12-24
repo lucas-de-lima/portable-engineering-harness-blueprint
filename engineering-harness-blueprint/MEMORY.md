@@ -112,6 +112,15 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
+## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
+
+- **Context / Problem:** Target projects receive `.harness/` via copy (not a nested `git clone`) to avoid managing two Git repositories at once. Because of this, installed `.harness/` instances currently have no built-in way to know when `portable-engineering-harness` has shipped a newer release on GitHub.
+- **Desired capability to explore next:**
+  1. Each installed `.harness/` records its **current installed version** (e.g., `0.4.0`) and the **canonical upstream repository URL** (`https://github.com/lucas-de-lima/portable-engineering-harness`).
+  2. The Harness can check upstream on GitHub for a newer version (`local_version < remote_version`).
+  3. When an update is available, the Harness intelligently pulls/applies the update to itself (with operator approval, preserving all target-project canonical artifacts such as `PRODUCT-BRIEF.md`, `PROFILE.md`, `ARCHITECTURE.md`, `SECURITY-BASELINE.md`, `MEMORY.md`, `LOG.md`, `decisions/`, and `runs/`).
+- **Status:** Recorded as an open checkpoint to explore and design in a future session.
+
 ## 6th Pillar (Cyber Security & Open-Source Supply Chain) Blueprint checkpoint — 2026-12-24 (SPECIFIED — READY FOR EXECUTOR)
 
 - **Decision approved by Lucas (Option A3):** Adopted **Cyber Security** (`pillar: "security"`, role: `security-specialist`, `writeScope: "read_only"`) as the **6th Pillar (Cross-Cutting & Continuous Governance)** alongside the 5 sequential construction pillars (`Produto`, `Arquitetura`, `Engenharia`, `Gestão de Backlog`, `Desenvolvimento`).
