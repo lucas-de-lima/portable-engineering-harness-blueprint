@@ -1,5 +1,13 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.5.0`: Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate
+
+- Formalized the 4-piece mechanism preventing silent operator pivots and ensuring stateless specialists receive the exact right context without bias:
+  - Per-role `contextMode`, `requiredContextRefs`, and `forbiddenContext` in `role-registry.mjs` and `roles-catalog.v1.json`.
+  - `createDelegationRequest` carries `contextMode`, `isolateAuthorReasoning`, and optional `previousDecisionRef` + `operatorDelta`.
+  - Binary **Delta Re-validation Gate** (`option_selected` vs. `delta_proposed`) in `AI_FIRST_BOOTSTRAP.md` and target `.harness/AGENTS.md`.
+  - Auditable `LOG.md` trace (`roleId`, `contextMode`, `contextRefs`, `decision_type`).
+
 ## 2026-12-24 — Future checkpoint: Self-update mechanism for installed target `.harness/`
 
 - Recorded open design topic in `MEMORY.md`: how installed target `.harness/` copies (non-nested Git) can know their current version, store the canonical `portable-engineering-harness` GitHub URL, detect newer upstream releases, and safely update themselves while preserving target-project artifacts and operator approval.

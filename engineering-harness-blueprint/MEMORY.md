@@ -112,6 +112,17 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
+## 2026-12-24 — Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate (`v0.5.0`)
+
+- **Problem identified during live 6th-pillar validation:**
+  1. When an operator's answer diverges from the presented options or introduces a new requirement/technology (e.g., Google OAuth 2.0/OIDC + 2FA TOTP, or a stack swap like Go → Java), the Orchestrator must not silently stamp `CONFIRMED` without re-validating with the affected specialist pillars.
+  2. Specialists are stateless by design: some roles need **artifact continuity** (previous baseline/ADR literals, never just an Orchestrator summary), while adversarial roles need **fresh isolated context** (anti-bias / anti-blindness, no author reasoning trace).
+- **Implemented 4-piece mechanism (`v0.5.0`):**
+  1. `contextMode` (`"continuity"` | `"fresh_adversarial"`), `requiredContextRefs`, and `forbiddenContext` declared per role in `role-registry.mjs` and `roles-catalog.v1.json`.
+  2. `createDelegationRequest` enforces `contextMode`, sets `isolateAuthorReasoning: true` for `"fresh_adversarial"`, and accepts `previousDecisionRef` + `operatorDelta` for delta re-validation.
+  3. Binary **Delta Re-validation Gate** in `AI_FIRST_BOOTSTRAP.md` and `.harness/AGENTS.md`: classify operator replies as `option_selected` (may confirm directly) vs. `delta_proposed` (must re-route `previousDecisionRef` + `operatorDelta` to affected pillars before `CONFIRMED`).
+  4. Auditable `LOG.md` fields: `roleId`, `contextMode`, `contextRefs`, `decision_type` (`option_selected` | `delta_revalidated`).
+
 ## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
 
 - **Context / Problem:** Target projects receive `.harness/` via copy (not a nested `git clone`) to avoid managing two Git repositories at once. Because of this, installed `.harness/` instances currently have no built-in way to know when `portable-engineering-harness` has shipped a newer release on GitHub.
