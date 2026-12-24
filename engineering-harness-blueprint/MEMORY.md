@@ -151,6 +151,44 @@
   - GitHub **`description`** (1 sentence) and **4–6 relevant `topics`** (via `gh repo create` / `gh repo edit` when authenticated).
   - Optional initial Git tag (`v0.0.1-baseline`). No premature CI/CD, fake badges, or unapproved `LICENSE`.
 
+## Future topic checkpoint — 2026-12-24: Blueprint Hardening & Consistency Audit (`v0.6.2` Delta)
+
+- **Context:** Re-evaluated the full Blueprint audit after the evolution from `v0.2.0` to `v0.6.2` (5th Pillar Product + Pass 0, 6th Pillar Cyber Security + 3-Gate Supply Chain, Context Isolation `continuity` vs. `fresh_adversarial` + Delta Re-validation Gate, Project Identity & Git Bootstrap Gate, and Story Delivery Hard-Gate).
+- **Resolved / retired since `v0.2.0`:**
+  - `Master` → `Orchestrator` rename and `Product Owner / Operator` abstraction in active pillar specs (`16`, `26`, `diagrams/*.mmd`).
+  - Open-source Supply Chain vetting (Vanilla-first, anti-slopsquatting, `preinstall`/`postinstall` checks, 3 Gates, deterministic local scanners, `unverified_offline` marker).
+  - Confirmation bias on reviewers/adversaries (`fresh_adversarial`, `isolateAuthorReasoning: true`) and unvetted mid-stream operator changes (`Delta Re-validation Gate`).
+  - Inline Orchestrator coding and optional Shift-Right bypass (`v0.6.2` Story Delivery Hard-Gate) + Phase A physical skill verification (`verify-phase-a.mjs`).
+  - Greenfield ideation (`PRODUCT-BRIEF.md`), official project naming, Git init, and presentable repo baseline (`v0.6.0`–`v0.6.1`).
+- **Reinforced (now higher priority in `v0.6.2`):**
+  1. **Deterministic enforcement outside prompt prose:** `v0.6.2` live `US-01` regression + repeated `PACKAGE_MANIFEST.json` hash drift + `BLUEPRINT_STATUS.yaml` stuck at `0.4.0-blueprint` while Harness is `0.6.2` prove that critical gates (manifest integrity, `dev_agent`/`review_gate`/`security_gate` proof, `write_scope` diff checks) need deterministic scripts/CI hooks, not prompt discipline alone.
+  2. **Token/cost budgets, model tiering, and `T0`/`T1`/`T2` complexity tiers (Fast-Path / Hotfix):** With 6 pillars + Delta Gate + mandatory `development-specialist` + automatic parallel Shift-Right, a single story now spawns 6–8 subagents. Needs cost/token caps, model-tier routing by role, `max_challenge_rounds` circuit-breaker, and formal `T0` (trivial/hotfix) vs. `T1` (standard) vs. `T2` (architectural) tiers.
+  3. **Physical separation `upstream/` (immutable) vs. `overrides/` (local) + `upstream-lock.json` + clean `uninstall`:** Must be built into the existing **Self-Update Mechanism** checkpoint so frequent Harness upgrades (`0.2.0` → `0.6.2`) never collide with project customizations.
+  4. **Upstream hygiene:** Target-project and personal references (`gatekeeper`, `ValAgentBridge`, `projeto-dilema-assambleia-virtual-de-moradores`, `quorum-assembleias`) continue accumulating in upstream `MEMORY.md`/`LOG.md` and should be anonymized or separated from the portable Blueprint.
+- **Maintained (still open in `v0.6.2`):**
+  1. **Single Source of Truth & doc reconciliation:** Sync `BLUEPRINT_STATUS.yaml` (`0.4.0-blueprint` → `0.6.2`), remove stale `"implementation has not started"` / `H0-01` prose from `AGENTS.md`, `AGENT_START_HERE.md`, `MEMORY.md`, `13`, `14`, `21`, `24`; resolve OmniRoute mandatory (`D-019`/`13`/`22`) vs. optional (`01`/`02`/`05`/`19`/`architecture.mmd`); sync `challenger-specialist` + 6 pillars into `13`, `17`, `21`, `22`, `24`; finish replacing hardcoded `"Lucas"` in legacy docs `13`–`24` and H3 policies; align pillar order (`13` vs. `17`), `.harness/` layout (`18` vs. `04`/`25`), and `work_mode` enums (`23` vs. `04`/`0.6.0`); use tiered readiness status (`live_verified` vs. `synthetic_only` vs. `unsupported`).
+  2. **Harness-level security (distinct from target-app AppSec in Doc 26):** Add **Workspace Trust Gate** before loading `.harness/` or `.agents/skills/` from cloned/third-party repos, and **pre-LLM secret redaction** (before tool stdout/stderr reaches the model, not just at trace export).
+  3. **Team & enterprise readiness:** Conflict-free per-run/per-ADR files instead of monolithic `MEMORY.md`/`LOG.md` for multi-dev Git workflows, `dev_join` onboarding for a 2nd developer, human-commit drift reconciliation ("living brownfield"), monorepo/cross-repo scoping, full offline/air-gapped matrix, rollback/compensating actions on mid-stage timeout, multi-trial statistical eval (`pass@k`) + OTel-to-Harness² feedback bridge, and pruning over-engineered legacy items (Anthropic continuous crawler, distributed `caused_by` event-sourcing, 20+ theoretical sub-roles).
+- **Status:** Recorded as an open checkpoint to address in sequence alongside the other 4 open checkpoints below.
+
+## Open checkpoint — 2026-12-24: Git Branching & GMUD Release Governance (No Direct Push to `main`)
+
+- **Problem identified during live `US-01`..`US-04` loop (`quorum-assembleias`):** The Orchestrator committed and pushed every story directly to `origin/main`.
+- **Target enterprise-grade flow (to design & propagate in a future version):**
+  1. **No direct commits/pushes to `main`** during delivery loops.
+  2. **Dedicated branch per unit of work:** `feat/us-XX-<slug>` (optionally rolled up into `feat/<epic>-<slug>` when epics exist).
+  3. **Integration branch (`homolog`, and optional `develop`):** approved `US-*` branches (after Shift-Right `review-specialist` + `security-specialist`) merge into `homolog` for validation/testing.
+  4. **Never bulk-merge `homolog` → `main`:** `homolog` may hold a mix of approved, pending, and rejected changes.
+  5. **GMUD (Gestão de Mudanças) promotion via `cherry-pick`:** for operator-approved items only, cut a `gmud/<id>-<source-branch>` branch from `main`, `cherry-pick` the exact approved commit/PR hash(es), and merge into `main` only with explicit operator/GMUD authorization (ties directly into `release-readiness-specialist`).
+- **Status:** Open high-priority design checkpoint.
+
+## Future topic checkpoint — 2026-12-24: Shift-Right Severity Remediation Policy (`CRITICAL` / `HIGH` / `MEDIUM` / `LOW`)
+
+- **Open reflection:** Define a clear remediation policy for findings emitted by `review-specialist` and `security-specialist` during Shift-Right:
+  - Currently `CRITICAL` and `HIGH` strictly block delivery.
+  - Question to decide: require fixing `MEDIUM` (and/or `LOW`) immediately before closing the story — leveraging low AI cost to keep debt at zero — **vs.** deferring `LOW` items into a tracked debt list/backlog with a cap so they never silently pile up into hundreds of unresolved warnings.
+- **Status:** Open for reflection (future refinement).
+
 ## Future topic checkpoint — 2026-12-24: Optional Polish — English Base & Prompt-0 Language Detection
 
 - **Idea (2 steps):**

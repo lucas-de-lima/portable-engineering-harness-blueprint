@@ -1,5 +1,17 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — Open checkpoint: Git Branching & GMUD Release Governance (no direct push to `main`)
+
+- Identified during live `US-01`..`US-04` loop (`quorum-assembleias`): all stories were pushed directly to `origin/main`. Recorded high-priority design checkpoint in `MEMORY.md`: dedicated `feat/us-XX-*` (and optional `feat/<epic>-*`) branches → `homolog` (optional `develop`) → **never bulk-merge `homolog` into `main`** → promote only operator-approved items via `gmud/<id>-<source>` branch using `cherry-pick` from `main`.
+
+## 2026-12-24 — Open checkpoint: Blueprint Hardening & Consistency Audit (`v0.6.2` Delta)
+
+- Re-audited the Blueprint after the `v0.2.0` → `v0.6.2` evolution and recorded the consolidated **Retire / Reinforce / Maintain** checkpoint in `MEMORY.md` alongside the 4 existing open checkpoints (Shift-Right severity policy, English base + Prompt-0 language detection, `.harness/commands/` shortcuts, and Self-Update mechanism). Synchronized `PACKAGE_MANIFEST.json`.
+
+## 2026-12-24 — Open checkpoint: Shift-Right severity remediation policy (`MEDIUM` / `LOW`)
+
+- Recorded reflection topic in `MEMORY.md`: decide whether Shift-Right should require fixing `MEDIUM` and/or `LOW` findings immediately (zero-debt in the AI era) vs. deferring `LOW` items to a capped/tracked tech-debt list so warnings never accumulate silently.
+
 ## 2026-12-24 — `v0.6.2`: Story Delivery Hard-Gate
 
 - Fixed live `US-01` regression (`quorum-assembleias`) where the Orchestrator coded inline and asked to skip Shift-Right. Enforced mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, forbidden to ask/skip), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before presenting any `US-*` as complete.
