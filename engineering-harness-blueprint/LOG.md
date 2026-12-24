@@ -1,5 +1,15 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.6.0`: Project Identity & Git Bootstrap Gate (Greenfield)
+
+- Formalized and propagated the two-stage greenfield identity & Git gate:
+  - End of Pass 0: ask for product/project name (offering up to 5 provisional suggestions if undefined, recorded as `working_title` / `project_name_status: provisional`).
+  - Onboarding Exit Gate (before `completed` / `delivery`): confirm official name + `project_slug`, run `git init` + initial baseline commit, and present 3 GitHub remote options (create private + push, create public + push, keep local-only). Persist fields in `.harness/project-manifest.yaml`.
+
+## 2026-12-24 — Open checkpoint: Project Identity & Git Bootstrap Gate (Greenfield)
+
+- Identified during live greenfield validation (`projeto-dilema-assambleia-virtual-de-moradores`): onboarding transitioned to `completed` / `work_mode: delivery` without confirming an official product/project name, running `git init` + initial baseline commit, or deciding on a remote GitHub repository. Opened as the next design checkpoint (fix the mechanism, not a prompt workaround).
+
 ## 2026-12-24 — `v0.5.0` Live E2E Validation SUCCESS (6th Pillar + Delta Re-validation Gate)
 
 - Verified live on `projeto-dilema-assambleia-virtual-de-moradores`: adding Google OAuth 2.0/OIDC + 2FA TOTP triggered `delta_proposed` automatically (while keeping Whisper self-hosted + Go session as `option_selected`).

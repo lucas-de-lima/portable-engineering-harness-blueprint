@@ -127,6 +127,18 @@
   - Dispatched parallel real subagents: `architecture-specialist` (`continuity` with literal refs) separated global identity tables from RLS multi-tenant tables (`users`, `user_identities`, `unit_invites`, `totp_factors`, `totp_recovery_codes`, `sessions.aal`), while a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` (OAuth PKCE/`nonce`, `email_verified=true` + immutable `sub`, `mfa_pending` → `mfa_verified` session rotation, encrypted `totp_secret` + hashed recovery codes, anti-brute-force/anti-replay) and emitted `AC-SEC-11`..`AC-SEC-15`.
   - Logged complete audit trail in `.harness/LOG.md` (`roleId`, `contextMode`, `contextRefs`, `decision_type: delta_revalidated`). Ready to highlight in future README feature list.
 
+## 2026-12-24 — `v0.6.0`: Project Identity & Git Bootstrap Gate (Greenfield)
+
+- **Problem identified during live greenfield validation:** On `projeto-dilema-assambleia-virtual-de-moradores`, onboarding reached `onboarding_status: completed` and `work_mode: delivery` **without** confirming the official product/project name, initializing Git (`git init` + initial baseline commit), or deciding on a remote GitHub repository.
+- **Implemented mechanism (`v0.6.0`):**
+  1. **End of Pass 0 (`PRODUCT-BRIEF.md`):** ask the operator for the product/project name; if undefined, `product-specialist` offers **up to 5 provisional name suggestions** and records `working_title` (`project_name_status: provisional`).
+  2. **Onboarding Exit Gate (before `onboarding_status: completed` / `work_mode: delivery`):**
+     - If `project_name_status` is still `provisional`, ask explicitly whether to make it official or pick another name; record `project_name`, `project_slug` (`kebab-case`), and `project_name_status`.
+     - Ensure local `git init` (if missing) and create the **initial baseline commit**.
+     - Present **3 explicit GitHub remote options**: (1) create now **private** + push, (2) create now **public** + push, (3) keep **local-only for now** (recording future intent).
+     - Record `project_name`, `project_slug`, `project_name_status`, `git_status`, and `remote_repo` in `.harness/project-manifest.yaml`.
+- **Status:** Propagated to `portable-engineering-harness` `v0.6.0` and target project.
+
 ## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
 
 - **Context / Problem:** Target projects receive `.harness/` via copy (not a nested `git clone`) to avoid managing two Git repositories at once. Because of this, installed `.harness/` instances currently have no built-in way to know when `portable-engineering-harness` has shipped a newer release on GitHub.
