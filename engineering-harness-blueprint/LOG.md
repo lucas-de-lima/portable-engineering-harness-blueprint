@@ -1,5 +1,13 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.6.1`: Presentable Repository Baseline (Git Bootstrap Gate refinement)
+
+- Extended the `v0.6.0` Git Bootstrap Gate so remote GitHub repositories are never left bare ("Add a README" / empty About): require initial root `README.md`, GitHub `description`, 4–6 `topics` (via `gh` when available), and optional `v0.0.1-baseline` tag (no premature CI/CD or unapproved `LICENSE`).
+
+## 2026-12-24 — Optional polish checkpoint: Agnostic `.harness/commands/` & slash-command wrappers
+
+- Recorded low-priority DX/UX topic in `MEMORY.md`: executor-agnostic command recipes under `.harness/commands/` (e.g., `status.md`, `backlog.md`, `update.md`) with optional thin IDE-specific slash-command wrappers later, deferred until after `US-01` delivery validation.
+
 ## 2026-12-24 — `v0.6.0`: Project Identity & Git Bootstrap Gate (Greenfield)
 
 - Formalized and propagated the two-stage greenfield identity & Git gate:

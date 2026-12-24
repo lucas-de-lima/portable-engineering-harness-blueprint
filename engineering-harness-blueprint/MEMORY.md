@@ -138,6 +138,18 @@
      - Present **3 explicit GitHub remote options**: (1) create now **private** + push, (2) create now **public** + push, (3) keep **local-only for now** (recording future intent).
      - Record `project_name`, `project_slug`, `project_name_status`, `git_status`, and `remote_repo` in `.harness/project-manifest.yaml`.
 - **Status:** Propagated to `portable-engineering-harness` `v0.6.0` and target project.
+- **Refinement `v0.6.1` — Presentable Repository Baseline (2026-12-24):** When creating a remote GitHub repository (private or public), the gate also requires:
+  - Root **`README.md`** (product name, 1–2 line summary, current status, stack summary, quick links to `PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, `BACKLOG.md`, `.harness/SECURITY-BASELINE.md`).
+  - GitHub **`description`** (1 sentence) and **4–6 relevant `topics`** (via `gh repo create` / `gh repo edit` when authenticated).
+  - Optional initial Git tag (`v0.0.1-baseline`). No premature CI/CD, fake badges, or unapproved `LICENSE`.
+
+## Future topic checkpoint — 2026-12-24: Optional Polish — Agnostic `.harness/commands/` & Slash-Command Wrappers
+
+- **Idea:** Provide standardized, repeatable read/status/governance shortcuts (e.g., `/harness-status`, `/harness-backlog`, `/harness-update`, `/security-audit`) so operators never have to recall every section in a manual prompt.
+- **Recommended portable design (low priority / post-`US-01` validation):**
+  1. Keep **executor-agnostic Markdown recipes** in `.harness/commands/` (e.g., `status.md`, `backlog.md`) as the single source of truth.
+  2. Only later generate thin IDE-specific slash-command wrappers (Claude Code, Antigravity, OpenCode, Codex) to avoid cross-IDE maintenance drift while the core Harness is still stabilizing.
+- **Status:** Optional polish checkpoint (backlog/future).
 
 ## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
 
