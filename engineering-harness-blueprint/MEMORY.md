@@ -112,6 +112,16 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
+## Current session handoff checkpoint — 2026-12-23
+
+- **Greenfield / Product Discovery gap resolved in Blueprint:**
+  - Added **5th Pillar — Produto** (`product-specialist`) in `16_PILARES_AGENTES_E_PIPELINES.md`, extracting *Analista de produto/PO* from `Gestão de backlog` and mapping on-demand end-to-end PM skills from `anthropics/knowledge-work-plugins` (`product-brainstorming`, `write-spec`, `competitive-brief`, `roadmap-management`, `sprint-planning`, `metrics-review`, `user-research-synthesis`, `stakeholder-comms`) alongside `grill-me` (`mattpocock/skills`).
+  - Added **Pass 0 — product discovery** inside `04_AI_FIRST_ONBOARDING.md` (shifting old Passes 0–6 to **1–7** intact), with mandatory real subagent delegation (`product-specialist`), natural detection across 3 input tiers (*mini-briefing*, *medium briefing*, *raw dump*), end-of-pillar `challenger-specialist` review (anti-goals, MVP vs. future), and `PRODUCT-BRIEF.md` as exit criterion.
+  - Renamed **`Master` → `Orchestrator`** across active Blueprint specifications, index, and diagrams.
+  - Abstracted target-project authority to **Dono do Produto / Operador** (keeping Lucas only as Blueprint author/authority).
+  - Registered `anthropics/knowledge-work-plugins` in `references/SOURCE_CATALOG.md` and added `examples/GREENFIELD_BRAINSTORM_PROMPT.md`.
+- **Next step:** Propagate the `Orchestrator` rename, 5th pillar (`product-specialist`), and `Pass 0` onboarding changes to `portable-engineering-harness` when ready for implementation.
+
 ## Current session handoff checkpoint — 2026-12-18
 
 - **Blueprint repo:** `https://github.com/lucas-de-lima/portable-engineering-harness-blueprint` (synced with pilot Rounds 1–3, read-only target audit rule, and OTLP/target-runner refinements).

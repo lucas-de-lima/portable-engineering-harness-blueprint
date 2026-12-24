@@ -1,33 +1,34 @@
 # 16 — Pilares, agentes especialistas e pipelines adaptáveis
 
-**Responsável pelo produto:** Lucas de Lima  
-**Estado:** estrutura dos quatro pilares confirmada; composição abaixo é um modelo inicial, ajustável ao problema  
+**Responsável pelo produto:** Lucas de Lima *(autoridade do Blueprint; em projetos-alvo, a autoridade é o **dono do produto / operador**)*  
+**Estado:** estrutura dos cinco pilares confirmada; composição abaixo é um modelo inicial, ajustável ao problema  
 **Decisões de autoridade:** `13_LUCAS_PRODUCT_VISION_AND_DECISIONS.md`
 
 ## 1. Conceitos que não devem ser confundidos
 
-- **Pilar:** domínio de responsabilidade do ciclo principal: arquitetura, engenharia, gestão de backlog ou desenvolvimento.
+- **Pilar:** domínio de responsabilidade do ciclo principal: produto, arquitetura, engenharia, gestão de backlog ou desenvolvimento.
 - **Agente:** executor especialista com instruções e entregáveis próprios. Um pilar pode reunir vários agentes; a quantidade varia por problema.
 - **Etapa:** unidade de trabalho e transição verificável. Pode invocar um ou mais agentes ou uma operação determinística.
 - **Pipeline:** composição declarada de etapas, gates, dependências, rotas de exceção e resultados. Pode cruzar pilares.
 - **Instância de pipeline:** execução concreta, congelada para rastreabilidade, que aponta para uma definição em determinada versão.
 
-Os quatro pilares permanecem reconhecíveis, mas não exigem que toda solicitação passe por todos os agentes ou por todos os pilares. O mestre escolhe a composição proporcional ao problema, registrando por que etapas foram incluídas, reutilizadas ou dispensadas.
+Os cinco pilares permanecem reconhecíveis, mas não exigem que toda solicitação passe por todos os agentes ou por todos os pilares. O **Orchestrator** escolhe a composição proporcional ao problema, registrando por que etapas foram incluídas, reutilizadas ou dispensadas.
 
 ## 2. Hierarquia e direito de decisão
 
 ```text
-Lucas (autoridade de produto e aprovação arquitetural)
-└── Agente Mestre (gestão, composição e coordenação)
+Dono do Produto / Operador (autoridade final de produto e aprovação arquitetural)
+└── Orchestrator (gestão, composição e coordenação)
+    ├── Pilar de Produto
     ├── Pilar de Arquitetura
     ├── Pilar de Engenharia
     ├── Pilar de Gestão de Backlog
     └── Pilar de Desenvolvimento
 ```
 
-Esta árvore descreve escalonamento e coordenação, não significa que todo trabalho precise ser executado em série. O fluxo de autoridade para dúvida técnica é desenvolvimento → engenharia → arquitetura. Uma dúvida sobre escopo/tarefa segue ao agente de backlog responsável. Se arquitetura detectar problema grave sem solução responsável, para e consulta Lucas. A alteração da arquitetura aprovada requer evidências e proposta de solução do arquiteto e autorização explícita de Lucas.
+Esta árvore descreve escalonamento e coordenação, não significa que todo trabalho precise ser executado em série. O fluxo de autoridade para dúvida técnica é desenvolvimento → engenharia → arquitetura. Uma dúvida sobre escopo/tarefa segue ao agente de backlog responsável; uma dúvida sobre valor, problema, visão, público, roadmap ou métrica segue ao pilar de **Produto**. Se arquitetura ou produto detectar problema grave sem solução responsável, para e consulta o dono do produto / operador. A alteração da arquitetura aprovada requer evidências e proposta de solução do arquiteto e autorização explícita do operador.
 
-O mestre resolve ordem, capacidade e comunicação. Ele não substitui o parecer dos pilares nem se apropria das decisões reservadas a Lucas.
+O **Orchestrator** resolve ordem, capacidade e comunicação. Ele não substitui o parecer dos pilares (nem assume o papel de `product-specialist` ou de qualquer outro especialista) e não se apropria das decisões reservadas ao dono do produto / operador.
 
 ## 3. Catálogo inicial de responsabilidades
 
@@ -35,10 +36,24 @@ Os nomes abaixo são categorias de especialidade, não uma lista fechada de agen
 
 | Pilar | Agentes/capacidades candidatas | Saída típica |
 |---|---|---|
+| Produto | `product-specialist` (Product Manager / descoberta de produto; presente do Pass 0 ao pós-lançamento) | `PRODUCT-BRIEF.md` (opcionalmente evoluído para PRD), análise competitiva, roadmap, plano de sprint, síntese de pesquisa, revisão de métricas e comunicação com stakeholders |
 | Arquitetura | Analista do problema/domínio; arquiteto de solução; arquiteto de qualidade e segurança; revisor de alternativas; registrador de decisões | Problema e restrições, opções limitadas com critérios/prós/contras/alertas, arquitetura aprovada e baseline, decisões e riscos |
 | Engenharia | Engenharia de plataforma/runtime; backend/API; frontend; dados/banco; segurança; integração; confiabilidade/observabilidade; infraestrutura/DevOps | Desenhos técnicos derivados, contratos, modelos, plano de execução, análise de impacto e questões escaladas |
-| Gestão de backlog | Analista de produto/PO; gestor de backlog; decompositor e dependências; responsável por critérios de aceite | Épicos, features, histórias, tarefas, dependências, critérios e ordem proposta |
+| Gestão de backlog | Gestor de backlog; decompositor e dependências; responsável por critérios de aceite | Épicos, features, histórias, tarefas, dependências, critérios testáveis e ordem proposta |
 | Desenvolvimento | Implementador por área; especialista de testes; QA; revisor independente; integração/E2E; homologação; preparação de release | Alteração implementada, testes, revisão, evidência de homologação e pacote de prontidão para mudança |
+
+### Skills sob demanda do Pilar de Produto (`product-specialist`)
+
+As skills são carregadas sob demanda conforme a etapa (sem inchar o contexto):
+
+- **Entrevista em rodadas (transversal):** `grill-me` (`mattpocock/skills`)
+- **Começo (Pass 0 — Ideação):** `product-brainstorming` + `write-spec` (`anthropics/knowledge-work-plugins`)
+- **Análise de mercado (sob demanda):** `competitive-brief` (`anthropics/knowledge-work-plugins`)
+- **Meio (durante o desenvolvimento):** `roadmap-management` + `sprint-planning` (`anthropics/knowledge-work-plugins`)
+- **Fim / Produto no ar:** `metrics-review` + `user-research-synthesis` + `stakeholder-comms` (`anthropics/knowledge-work-plugins`)
+- **Gate de desafio (`challenger-specialist`):** critica o pacote consolidado de Produto usando critérios de **anti-goals** e **MVP vs. versão ideal** (inspirados no `product-lens` da ECC, sem duplicar skill).
+
+O Harness pode informar ao usuário em linguagem simples quando uma skill não se aplica ainda (por exemplo, `metrics-review` antes do produto estar no ar), mantendo-a disponível para quando fizer sentido.
 
 O usuário pode aprovar especialidades e limites específicos por projeto. Agentes de revisão e QA devem, quando viável, receber evidência independente da execução original; aprovação não deve ser mera repetição do relatório do implementador.
 

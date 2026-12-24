@@ -1,5 +1,13 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-23 — 5th Pillar (Produto), Pass 0 Product Discovery, and Master → Orchestrator rename
+
+- **Gap identified:** Greenfield / empty-directory projects with raw brainstorming ideas had only 2 generic lines in `04_AI_FIRST_ONBOARDING.md` and no product/business discovery flow.
+- **5th Pillar added (`16_PILARES_AGENTES_E_PIPELINES.md`):** Extracted *Analista de produto/PO* from `Gestão de backlog` into the new **Produto** pillar (`product-specialist`), covering the full product lifecycle (begin → middle → end) with on-demand skills from `anthropics/knowledge-work-plugins` (Product Management) + `grill-me` (`mattpocock/skills`).
+- **Pass 0 added (`04_AI_FIRST_ONBOARDING.md`):** Inserted **Pass 0 — product discovery** inside AI-First Onboarding (renumbering old Passes 0–6 to **1–7** intact), enforcing real subagent delegation (`product-specialist`), 3 natural input scenarios (*mini-briefing*, *medium briefing*, *raw dump*), existing-docs check in plain language, end-of-pillar `challenger-specialist` review (anti-goals, MVP vs. future), and `PRODUCT-BRIEF.md` as the exit criterion.
+- **Rename & authority abstraction:** Renamed **`Master` → `Orchestrator`** across active Blueprint docs, `README.md` (index), `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `MEMORY.md`, and `LOG.md`, and abstracted target-project authority to **Dono do Produto / Operador**.
+- **Catalog & example:** Registered `anthropics/knowledge-work-plugins` in `references/SOURCE_CATALOG.md` (item 36) and created `examples/GREENFIELD_BRAINSTORM_PROMPT.md`.
+
 ## 2026-12-18 — Gatekeeper E2E validation checkpoint & "Gap da Passividade" (Challenger posture) logged for next session
 
 - **Gatekeeper E2E validation (`US-01`):** Verified two-phase installation/onboarding separation, Master + specialist pillar delegation with curated `SKILL.md` reading (`tdd/SKILL.md`, `code-review/SKILL.md`), TDD Red → Green, read-only independent review, `target-runner.mjs` recovery from Windows `-race` failure, live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence.

@@ -30,7 +30,7 @@ To prevent role confusion across sessions, separate two distinct moments:
   - **Does NOT** copy `harness_source` build artifacts (`.git`, `harness-build.yaml`, `build/`, internal `scripts/test-h*`), **does NOT** run target discovery or probe target language toolchains, and **does NOT** create `PROFILE.md`, `ARCHITECTURE.md`, or stack-specific runners.
 - **Phase B — AI-First Onboarding (Passes 0–6 below):**
   - Performed **exclusively** by the AI agent inside a session opened directly in the target repository.
-  - Reads `.harness/AGENTS.md` and `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, runs progressive discovery (Passes 0–6), proposes `PROFILE.md` / `ARCHITECTURE.md`, adapts the stack-specific `.harness/runner.mjs`, validates Pass 6, and promotes `onboarding_status: completed`.
+  - Reads `.harness/AGENTS.md` and `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, runs progressive discovery (Passes 0–7), starts with Product Discovery (`Pass 0`) when greenfield or when requested by the operator, proposes `PROFILE.md` / `ARCHITECTURE.md`, adapts the stack-specific `.harness/runner.mjs`, validates Pass 7, and promotes `onboarding_status: completed`.
 
 ## 3. Bootstrap entrypoint
 
@@ -51,11 +51,25 @@ If the harness is on a USB drive or another path, paths must be discovered at ru
 
 ## 4. Progressive discovery protocol
 
-### Pass 0 — establish boundaries
+### Pass 0 — product discovery (Ideação e Visão de Produto)
 
-The agent should confirm the repository root, current Git status, branch/revision, whether there are uncommitted user changes, and whether onboarding may create `.harness/` and adapter files. Do not overwrite existing user files.
+**Entry point of the AI-First Onboarding lifecycle** (anti-product-vibe-coding gate).
 
-### Pass 1 — low-cost orientation
+- **Existing repository / docs check:** Before running Pass 0, quickly check if product docs or source code already exist. If they do, ask the operator in plain, concise language (using the runtime's native question/prompt mechanism without breaking the conversation flow) whether they want to run Product Discovery anyway or go straight to repository boundaries and technical discovery.
+- **Empty / greenfield repository:** Enter Pass 0 directly. Do **not** assume `README`, manifests, or `git init` already exist.
+- **Mandatory subagent delegation:** The **Orchestrator** must **not** roleplay as Product Manager. It delegates Pass 0 to the real **`product-specialist`** subagent with its assigned `SKILL.md` paths (`grill-me`, `product-brainstorming`, `write-spec`, and optional skills on demand from `anthropics/knowledge-work-plugins`).
+- **3 natural input scenarios (no magic prompt required):**
+  1. **Mini-briefing (minimal input):** e.g., *"Bom dia, quero desenvolver um produto novo."* Start from zero with `product-brainstorming` + `grill-me` in short rounds.
+  2. **Medium briefing (focused idea with context):** Extract what is already answered (do not repeat obvious questions), surface gaps/assumptions, and run `grill-me` only on open decisions.
+  3. **Raw dump (long dictation, huge text, or N attached docs):** First distill a structured mirror (*facts extracted, assumptions, contradictions, and gaps*) and confirm it with the operator; only then run `grill-me` on contradictions and open decisions.
+- **End-of-pillar challenge:** After the `product-specialist` consolidates the full Pass 0 package, **`challenger-specialist`** reviews it for business assumptions, bloated scope, **anti-goals**, and **MVP vs. future** before handing it to the Orchestrator for operator approval. (If nested delegation is unsupported, emit `challenge_pending` and have the Orchestrator mechanically route it.)
+- **Exit criterion:** A **`PRODUCT-BRIEF.md`** (optionally formalized later as a PRD) confirmed by the **product owner / operator**, containing problem, target audience, value proposition, MVP scope, **anti-goals**, and open decisions (including stack if not yet chosen). Once saved, onboarding proceeds to Pass 1.
+
+### Pass 1 — establish boundaries
+
+The agent should confirm the repository root, current Git status, branch/revision (or note that `git init` is pending in a greenfield folder), whether there are uncommitted user changes, and whether onboarding may create `.harness/` and adapter files. Do not overwrite existing user files.
+
+### Pass 2 — low-cost orientation
 
 Use native agent tools first:
 
@@ -69,7 +83,7 @@ Use native agent tools first:
 
 Do not read every source file.
 
-### Pass 2 — targeted technical discovery
+### Pass 3 — targeted technical discovery
 
 Based on evidence, inspect only the relevant manifests and representative source/test structure. Identify:
 
@@ -85,7 +99,7 @@ Based on evidence, inspect only the relevant manifests and representative source
 
 Run commands only when safe and useful. Do not execute application code or install dependencies without an explicit reason and appropriate policy.
 
-### Pass 3 — structural intelligence
+### Pass 4 — structural intelligence
 
 Decide whether a structural knowledge provider is useful (`CodeGraph`, `Graphify`). **Always report this decision explicitly to the operator** — if deferred or skipped (for example, an empty/greenfield repository with no source code yet), state the exact reason why instead of silently omitting it. If yes:
 
@@ -96,12 +110,13 @@ Decide whether a structural knowledge provider is useful (`CodeGraph`, `Graphify
 - Store generated indexes/caches outside Git unless a specific project policy says otherwise.
 - Do not treat inferred edges as facts.
 
-### Pass 4 — domain and workflow discovery (Master + Specialist Pillars + Curated Skills)
+### Pass 5 — domain and workflow discovery (Orchestrator + Specialist Pillars + Curated Skills)
 
-Do **not** perform "agentic vibe coding" where a single generalist agent invents architecture, library choices, or backlog plans on its own. The main session agent acts as the **Master** (`master`) and delegates analysis/proposals across the four pillars to real specialist subagents equipped with the curated skills in `.harness/skills/` (when the runtime supports subagents; otherwise declare the runtime limitation explicitly):
+Do **not** perform "agentic vibe coding" where a single generalist agent invents architecture, library choices, or backlog plans on its own. The main session agent acts as the **Orchestrator** (`orchestrator`) and delegates analysis/proposals across the five pillars to real specialist subagents equipped with the curated skills in `.harness/skills/` (when the runtime supports subagents; otherwise declare the runtime limitation explicitly):
 
-- **Non-negotiable skill-loading rule:** Every role in `.harness/roles/roles-catalog.json` explicitly lists its `curated_skills` (`skill_id` and `.harness/skills/curated/<skill_id>/SKILL.md` path). Every Master delegation MUST include those exact `SKILL.md` paths in the subagent's prompt/system prompt, and every specialist subagent MUST read its assigned `SKILL.md` files before producing its output (never act on role-name prompting alone).
+- **Non-negotiable skill-loading rule:** Every role in `.harness/roles/roles-catalog.json` explicitly lists its `curated_skills` (`skill_id` and `.harness/skills/curated/<skill_id>/SKILL.md` path). Every Orchestrator delegation MUST include those exact `SKILL.md` paths in the subagent's prompt/system prompt, and every specialist subagent MUST read its assigned `SKILL.md` files before producing its output (never act on role-name prompting alone).
 
+- `product-specialist` (with `grill-me`, `product-brainstorming`, `write-spec`, and on-demand `competitive-brief`, `roadmap-management`, `sprint-planning`, `metrics-review`, `user-research-synthesis`, `stakeholder-comms`) for end-to-end product discovery, `PRODUCT-BRIEF.md` maintenance, roadmap, sprint planning, metrics, and stakeholder alignment;
 - `architecture-specialist` (with `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `api-design`, `architecture-decision-records`, `brownfield-retrospective`) for architectural constraints, alternatives, and **challenger review** of outdated patterns/decisions;
 - `engineering-specialist` (with `codebase-design`, `improve-codebase-architecture`, `agent-security-hardening`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `grill-me`) for stack/library/tooling compatibility and **challenger review** of doc vs. installed runtime vs. state of the art;
 - `backlog-specialist` (with `grill-with-docs`, `to-spec`) for scope decomposition, acceptance criteria, and **challenger review** of assumptions and missing edge cases.
@@ -110,9 +125,9 @@ Do **not** perform "agentic vibe coding" where a single generalist agent invents
 
 A dedicated **`challenger-specialist`** (`cross_cutting`, `read_only`) provides fresh, adversarial context without confirmation bias. Its curated skills are `grill-me`, `grill-with-docs`, `change-impact`, and `agent-security-hardening` (all already in the curated `matt-pocock` / `ecc` registry).
 
-- **Triggered at the end of each pillar (not by the Master judging technical merit):** Before a pillar specialist (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, or `review-specialist`) hands its consolidated proposal to the Master, it invokes `challenger-specialist` to critique the proposal across docs, current code, locally installed runtimes/tooling, and current industry best practices.
-- **Runtime fallback for non-nested hosts:** If the host runtime does not allow specialist subagents to spawn nested subagents, the pillar specialist emits `challenge_pending` in its output contract and the Master **mechanically routes** that package to `challenger-specialist` without evaluating its technical merit or acting as the Challenger itself.
-- **Mature handoff to the Master:** The Master receives `initial_proposal → challenger_critique → adjusted_proposal_or_open_tradeoffs`, and synthesizes a **"Critical Challenges / Risks / Modernization"** section before promoting any baseline to `CONFIRMED`.
+- **Triggered at the end of each pillar (not by the Orchestrator judging technical merit):** Before a pillar specialist (`product-specialist`, `architecture-specialist`, `engineering-specialist`, `backlog-specialist`, or `review-specialist`) hands its consolidated proposal to the Orchestrator, it invokes `challenger-specialist` to critique the proposal across docs, current code, locally installed runtimes/tooling, and current industry best practices.
+- **Runtime fallback for non-nested hosts:** If the host runtime does not allow specialist subagents to spawn nested subagents, the pillar specialist emits `challenge_pending` in its output contract and the Orchestrator **mechanically routes** that package to `challenger-specialist` without evaluating its technical merit or acting as the Challenger itself.
+- **Mature handoff to the Orchestrator:** The Orchestrator receives `initial_proposal → challenger_critique → adjusted_proposal_or_open_tradeoffs`, and synthesizes a **"Critical Challenges / Risks / Modernization"** section before promoting any baseline to `CONFIRMED`.
 - **Operator-intent nuance:** Do **not** passively accept outdated versions, legacy stacks, or old documentation choices as absolute truth — **unless** the operator explicitly stated from the outset to preserve them (e.g., keep a legacy version or avoid refactoring); even then, confirm with the operator whether that constraint still holds. Raising a challenge never authorizes editing code or upgrading dependencies without explicit operator approval.
 
 Generate or update:
@@ -125,7 +140,7 @@ Generate or update:
 
 Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile and architecture baselines are promoted to `CONFIRMED` in canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, and `decisions/`) only after explicit owner approval; writing to auxiliary memory (`ai-memory`) does not replace updating these canonical local files.
 
-### Pass 5 — integration and configuration
+### Pass 6 — integration and configuration
 
 Report the observed/configured state of **every** declared provider in `.harness/blueprint/providers.snapshot.json` (`ai-memory`, `codegraph`, `graphify`, `opentelemetry`/`phoenix`, `omniroute`, `ecc`, `matt-pocock`, etc.), explicitly explaining any deferred or unconfigured item and why. Configure only what is useful and supported:
 
@@ -139,7 +154,7 @@ Report the observed/configured state of **every** declared provider in `.harness
 
 Missing credentials or unavailable services should be reported as unconfigured, not faked.
 
-### Pass 6 — validate and report
+### Pass 7 — validate and report
 
 The agent must:
 

@@ -19,14 +19,14 @@ A nova sessao abre o repositorio-alvo como workspace primario e le:
 4. `.harness/MEMORY.md`
 5. `.harness/LOG.md`
 6. `.harness/blueprint/` (incluindo `providers.snapshot.json` local para portabilidade sem depender de path absoluto externo)
-7. `.harness/roles/` e `.harness/skills/` (catalogo dos 9 papeis especialistas por pilar e skills curadas)
+7. `.harness/roles/` e `.harness/skills/` (catalogo dos 10 papeis especialistas nos 5 pilares — incluindo Produto / `product-specialist` — e skills curadas)
 8. consultar `ai-memory` (quando disponivel) por contexto previo do projeto
 9. arquivos canonicos da stack do projeto
 
 Antes de executar, confirme Git root, remote, branch, estado do worktree,
 `workspace_kind=managed_target`, work mode e versao pinned do Harness.
 Reportar explicitamente ao operador o estado de cada provedor/etapa (inclusive
-quando adiado por falta de insumos, explicando o porquê), atuar como **Master**
+quando adiado por falta de insumos, explicando o porquê), atuar como **Orchestrator**
 delegando aos especialistas por pilar com suas skills curadas (nunca "vibe coding
 agentico" generalista — toda delegacao deve passar os paths exatos das
 `SKILL.md` mapeadas ao `roleId` em `.harness/roles/roles-catalog.json`, e o
@@ -36,9 +36,9 @@ subagente deve ler suas `SKILL.md` antes de responder), e concluir
 Antes de travar qualquer baseline como `CONFIRMED`, cada pilar aciona o
 **`challenger-specialist`** (`cross_cutting`, `read_only`, com `grill-me`,
 `grill-with-docs`, `change-impact` e `agent-security-hardening`) **ao final da
-propria etapa**, antes de entregar ao Master (se o host nao permitir delegacao
-aninhada, o pilar marca `challenge_pending` e o Master apenas roteia
-mecanicamente sem julgar o merito). O Master recebe o pacote maduro
+propria etapa**, antes de entregar ao Orchestrator (se o host nao permitir delegacao
+aninhada, o pilar marca `challenge_pending` e o Orchestrator apenas roteia
+mecanicamente sem julgar o merito). O Orchestrator recebe o pacote maduro
 (`proposta inicial -> critica do Challenger -> proposta ajustada / trade-offs`)
 e sintetiza a secao **"Critical Challenges / Risks / Modernization"** sem
 alterar codigo ou dependencias sem aprovacao. Nao aceitar passivamente versoes
@@ -79,7 +79,7 @@ Da mesma forma, agentes operando no blueprint oficial ou no repositorio central
   executar descoberta do alvo, ler arquitetura/stack do alvo ou gerar
   `PROFILE.md`/`ARCHITECTURE.md`/runner de stack.
 
-Esses agentes **nunca** devem executar a **Fase B (Onboarding AI-First Passes 0–6 ou
+Esses agentes **nunca** devem executar a **Fase B (Onboarding AI-First Passes 0–7 ou
 operacao do alvo)**, nem modificar ou interferir em arquivos de um projeto-alvo ja
 onboardado. Apenas a sessao do agente aberta diretamente no projeto-alvo opera e
 grava em sua instancia; qualquer excecao de escrita em alvo onboardado exige

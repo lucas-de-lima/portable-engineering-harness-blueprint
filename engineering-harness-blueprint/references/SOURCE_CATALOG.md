@@ -82,6 +82,9 @@ The following official/current sources were checked on **2026-11-19** for the de
     https://github.com/Arize-ai/phoenix
 35. **Graphify MCP service — separate hosted-provider documentation**  
     https://github.com/Graphify-Labs/graphify-mcp
+36. **Anthropic — Knowledge Work Plugins (Product Management)**  
+    https://github.com/anthropics/knowledge-work-plugins  
+    *Adopted as the official end-to-end Product Management skill source for the `Produto` pillar (`product-specialist`): `product-brainstorming`, `write-spec`, `competitive-brief`, `roadmap-management`, `sprint-planning`, `metrics-review`, `user-research-synthesis`, and `stakeholder-comms` (loaded on demand alongside `grill-me` from `mattpocock/skills`).*
 
 ## Research interpretation
 

@@ -5,9 +5,9 @@ product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "0.2.0"
+release_version: "0.3.0"
 active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
 active_work_item: null
 next_required_work_item: null
 next_required_work: null
-status_updated_at: "2026-12-22T22:41:00-03:00"
+status_updated_at: "2026-12-23T22:15:00-03:00"
