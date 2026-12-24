@@ -9,7 +9,8 @@ This document answers: what does each source contribute, how should it connect, 
 | Anthropic agent article | Main-loop orchestration and selective delegation | Adopt coordination/economy principles while preserving Lucas's required specialist organization | Let an external article override product decisions |
 | CodeGraph — Colby McHenry | Local code-structure knowledge graph | Use with Graphify as a complementary provider after overlap/freshness validation | Treat its graph as source of truth or duplicate every query without evaluation |
 | Google Harness² | Recursive harness refinement and experiments | Adopt learning method; inspect implementation before embedding | Treating it as generic project memory |
-| ECC | Broad engineering skills, agents, rules, hooks, security capabilities | Curate selected skills and patterns | Installing entire catalog by default |
+| ECC | Broad engineering skills, agents, rules, hooks, security capabilities | Curate selected engineering and AppSec/perimeter/cloud/agent security skills | Installing entire catalog by default |
+| Trail of Bits skills (`trailofbits/skills`) | Adversarial AppSec, sharp-edges/insecure-defaults design analysis, differential review, and open-source supply-chain auditing | Curate selected `SKILL.md` modules for the 6th Pillar (`security-specialist`) with explicit `CC-BY-SA-4.0` attribution | Stripping license/attribution metadata or loading every security skill at once |
 | OmniRoute | Multi-provider model gateway and routing | Optional model gateway adapter | Hard dependency or cost-only model selection |
 | Graphify | Structural graph connecting code with docs, SQL, configuration, and supported artifacts | Complement CodeGraph with cross-artifact queries; validate overlap, support, and provenance | Assuming inferred relations are facts; full graph in every prompt |
 | ai-memory | Persistent cross-session/agent memory and handoffs | Candidate memory provider | Treating every event/transcript as durable project knowledge |
@@ -178,3 +179,16 @@ Sources: https://www.swebench.com/verified and https://www.tbench.ai/
 **Apply:** keep them as optional future evaluation references. Harness² already provides benchmark/evaluation mechanisms in its supported framework; a separate benchmark framework is not required for initial delivery. Maintain a small project-specific regression suite and evaluate complete task outcomes.
 
 **Do not:** make these benchmark suites a mandatory dependency or confuse benchmark scores with proof that a particular project task satisfies its acceptance criteria.
+
+## 16. Trail of Bits — Agent Security & Supply Chain Skills
+
+Source: https://github.com/trailofbits/skills  
+License: **CC-BY-SA-4.0** (Creative Commons Attribution-ShareAlike 4.0 International)
+
+**Contribution:** professional, offensive/defensive security research workflows packaged in the `SKILL.md` format, complementing ECC's practical AppSec checklists with deep design-level footgun analysis (`sharp-edges`), fail-open configuration detection (`insecure-defaults`), risk-first PR/commit auditing (`differential-review`), and open-source dependency vetting (`supply-chain-risk-auditor`).
+
+**Apply:**
+- Pair with ECC's `security-review`, `security-bounty-hunter`, `web-perimeter-owasp-2025-audit`, `cloud-infrastructure-security`, `production-audit`, and `agent-security-hardening` inside the 6th Pillar (`security-specialist`), loading only the skills relevant to the active stage/surface (see `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`).
+- Keep curated Trail of Bits `SKILL.md` files isolated under `.harness/skills/curated/<skill_id>/` with preserved Trail of Bits attribution, upstream commit reference, and `CC-BY-SA-4.0` notice (`NOTICE.md` + `skills-registry.v1.json`) so attribution/share-alike obligations are cleanly honored without altering the MIT license of Harness source code.
+
+**Do not:** strip authorship/license notices, duplicate ECC's basic OWASP checklist inside new custom skills, or load all 11 security skills simultaneously when only a subset matches the task surface.

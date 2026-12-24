@@ -14,8 +14,11 @@ new or legacy software projects while keeping the upstream blueprint clean.
 The Portable Engineering Harness is an operating model and engineering toolbox
 for AI-assisted software delivery. It combines:
 
-- Four engineering pillars: architecture, software engineering, backlog
-  management, and development.
+- **Six pillars**: five sequential construction pillars (product, architecture,
+  software engineering, backlog management, and development) plus the **6th
+  cross-cutting governance pillar — Cyber Security (`security-specialist`)**,
+  operating Shift-Left (`SECURITY-BASELINE.md` + open-source supply-chain vetting)
+  and Shift-Right (adversarial audit in parallel with Code Review).
 - AI-first project discovery instead of opaque pre-install scanning.
 - Real specialist-agent delegation and evidence-backed orchestration.
 - Spec-driven implementation, pipelines, reviews, and resumable runs.
@@ -49,6 +52,7 @@ engineering-harness-blueprint/
   ...
   24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
   25_VALIDACAO_AUTONOMA_DE_PROJETOS.md
+  26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md
   AGENTS.md
   AGENT_START_HERE.md
   BLUEPRINT_STATUS.yaml
@@ -72,12 +76,15 @@ For implementation or maintenance work:
    as the ordered build backlog.
 5. Consult [`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`](engineering-harness-blueprint/25_VALIDACAO_AUTONOMA_DE_PROJETOS.md)
    for the stack-neutral autonomous validation procedure.
+6. Consult [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](engineering-harness-blueprint/26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md)
+   for the 6th Pillar (`security-specialist`), open-source supply-chain governance,
+   pre-Backlog Retro-Trigger, and the `v0.4.0` execution plan.
 
 ## Core invariants
 
 - AI remains the orchestrator; deterministic helpers provide bounded evidence,
   not hidden architectural decisions.
-- The Master Agent coordinates real specialist agents; it does not replace them.
+- The **Orchestrator** coordinates real specialist agents; it does not replace them.
 - An approved architecture baseline cannot be reopened without evidence and
   the owner's authorization.
 - Project memory is canonical for project decisions. External memory remains

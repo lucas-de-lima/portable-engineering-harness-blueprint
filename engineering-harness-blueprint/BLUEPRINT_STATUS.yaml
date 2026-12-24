@@ -5,9 +5,9 @@ product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "0.3.0"
-active_build_plan: 24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
+release_version: "0.4.0-blueprint"
+active_build_plan: 26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md
 active_work_item: null
-next_required_work_item: null
-next_required_work: null
-status_updated_at: "2026-12-23T22:15:00-03:00"
+next_required_work_item: "Propagate 6th Pillar (Cyber Security / security-specialist) to portable-engineering-harness v0.4.0"
+next_required_work: "Follow Section 8 of 26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md in M:\\Projetos\\portable-engineering-harness"
+status_updated_at: "2026-12-24T15:40:00-03:00"

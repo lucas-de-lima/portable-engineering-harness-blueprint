@@ -38,7 +38,7 @@ The AI may use a concise bootstrap prompt/skill, an optional global agent skill,
 - Prefer a managed physical copy/vendor model for project files over requiring a Git submodule. Subtree may be evaluated as an optional alternative, not the default.
 - Each installed instance records upstream version, source revision, schema version, integration providers and project profile version.
 - Upgrades must be explicit, preserve local changes, detect conflicts, and produce a report. Never silently overwrite project customizations.
-- A Master Agent coordinates the work and is primarily a management specialist. Real specialist agents are organized across architecture, engineering, backlog management, and development. A pipeline stage is not necessarily one agent, but an executor without real delegated-agent execution is unsupported.
+- An **Orchestrator** coordinates the work and is primarily a management specialist. Real specialist agents are organized across **six pillars**: product, architecture, engineering, cyber security (cross-cutting Shift-Left + Shift-Right governance), backlog management, and development. A pipeline stage is not necessarily one agent, but an executor without real delegated-agent execution is unsupported.
 - The Master may compose new task-specific pipelines or reuse project patterns. Every definition is validated against the authority, safety, evidence, and production-boundary invariants.
 - The system includes Spec-Driven Development, curated skills, structural knowledge, persistent memory, model abstraction, observability/evaluation, and evidence-based harness improvement.
 - Do not build a bespoke sandbox platform. Reuse the executor's native sandbox/approval controls where available and provide conservative project-level policies. Be transparent where a runtime lacks equivalent controls.
@@ -74,6 +74,8 @@ Read these files before implementing:
 18. `22_PLANO_DE_AMARRACAO_E_INTEGRACAO_FUNCIONAL.md` before implementing or installing integrations
 19. `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md` for build-vs-target classification
 20. `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` for all build phases, work items, dependencies, and readiness gates
+21. `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` for stack-agnostic autonomous target validation
+22. `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` for the 6th Pillar (`security-specialist`), open-source supply-chain governance, `SECURITY-BASELINE.md`, pre-Backlog Retro-Trigger, and the `v0.4.0` execution plan
 
 If any earlier section in this brief conflicts with Lucas's decisions recorded in `13_LUCAS_PRODUCT_VISION_AND_DECISIONS.md` or their detailed operational contracts in `15`–`22`, follow the later clarified decision and record any still-open implementation choice. These artifacts are design work; do not infer from them that coding is authorized or has started.
 

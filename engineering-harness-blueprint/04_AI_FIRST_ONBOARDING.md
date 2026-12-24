@@ -30,7 +30,7 @@ To prevent role confusion across sessions, separate two distinct moments:
   - **Does NOT** copy `harness_source` build artifacts (`.git`, `harness-build.yaml`, `build/`, internal `scripts/test-h*`), **does NOT** run target discovery or probe target language toolchains, and **does NOT** create `PROFILE.md`, `ARCHITECTURE.md`, or stack-specific runners.
 - **Phase B — AI-First Onboarding (Passes 0–6 below):**
   - Performed **exclusively** by the AI agent inside a session opened directly in the target repository.
-  - Reads `.harness/AGENTS.md` and `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, runs progressive discovery (Passes 0–7), starts with Product Discovery (`Pass 0`) when greenfield or when requested by the operator, proposes `PROFILE.md` / `ARCHITECTURE.md`, adapts the stack-specific `.harness/runner.mjs`, validates Pass 7, and promotes `onboarding_status: completed`.
+  - Reads `.harness/AGENTS.md` and `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, runs progressive discovery (Passes 0–7), starts with Product Discovery (`Pass 0`) when greenfield or when requested by the operator, proposes `PROFILE.md` / `ARCHITECTURE.md` / `SECURITY-BASELINE.md` (via the 6th pillar `security-specialist`), adapts the stack-specific `.harness/runner.mjs`, validates Pass 7, and promotes `onboarding_status: completed`.
 
 ## 3. Bootstrap entrypoint
 
@@ -112,18 +112,19 @@ Decide whether a structural knowledge provider is useful (`CodeGraph`, `Graphify
 
 ### Pass 5 — domain and workflow discovery (Orchestrator + Specialist Pillars + Curated Skills)
 
-Do **not** perform "agentic vibe coding" where a single generalist agent invents architecture, library choices, or backlog plans on its own. The main session agent acts as the **Orchestrator** (`orchestrator`) and delegates analysis/proposals across the five pillars to real specialist subagents equipped with the curated skills in `.harness/skills/` (when the runtime supports subagents; otherwise declare the runtime limitation explicitly):
+Do **not** perform "agentic vibe coding" where a single generalist agent invents architecture, library choices, security posture, or backlog plans on its own. The main session agent acts as the **Orchestrator** (`orchestrator`) and delegates analysis/proposals across the six pillars to real specialist subagents equipped with the curated skills in `.harness/skills/` (when the runtime supports subagents; otherwise declare the runtime limitation explicitly):
 
 - **Non-negotiable skill-loading rule:** Every role in `.harness/roles/roles-catalog.json` explicitly lists its `curated_skills` (`skill_id` and `.harness/skills/curated/<skill_id>/SKILL.md` path). Every Orchestrator delegation MUST include those exact `SKILL.md` paths in the subagent's prompt/system prompt, and every specialist subagent MUST read its assigned `SKILL.md` files before producing its output (never act on role-name prompting alone).
 
 - `product-specialist` (with `grill-me`, `product-brainstorming`, `write-spec`, and on-demand `competitive-brief`, `roadmap-management`, `sprint-planning`, `metrics-review`, `user-research-synthesis`, `stakeholder-comms`) for end-to-end product discovery, `PRODUCT-BRIEF.md` maintenance, roadmap, sprint planning, metrics, and stakeholder alignment;
 - `architecture-specialist` (with `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `api-design`, `architecture-decision-records`, `brownfield-retrospective`) for architectural constraints, alternatives, and **challenger review** of outdated patterns/decisions;
-- `engineering-specialist` (with `codebase-design`, `improve-codebase-architecture`, `agent-security-hardening`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `grill-me`) for stack/library/tooling compatibility and **challenger review** of doc vs. installed runtime vs. state of the art;
-- `backlog-specialist` (with `grill-with-docs`, `to-spec`) for scope decomposition, acceptance criteria, and **challenger review** of assumptions and missing edge cases.
+- `engineering-specialist` (with `codebase-design`, `improve-codebase-architecture`, `backend-patterns`, `change-impact`, `brownfield-retrospective`, `grill-me`) for stack/library/tooling compatibility and **challenger review** of doc vs. installed runtime vs. state of the art;
+- `security-specialist` (**6th Pillar — Cyber Security, Shift-Left**, `read_only`, loading `security-review`, `grill-with-docs`, `sharp-edges`, `insecure-defaults`, plus `supply-chain-risk-auditor` when external dependencies/lockfiles exist and `agent-security-hardening` / `cloud-infrastructure-security` when applicable) **immediately after Architecture + Engineering and before Backlog decomposition**, producing `.harness/SECURITY-BASELINE.md` (data classification/LGPD, trust boundaries, STRIDE + business-logic abuse threat model, external dependency supply-chain vetting, and mandatory `AC-SEC-*` invariants for the Backlog; see `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`);
+- `backlog-specialist` (with `grill-with-docs`, `to-spec`) for scope decomposition, acceptance criteria (incorporating mandatory `AC-SEC-*` criteria from `SECURITY-BASELINE.md`), and **challenger review** of assumptions and missing edge cases.
 
-### Constructive-challenge gate (`challenger-specialist`, end-of-pillar before handoff)
+### Constructive-challenge gate (`challenger-specialist`, end-of-pillar before handoff) & Security Separation
 
-A dedicated **`challenger-specialist`** (`cross_cutting`, `read_only`) provides fresh, adversarial context without confirmation bias. Its curated skills are `grill-me`, `grill-with-docs`, `change-impact`, and `agent-security-hardening` (all already in the curated `matt-pocock` / `ecc` registry).
+A dedicated **`challenger-specialist`** (`cross_cutting`, `read_only`) provides fresh, adversarial context on **product scope/anti-goals, architectural simplicity, and engineering stack modernization** without confirmation bias. Its curated skills are `grill-me`, `grill-with-docs`, and `change-impact` — while deep adversarial AppSec, threat modeling, and open-source supply-chain auditing are owned exclusively by **`security-specialist`** so neither role suffers cognitive dilution.
 
 - **Triggered at the end of each pillar (not by the Orchestrator judging technical merit):** Before a pillar specialist (`product-specialist`, `architecture-specialist`, `engineering-specialist`, `backlog-specialist`, or `review-specialist`) hands its consolidated proposal to the Orchestrator, it invokes `challenger-specialist` to critique the proposal across docs, current code, locally installed runtimes/tooling, and current industry best practices.
 - **Runtime fallback for non-nested hosts:** If the host runtime does not allow specialist subagents to spawn nested subagents, the pillar specialist emits `challenge_pending` in its output contract and the Orchestrator **mechanically routes** that package to `challenger-specialist` without evaluating its technical merit or acting as the Challenger itself.
@@ -134,11 +135,12 @@ Generate or update:
 
 - `PROFILE.md` — project summary and observed stack.
 - `ARCHITECTURE.md` — architecture evidence and known uncertainties.
+- `SECURITY-BASELINE.md` — data classification, trust boundaries, threat model (`TM-*`), external dependency supply-chain audit, mandatory backlog security invariants (`AC-SEC-*`), and owner-accepted residual risks.
 - `GLOSSARY.md` — project vocabulary.
 - `CONVENTIONS.md` — coding/testing practices discovered.
 - `decisions/` — only confirmed durable decisions, not speculative notes.
 
-Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile and architecture baselines are promoted to `CONFIRMED` in canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`/`ARCHITECTURE.md`, and `decisions/`) only after explicit owner approval; writing to auxiliary memory (`ai-memory`) does not replace updating these canonical local files.
+Do not invent ADRs or claim a particular architecture solely from folder names. During `pending` onboarding, `OBSERVED` discovery facts may be recorded in `LOG.md`, while profile, architecture, and security baselines are promoted to `CONFIRMED` in canonical local `.harness/` artifacts (`MEMORY.md`, `PROFILE.md`, `ARCHITECTURE.md`, `SECURITY-BASELINE.md`, and `decisions/`) only after explicit owner approval; writing to auxiliary memory (`ai-memory`) does not replace updating these canonical local files.
 
 ### Pass 6 — integration and configuration
 
@@ -163,7 +165,7 @@ The agent must:
 - Confirm `.gitignore` exists and actually ignores runtime/ephemeral paths (`.harness/runs/`, `.harness-local/`, local caches/artifacts) before marking onboarding `completed`.
 - Confirm `project-manifest.yaml` and other committed `.harness/` files contain no machine-specific absolute host paths (prefer `.harness/blueprint/providers.snapshot.json` and portable references).
 - Confirm at least one **thin root-level native entrypoint** (such as `AGENTS.md` at the repository root, plus executor-native pointers like `.agents/rules/` or `CLAUDE.md` when applicable) exists and points to `.harness/AGENTS.md` before marking `onboarding_status: completed`.
-- Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate): on every post-onboarding task, read canonical `.harness/` context, define Spec/acceptance criteria, run **`challenger-specialist`** (`read_only`, with `grill-me`, `grill-with-docs`, `change-impact`, `agent-security-hardening`) at the end of each planning/assessment pillar (or via `challenge_pending` mechanical routing by Master when nested delegation is unsupported), apply TDD (Red → Green), delegate independent review without write scope, execute the deterministic local runner, record telemetry/fallback, and update `.harness/MEMORY.md` / `.harness/LOG.md`.
+- Confirm `.harness/AGENTS.md` includes a mandatory **Daily Delivery Protocol** (anti-vibe-coding gate): on every post-onboarding task, read canonical `.harness/` context (`MEMORY.md`, `PROFILE.md`, `ARCHITECTURE.md`, `SECURITY-BASELINE.md`), define Spec/acceptance criteria (including applicable `AC-SEC-*`), vet any newly proposed external dependency before adoption (anti-slopsquatting, canonical upstream, license, maintenance, install scripts), run **`challenger-specialist`** (`read_only`, with `grill-me`, `grill-with-docs`, `change-impact`) at the end of each planning/assessment pillar (or via `challenge_pending` mechanical routing by the Orchestrator when nested delegation is unsupported), apply TDD (Red → Green), delegate **parallel independent review** without write scope to **`review-specialist`** AND **`security-specialist`** (Shift-Right, mandatory on all risk triggers defined in `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`, blocking promotion on `CRITICAL`/`HIGH` findings; skippable only for purely cosmetic/internal-doc changes with explicit logged justification), execute the deterministic local runner, record telemetry/fallback, and update `.harness/MEMORY.md` / `.harness/LOG.md`.
 - Complete and validate onboarding (`onboarding_status: completed`, `work_mode: ready`) **separately before** executing any backlog implementation story (such as `US-01`); never bundle onboarding completion and backlog implementation into a single unconfirmed batch.
 - Confirm native agent entrypoints point to the right instructions.
 - Run harmless self-checks or a small representative discovery/verification action.
@@ -246,4 +248,8 @@ Use the project owner's stated goals and stack decisions to initialize the profi
 
 ## 9. Re-onboarding / refresh
 
-A later AI-led refresh compares current evidence with the stored profile and graph metadata. It produces a proposed diff, distinguishes observed changes from hypotheses, and updates only approved project facts. Refresh must be incremental where possible and must not silently replace human-maintained documentation.
+A later AI-led refresh compares current evidence with the stored profile, security baseline, and graph metadata. It produces a proposed diff, distinguishes observed changes from hypotheses, and updates only approved project facts. Refresh must be incremental where possible and must not silently replace human-maintained documentation.
+
+### Security Retro-Trigger (projects already onboarded or paused pre-Backlog)
+
+When an existing target project upgrades to a Harness version introducing the 6th Pillar (`security-specialist`) — including projects that already completed Product (`Pass 0`), Architecture, and Engineering baselines and are paused right before Backlog decomposition — the operator may trigger a targeted **Security Shift-Left Re-Analysis** without redoing completed passes. The Orchestrator preserves existing `CONFIRMED` artifacts, delegates `security-specialist` against `PRODUCT-BRIEF.md` + `PROFILE.md` + `ARCHITECTURE.md`, escalates only if a critical flaw requires reopening Architecture, records `.harness/SECURITY-BASELINE.md` upon operator confirmation, and feeds `AC-SEC-*` directly into `backlog-specialist` (see Section 7 of `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`).

@@ -14,17 +14,17 @@ Do not collapse these concepts:
 
 Example: an idempotency failure in a consumer is an episode in memory, an edge/relationship in structural knowledge only if represented by code structure, a test result in evaluation, and possible evidence for a Harness² improvement proposal.
 
-## 2. ECC versus Matt Pocock
+## 2. ECC versus Matt Pocock versus Trail of Bits
 
-These are overlapping skill libraries, not mutually exclusive products.
+These are complementary skill libraries, not mutually exclusive products.
 
 Recommended approach:
 
-- Use ECC as a broad source for adapter patterns, hooks, selected capabilities, security and cross-agent compatibility.
-- Use Matt Pocock as a source for composable engineering methodology and selected skills such as grilling, TDD, debugging, domain modeling, codebase design, review and retrospective.
-- Curate a single capability catalog. Each capability has one canonical selected implementation and metadata describing its origin.
-- If two skills cover TDD, review, planning or debugging, compare them and choose/adapt one as the default. Do not load both by default.
-- Keep attribution/license metadata for copied or adapted content. Prefer linking to upstream or writing an original equivalent when copying is unnecessary.
+- Use ECC (`MIT`) as a broad source for adapter patterns, hooks, selected engineering capabilities, practical AppSec checklists (`security-review`, `security-bounty-hunter`), web perimeter/cloud/production auditing, and agent runtime hardening (`agent-security-hardening`).
+- Use Trail of Bits (`trailofbits/skills`, `CC-BY-SA-4.0`) to elevate the 6th Pillar (`security-specialist`) with offensive/defensive research workflows that ECC does not cover deeply: design-level footgun analysis (`sharp-edges`), fail-open configuration detection (`insecure-defaults`), external library & open-source dependency vetting (`supply-chain-risk-auditor`), and risk-first diff auditing (`differential-review`). Keep Trail of Bits `SKILL.md` files clearly attributed under `CC-BY-SA-4.0` (`NOTICE.md` + frontmatter + `skills-registry.v1.json`) without altering the MIT license of Harness code.
+- Use Matt Pocock (`MIT`) as a source for composable engineering methodology and selected skills such as grilling (`grill-me`, `grill-with-docs`), TDD, debugging, domain modeling, codebase design, review and retrospective.
+- Curate a single capability catalog. Each capability has one canonical selected implementation and metadata describing its origin and license.
+- Load security skills progressively on demand by stage (Shift-Left Threat Modeling vs. Shift-Right Diff/Exploit Audit vs. surface-specific Cloud/Edge/AI/Supply-Chain) rather than dumping every `SKILL.md` into one prompt.
 
 ## 3. Graphify and CodeGraph together
 

@@ -18,10 +18,11 @@ A nova sessao abre o repositorio-alvo como workspace primario e le:
 3. `.harness/TARGET_CONTEXT.yaml`, quando existir
 4. `.harness/MEMORY.md`
 5. `.harness/LOG.md`
-6. `.harness/blueprint/` (incluindo `providers.snapshot.json` local para portabilidade sem depender de path absoluto externo)
-7. `.harness/roles/` e `.harness/skills/` (catalogo dos 10 papeis especialistas nos 5 pilares — incluindo Produto / `product-specialist` — e skills curadas)
-8. consultar `ai-memory` (quando disponivel) por contexto previo do projeto
-9. arquivos canonicos da stack do projeto
+6. `.harness/SECURITY-BASELINE.md`, quando ja confirmado no projeto
+7. `.harness/blueprint/` (incluindo `providers.snapshot.json` local para portabilidade sem depender de path absoluto externo)
+8. `.harness/roles/` e `.harness/skills/` (catalogo dos papeis especialistas nos **6 pilares** — Produto, Arquitetura, Engenharia, Cyber Security transversal / `security-specialist`, Gestao de Backlog e Desenvolvimento — e skills curadas)
+9. consultar `ai-memory` (quando disponivel) por contexto previo do projeto
+10. arquivos canonicos da stack do projeto
 
 Antes de executar, confirme Git root, remote, branch, estado do worktree,
 `workspace_kind=managed_target`, work mode e versao pinned do Harness.
@@ -33,14 +34,19 @@ agentico" generalista — toda delegacao deve passar os paths exatos das
 subagente deve ler suas `SKILL.md` antes de responder), e concluir
 `onboarding_status: completed` **antes** de iniciar qualquer entrega de backlog.
 
-Antes de travar qualquer baseline como `CONFIRMED`, cada pilar aciona o
+Antes de travar qualquer baseline como `CONFIRMED`, cada pilar de planejamento aciona o
 **`challenger-specialist`** (`cross_cutting`, `read_only`, com `grill-me`,
-`grill-with-docs`, `change-impact` e `agent-security-hardening`) **ao final da
-propria etapa**, antes de entregar ao Orchestrator (se o host nao permitir delegacao
-aninhada, o pilar marca `challenge_pending` e o Orchestrator apenas roteia
+`grill-with-docs` e `change-impact`) **ao final da propria etapa**, e logo apos
+Arquitetura + Engenharia o Orchestrator aciona obrigatoriamente o **6o Pilar Transversal —
+Cyber Security (`security-specialist`)** (`security`, `read_only`, combinando skills de
+`ECC` e `trailofbits/skills` conforme `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`)
+para modelagem de ameacas, classificacao de dados, auditoria de dependencias externas
+(Supply Chain) e geracao de `.harness/SECURITY-BASELINE.md` + invariantes `AC-SEC-*`
+antes da decomposicao do Backlog (se o host nao permitir delegacao
+aninhada no Challenger, o pilar marca `challenge_pending` e o Orchestrator apenas roteia
 mecanicamente sem julgar o merito). O Orchestrator recebe o pacote maduro
-(`proposta inicial -> critica do Challenger -> proposta ajustada / trade-offs`)
-e sintetiza a secao **"Critical Challenges / Risks / Modernization"** sem
+(`proposta inicial -> critica do Challenger / Security -> proposta ajustada / trade-offs`)
+e sintetiza a secao **"Critical Challenges / Security / Modernization"** sem
 alterar codigo ou dependencias sem aprovacao. Nao aceitar passivamente versoes
 antigas, stacks legadas ou escolhas de doc antigo como verdade absoluta,
 **a menos que** o operador tenha dito explicitamente desde o inicio para
@@ -167,16 +173,17 @@ Regras:
 
 Nunca omitir stderr, exit code, versao ou limitacao.
 
-## 8. Revisao independente
+## 8. Revisao independente e Gate de Cyber Security
 
 Para mudanca de codigo:
 
-- especialista implementa
-- revisor sem write scope verifica diff e evidencias
+- especialista implementa (com vetting previo na Porta 1 caso proponha nova dependencia externa)
+- **`review-specialist`** (`read_only`) verifica diff, aderencia a spec, contratos e qualidade
+- **`security-specialist`** (`read_only`, **Shift-Right em paralelo ao `review-specialist`**) audita caminhos de ataque exploraveis, bordas de auth/tenant, defaults fail-open e diffs de manifestos/lockfiles/CI sempre que qualquer gatilho de risco de `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` estiver presente (dispensavel apenas em alteracoes estritamente cosmeticas/docs internas com justificativa registrada em `LOG.md`)
 - QA verifica testes
-- Master coordena sem substituir especialistas
+- Orchestrator coordena sem substituir especialistas e sem poder de perdoar findings de seguranca
 - especialistas estrategicos (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`) exercem postura **Challenger** (questionam versoes, riscos e escolhas antigas sem alterar nada sem aprovacao)
-- findings bloqueantes impedem encerramento
+- findings bloqueantes (`CRITICAL`/`HIGH` de review ou de cyber security) impedem encerramento e exigem correcao + teste de regressao (ou aceite explicito de risco residual pelo dono do produto / operador gravado em `.harness/SECURITY-BASELINE.md`)
 
 Somente quando aplicavel: arquitetura autoriza fronteiras, Lucas autoriza
 reopening reservado, homologacao externa autoriza release e producao permanece

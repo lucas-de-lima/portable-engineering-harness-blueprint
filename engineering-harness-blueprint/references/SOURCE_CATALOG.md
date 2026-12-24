@@ -86,6 +86,10 @@ The following official/current sources were checked on **2026-11-19** for the de
     https://github.com/anthropics/knowledge-work-plugins  
     *Adopted as the official end-to-end Product Management skill source for the `Produto` pillar (`product-specialist`): `product-brainstorming`, `write-spec`, `competitive-brief`, `roadmap-management`, `sprint-planning`, `metrics-review`, `user-research-synthesis`, and `stakeholder-comms` (loaded on demand alongside `grill-me` from `mattpocock/skills`).*
 
+37. **Trail of Bits — Agent Security Skills (`trailofbits/skills`)**  
+    https://github.com/trailofbits/skills  
+    *Adopted (under **CC-BY-SA-4.0**, with mandatory Trail of Bits attribution and license preservation on derived `SKILL.md` files) alongside `affaan-m/ECC` (`MIT`) to power the **6th Pillar — Cyber Security (`security-specialist`)**: `sharp-edges` (secure-by-default / footgun analysis), `insecure-defaults` (fail-open configuration detection), `supply-chain-risk-auditor` (external library/lockfile/OSV/install-script/maintainer auditing), and `differential-review` (adversarial PR/diff security auditing). See `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`.*
+
 ## Research interpretation
 
 The external sources inform methods and integrations but do not overrule product choices recorded by Lucas. For example, recommendations to use fewer agents do not remove the required specialist agents; they inform how many specialists a task should invoke.

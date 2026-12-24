@@ -21,9 +21,11 @@ Este é um baseline de produto proposto, não requisito confirmado em cada ambie
 
 Reversibilidade não basta: rede pode exfiltrar código, e scripts de instalação podem executar comandos. Avaliar fonte, conteúdo, permissões e exposição de dados em conjunto.
 
-## 3. Dependências
+## 3. Dependências e Governança Open-Source (3 Portas de Supply Chain)
 
-Antes de introduzir dependência relevante: justificar necessidade; verificar repositório/fonte oficial, maintainer, release e cadeia de distribuição; licença; manutenção; compatibilidade de plataforma; vulnerabilidades conhecidas; dependências transitivas; scripts de instalação; integridade de release/assinaturas quando disponíveis; privacidade/telemetria; alternativa nativa/vanilla; modo de remover/atualizar.
+Antes de introduzir dependência relevante: justificar necessidade (princípio *Vanilla-First*, exceto em criptografia/JWT/OAuth/sanitização onde bibliotecas padrão ouro auditadas são preferíveis a código caseiro); verificar existência real e repositório canônico oficial (prevenindo *slopsquatting* / pacotes alucinados por LLM); maintainer, concentração/abandono, release e cadeia de distribuição; compatibilidade de licença com o projeto; manutenção; compatibilidade de plataforma; vulnerabilidades conhecidas (OSV / scanners nativos / live advisories); dependências transitivas; scripts de instalação (`preinstall`/`postinstall`); integridade de release/assinaturas quando disponíveis; privacidade/telemetria; alternativa nativa/vanilla; modo de remover/atualizar.
+
+A fiscalização ativa desta política pertence ao **6º Pilar Transversal — Cyber Security (`security-specialist`)**, armado com `supply-chain-risk-auditor` (`trailofbits/skills`) e scanners determinísticos locais nas **3 Portas** definidas em `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`: (1) *Pre-Adoption Vetting* antes de instalar pacote novo; (2) *Baseline Audit* no Onboarding (`SECURITY-BASELINE.md`); e (3) *Differential Lockfile & CI Review* em qualquer diff de manifesto, lockfile, container ou workflow de CI/CD.
 
 O Harness pode executar análise e propor instalação de uma dependência autorizada. Não inferir confiança por estrelas/popularidade ou por uma ferramenta citar outra. Para binários/instaladores, registrar versão, origem e hash/atestado quando disponível. `curl | sh`/`irm | iex` não devem ser tratados como verificação em si: inspecionar método de distribuição e oferecer instalação reproduzível/configurável quando viável.
 

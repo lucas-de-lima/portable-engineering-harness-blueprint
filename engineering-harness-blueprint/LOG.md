@@ -1,5 +1,17 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — 6th Pillar (Cyber Security), 3-Gate Open-Source Supply Chain & `v0.4.0` Execution Plan
+
+- **Architecture decision (Option A3 approved by Lucas):** Designed and specified the **6th Pillar — Cyber Security (`security-specialist`, `pillar: "security"`, `writeScope: "read_only"`)** as a cross-cutting, continuous-governance pillar with veto authority over `CRITICAL`/`HIGH` vulnerabilities and supply-chain risks.
+- **Master specification created:** Added `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` anchoring the pillar in **OWASP Top 10:2025**, **OWASP Top 10 for LLM & Agentic Applications (2026)**, and a **Live Advisory & Tooling Rule** (`verified_clean` / `findings_recorded` / `unverified_offline`).
+- **Dual-entry & Challenger separation:**
+  - **Shift-Left (post-Architecture/Engineering, pre-Backlog):** Produces canonical `.harness/SECURITY-BASELINE.md` and mandatory `AC-SEC-*` backlog acceptance criteria.
+  - **Shift-Right (Daily Delivery Protocol, parallel to `review-specialist`):** Runs adversarial diff, exploit-path, and lockfile/CI review on all objective risk triggers; blocks convergence on unresolved `CRITICAL`/`HIGH` findings.
+  - Focused `challenger-specialist` exclusively on product scope/anti-goals, architectural simplicity, and stack modernization (preventing cognitive dilution).
+- **3-Gate External Dependency & Open-Source Supply Chain Governance:** Formalized Pre-Adoption Vetting (anti-slopsquatting, license, maintenance, install-script inspection), Onboarding Baseline Audit, and Differential Lockfile/CI Review, powered by `trailofbits/skills` (`supply-chain-risk-auditor`, `sharp-edges`, `insecure-defaults`, `differential-review` under `CC-BY-SA-4.0` with preserved attribution) paired with `affaan-m/ECC` (`security-review`, `security-bounty-hunter`, `web-perimeter-owasp-2025-audit`, `cloud-infrastructure-security`, `production-audit`, `agent-security-hardening`).
+- **Pre-Backlog Security Retro-Trigger & Executor Handoff:** Specified the exact re-entry workflow for projects paused pre-Backlog and wrote a step-by-step, file-by-file execution plan (Section 8 of Doc 26) for the implementation agent to build `portable-engineering-harness` `v0.4.0`.
+- **Blueprint synchronization:** Updated `03`, `04`, `05`, `06`, `16`, `20`, `25`, `README.md` (root and package), `AGENTS.md`, `AGENT_START_HERE.md`, `BLUEPRINT_STATUS.yaml`, `MEMORY.md`, `references/SOURCE_CATALOG.md`, `references/INTEGRATION_NOTES.md`, `diagrams/architecture.mmd`, `diagrams/pipeline.mmd`, and verified all SHA-256 entries in `PACKAGE_MANIFEST.json`.
+
 ## 2026-12-23 — Greenfield Pass 0 E2E validation SUCCESS & Phase A guardrail (`verify-phase-a.mjs`)
 
 - **Live greenfield E2E validation:** Tested `v0.3.0` in an empty directory with a raw brainstorming dump (`projeto-dilema-assambleia-virtual-de-moradores`). Verified Turn-1 auto-load, real `product-specialist` delegation with physical `SKILL.md` reads, `grill-me` interview, `challenger-specialist` review, `PRODUCT-BRIEF.md` gate, and parallel `architecture-specialist` + `engineering-specialist` → `challenger-specialist` flow.

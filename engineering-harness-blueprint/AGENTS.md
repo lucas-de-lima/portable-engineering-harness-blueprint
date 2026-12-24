@@ -16,7 +16,7 @@ This directory is the specification package for the Portable Engineering Harness
 
 ## Preserve product invariants
 
-- The Master Agent is a management coordinator. Real specialist agents form the architecture, engineering, backlog-management, and development pillars; persona switching is not a substitute for delegated agents.
+- The **Orchestrator** is a management coordinator. Real specialist agents form the **six pillars**: product, architecture, engineering, cyber security (`security-specialist` — cross-cutting Shift-Left + Shift-Right governance), backlog-management, and development; persona switching is not a substitute for delegated agents.
 - Until a release-ready decision is recorded, work in a `harness_source` repository is `harness_build`; do not treat the Harness source as a managed target system or invent target-system feature work.
 - A fixture used to validate the Harness is `harness_fixture`/`harness_verification`, not the user's undisclosed product.
 - Pipelines may be composed dynamically, but every run must preserve authority, evidence, safety, and production-boundary rules.

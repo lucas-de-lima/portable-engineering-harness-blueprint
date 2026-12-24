@@ -18,6 +18,7 @@
 10. Before implementing providers or running upstream installers, use [`22_PLANO_DE_AMARRACAO_E_INTEGRACAO_FUNCIONAL.md`](22_PLANO_DE_AMARRACAO_E_INTEGRACAO_FUNCIONAL.md) as the shared-capability and functional-installation contract.
 11. Read [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml), [`23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md`](23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md), and [`24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`](24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md) to determine whether work is on the Harness itself and which task comes next.
 12. For autonomous testing of an existing target, use [`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`](25_VALIDACAO_AUTONOMA_DE_PROJETOS.md).
+13. For the **6th Pillar (Cyber Security, Open-Source Supply Chain & Execution Plan for `v0.4.0`)**, read [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md).
 
 **Precedence:** where original requirements conflict with Lucas's clarified decisions in document 13 or its operational specifications in documents 15–21, the clarified decisions and newer specifications govern. Document 13 marks confirmed choices versus proposals; documents 15–21 do not imply implementation has started.
 
@@ -41,7 +42,7 @@ The system combines these capability areas:
 
 - **AI-first from moment zero.** No mandatory pre-AI scanner, wizard, installer, or large opaque script. The AI agent leads discovery, decides what to inspect, invokes bounded deterministic helpers when useful, interprets evidence, creates project artifacts, and validates the result.
 - A CLI may exist later as an optional convenience for deterministic operations. A mandatory `harness install <path>` command is **not** the onboarding architecture.
-- The **Orchestrator** coordinates the E2E pipeline and is a management specialist, not a persona for the other disciplines. Real specialist agents form **five pillars**: product, architecture, engineering, backlog management, and development.
+- The **Orchestrator** coordinates the E2E pipeline and is a management specialist, not a persona for the other disciplines. Real specialist agents form **six pillars**: five sequential construction pillars (product, architecture, engineering, backlog management, and development) plus the **6th cross-cutting governance pillar — Cyber Security (`security-specialist`)**, operating Shift-Left (Threat Modeling + Supply Chain Vetting → `SECURITY-BASELINE.md` before Backlog) and Shift-Right (Adversarial Diff/Exploit Audit in parallel with Code Review).
 - Stages and agents do not map one-to-one, but an executor without real subagent delegation is unsupported. Pipeline composition and the number of specialists invoked remain problem-dependent.
 - Keep the harness generic. Project expertise comes from AI-led onboarding, project-local configuration, verified project knowledge, and project-owned artifacts—not hard-coded stacks.
 - Keep the upstream harness repository separate from the copied/versioned project instance.
@@ -71,7 +72,7 @@ The system combines these capability areas:
 | `13_LUCAS_PRODUCT_VISION_AND_DECISIONS.md` | Product-owner vision, clarified decisions, operating model, and open questions |
 | `14_ROTEIRO_DE_SESSOES_E_INICIO_DA_IMPLEMENTACAO.md` | Recommended design-session sequence and gate for starting implementation |
 | `15_MODELO_DE_EXECUCAO_E_ADAPTERS.md` | Real multi-agent execution contract and executor capability matrix |
-| `16_PILARES_AGENTES_E_PIPELINES.md` | Five-pillar roles (including Produto / `product-specialist`), specialist contracts, and dynamic pipeline validation |
+| `16_PILARES_AGENTES_E_PIPELINES.md` | Six-pillar roles (including Produto / `product-specialist` and Cyber Security / `security-specialist`), specialist contracts, and dynamic pipeline validation |
 | `17_CICLO_DE_VIDA_E_GOVERNANCA.md` | Installation/resume modes, architecture authority, homologation and GMUD |
 | `18_MEMORIA_E_CONTRATOS_DE_ARTEFATOS.md` | Canonical memory, event/run/evidence/handoff models |
 | `19_INTEGRACOES_E_ARQUITETURA_DE_CONHECIMENTO.md` | Graph tools, external knowledge, skills, memory and optional providers |
@@ -81,6 +82,7 @@ The system combines these capability areas:
 | `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md` | Workspace identities and explicit modes distinguishing Harness construction from target-system delivery |
 | `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` | Ordered build backlog, phase dependencies/gates, handoff contract, and complete readiness definition |
 | `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` | Stack-agnostic autonomous target-project validation procedure |
+| `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` | 6th Pillar (Cyber Security) Shift-Left/Shift-Right architecture, 3-gate Open-Source Supply Chain governance, `SECURITY-BASELINE.md` contract, pre-Backlog Retro-Trigger, and step-by-step implementation brief for `portable-engineering-harness` `v0.4.0` |
 | `examples/GREENFIELD_BRAINSTORM_PROMPT.md` | Example prompts for Pass 0 greenfield Product Discovery (3 input tiers) |
 | `BLUEPRINT_STATUS.yaml` | Current package/product status, active target flag, and first build work item |
 | `references/SOURCE_CATALOG.md` | All supplied and added links |

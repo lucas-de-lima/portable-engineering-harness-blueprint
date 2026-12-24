@@ -24,21 +24,21 @@ A pipeline is not merely a linear series of prompts. It defines:
 - **Tool:** a deterministic or external operation (read a file, run tests, query a graph, make a Git branch, etc.).
 - **Artifact:** a durable result produced or consumed by a stage.
 
-Stages and agents do not map one-to-one: a specialist may participate in multiple stages and a stage may require multiple specialists. The product nevertheless requires real specialist agents in the four pillars, selected for the task and invoked through an executor with genuine delegation. The Master coordinates but does not replace specialists with personas. Deterministic checks should not consume an LLM call unnecessarily.
+Stages and agents do not map one-to-one: a specialist may participate in multiple stages and a stage may require multiple specialists. The product nevertheless requires real specialist agents across the six pillars (five construction pillars plus the cross-cutting Cyber Security pillar), selected for the task and invoked through an executor with genuine delegation. The Orchestrator coordinates but does not replace specialists with personas. Deterministic checks should not consume an LLM call unnecessarily.
 
 ## 3. Default feature-development pipeline
 
 ```mermaid
 flowchart TD
   A[Intake] --> B[Discovery]
-  B --> C[Specification]
-  C --> D[Planning]
+  B --> C["Specification + Security Invariants (AC-SEC)"]
+  C --> D["Planning + Dependency Vetting"]
   D --> E[Implementation]
   E --> F[Verification]
   F -->|Fail, within retry budget| G[Diagnosis / Debugging]
   G --> E
-  F -->|Pass| H[Independent Review]
-  H -->|Changes requested| E
+  F -->|Pass| H["Parallel Independent Review (review-specialist + security-specialist)"]
+  H -->|Changes or Blocking Security Finding| E
   H -->|Approved| I[Convergence]
   I -->|Criteria incomplete| C
   I -->|Complete| J[Handoff & Memory]
@@ -146,19 +146,19 @@ Learning experiments are not an ordinary stage that mutates the harness after ev
 
 **Gate:** all required checks pass or an explicitly approved exception is recorded. A failed gate enters bounded diagnosis, not an infinite loop.
 
-### 4.7 Review
+### 4.7 Review and Adversarial Cyber Security Gate
 
-**Purpose:** independently evaluate the change against the spec and project standards.
+**Purpose:** independently evaluate the change against the spec, project standards, and adversarial security/supply-chain threat vectors.
 
 **Actions:**
-- Prefer a fresh context for independent review when useful.
-- Review two axes: requirement/spec fidelity and engineering standards/risk.
-- Inspect correctness, security, architecture, maintainability, tests, compatibility, and operational impact.
-- Findings must cite concrete files/lines or reproducible evidence.
+- Run fresh, read-only contexts for independent review (`review-specialist`) and, whenever any risk trigger in `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` applies, parallel adversarial security auditing (`security-specialist`).
+- `review-specialist` evaluates requirement/spec fidelity, code quality, architecture alignment, maintainability, tests, and compatibility.
+- `security-specialist` evaluates exploitable attack paths (OWASP Top 10:2025, OWASP LLM/Agentic 2026 when applicable), auth/tenant boundaries, fail-open/sharp-edge defaults, and any external dependency/lockfile/CI changes (`supply-chain-risk-auditor` + `differential-review`).
+- Findings must cite concrete files/lines, manifest entries, or reproducible attack/evidence paths.
 
-**Output:** `ReviewReport` with severity and disposition.
+**Output:** `ReviewReport` and `SecurityAuditReport` (when triggered) with severity and disposition.
 
-**Gate:** no unresolved blocking/high-severity finding, or explicit human acceptance of remaining risk.
+**Gate:** no unresolved blocking (`CRITICAL`/`HIGH`) quality or security finding, or explicit product-owner/operator acceptance of residual risk recorded in `.harness/SECURITY-BASELINE.md` (never waived autonomously by the Orchestrator).
 
 ### 4.8 Convergence
 

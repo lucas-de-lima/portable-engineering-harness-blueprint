@@ -112,11 +112,22 @@
   - `09_OBSERVABILITY_EVALUATION_AND_LEARNING.md`: standardized `otlp-http-proto` (`application/x-protobuf`) for Phoenix `/v1/traces` export (avoiding `HTTP 415` on `application/json`) via a reusable Harness helper with redacted local fallback.
   - `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`: standardized providing a reusable, stack-agnostic target-runner helper/template parameterized by project-approved commands.
 
-## Next planned Blueprint checkpoint — Cyber Security (PENDING)
+## 6th Pillar (Cyber Security & Open-Source Supply Chain) Blueprint checkpoint — 2026-12-24 (SPECIFIED — READY FOR EXECUTOR)
 
-- **Topic:** Dedicated **Cyber Security** capability (adversarial, ruthless security review similar in posture to `challenger-specialist`).
-- **Context:** Not yet addressed as a first-class discipline in the Harness; high priority given modern security risks.
-- **Open design question:** Evaluate whether it should become a **6th Pillar** (alongside `Produto`, `Arquitetura`, `Engenharia`, `Gestão de Backlog`, `Desenvolvimento`) or a dedicated `cross_cutting` specialist role. Needs deeper discussion before editing specs.
+- **Decision approved by Lucas (Option A3):** Adopted **Cyber Security** (`pillar: "security"`, role: `security-specialist`, `writeScope: "read_only"`) as the **6th Pillar (Cross-Cutting & Continuous Governance)** alongside the 5 sequential construction pillars (`Produto`, `Arquitetura`, `Engenharia`, `Gestão de Backlog`, `Desenvolvimento`).
+- **Canonical specification & execution brief:** [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md), synchronized across `03`, `04`, `05`, `06`, `16`, `20`, `25`, `README.md`, `AGENTS.md`, `AGENT_START_HERE.md`, `references/SOURCE_CATALOG.md` (added item 37: `trailofbits/skills`), `references/INTEGRATION_NOTES.md`, and `diagrams/*.mmd`.
+- **Key architectural mechanics:**
+  1. **Dual-entry lifecycle:**
+     - **Shift-Left (after Architecture + Engineering, before Backlog):** Threat Modeling (STRIDE + business-logic abuse + sharp-edges/insecure-defaults), data classification (LGPD/PII), and external dependency vetting → produces canonical **`.harness/SECURITY-BASELINE.md`** and injects mandatory **`AC-SEC-*`** criteria into the Backlog.
+     - **Shift-Right (Daily Delivery Protocol, in parallel with `review-specialist`):** Adversarial diff & exploit-path auditing on all objective risk triggers (auth/session/RLS, user inputs/uploads/parsers, DB/migrations, critical business logic/concurrency, outbound HTTP/webhooks, external dependency/lockfile/CI changes, env/secrets/headers/CORS, AI/LLM/MCP). `CRITICAL`/`HIGH` findings block convergence/homologation (`changes_requested` requiring fix + security regression test); residual-risk waivers belong exclusively to the Product Owner / Operator (never the Orchestrator).
+  2. **Clean cognitive separation from `challenger-specialist`:** `challenger-specialist` focuses strictly on product scope/anti-goals, architectural simplicity, and stack modernization (`grill-me`, `grill-with-docs`, `change-impact`), while `security-specialist` owns 100% of adversarial AppSec, Red Team attack paths, and Supply Chain auditing.
+  3. **3-Gate Open-Source Supply Chain Governance (OWASP A03:2025):** (Gate 1) Pre-adoption vetting (Vanilla-first except crypto/auth/sanitization, anti-slopsquatting/hallucinated package check, maintainer/abandonment/license check, `preinstall`/`postinstall` inspection); (Gate 2) Onboarding baseline lockfile/CI-SHA/CVE audit; (Gate 3) Differential lockfile & CI workflow review on every PR/story. Includes **Live Advisory & Tooling Rule** (use deterministic local scanners / web advisories when available, or explicitly mark `unverified_offline`).
+  4. **Curated skill arsenal (`ECC` MIT + `trailofbits/skills` CC-BY-SA-4.0 + `matt-pocock` MIT, loaded progressively on demand):**
+     - `trailofbits/skills` (`CC-BY-SA-4.0`, preserving Trail of Bits attribution and `NOTICE.md`): `sharp-edges`, `insecure-defaults`, `supply-chain-risk-auditor`, `differential-review`.
+     - `affaan-m/ECC` (`MIT`): `security-review`, `security-bounty-hunter`, `web-perimeter-owasp-2025-audit`, `cloud-infrastructure-security`, `production-audit`, `agent-security-hardening`.
+     - `mattpocock/skills` (`MIT`): `grill-with-docs`.
+  5. **Pre-Backlog Security Retro-Trigger:** Documented in `04` (Section 9) and `26` (Section 7) so an already-onboarded target project paused right before Backlog decomposition (such as Lucas's active project) can upgrade `.harness/`, run Shift-Left `security-specialist` against existing `PRODUCT-BRIEF.md` + `PROFILE.md` + `ARCHITECTURE.md` without losing confirmed work, lock `SECURITY-BASELINE.md`, and feed `AC-SEC-*` directly into Backlog cards.
+- **Next step (delegated to executor agent):** Execute **Section 8 of `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`** in `M:\Projetos\portable-engineering-harness` to release `v0.4.0`, then apply the upgraded payload + Security Retro-Trigger to the paused target project.
 
 ## Greenfield validation checkpoint — 2026-12-23 (SUCCESS)
 

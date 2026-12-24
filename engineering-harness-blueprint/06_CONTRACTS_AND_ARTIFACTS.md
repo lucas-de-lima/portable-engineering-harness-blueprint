@@ -156,9 +156,18 @@ For each check, record:
 
 Do not mark skipped checks as passed.
 
-### 3.9 ReviewReport
+### 3.9 ReviewReport and SecurityAuditReport
 
-Record findings by severity, file/line or evidence reference, rationale, relation to spec/standards, suggested change, and disposition. Distinguish blocking findings from suggestions.
+`ReviewReport` records code/spec review findings by severity, file/line or evidence reference, rationale, relation to spec/standards, suggested change, and disposition.
+
+`SecurityAuditReport` (produced by `security-specialist` in Shift-Right parallel review, paired with `.harness/SECURITY-BASELINE.md` from Shift-Left Threat Modeling & Supply Chain Vetting; see `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`) records:
+- evaluated risk triggers (or explicit Orchestrator skip justification for purely cosmetic/doc edits);
+- exploitable attack paths (`source -> path -> sink`, mapped to OWASP Top 10:2025 / OWASP LLM & Agentic 2026);
+- external dependency / lockfile / CI supply-chain audit status (`verified_clean`, `findings_recorded`, or `unverified_offline`);
+- severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`) and blocking disposition (`approved` vs. `changes_requested`);
+- required security regression test or owner-approved residual-risk reference in `SECURITY-BASELINE.md`.
+
+Distinguish blocking findings from suggestions. Unresolved `CRITICAL` or `HIGH` security findings block convergence and homologation.
 
 ### 3.10 ConvergenceReport
 
