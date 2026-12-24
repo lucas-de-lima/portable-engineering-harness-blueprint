@@ -127,6 +127,14 @@
   - Dispatched parallel real subagents: `architecture-specialist` (`continuity` with literal refs) separated global identity tables from RLS multi-tenant tables (`users`, `user_identities`, `unit_invites`, `totp_factors`, `totp_recovery_codes`, `sessions.aal`), while a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` (OAuth PKCE/`nonce`, `email_verified=true` + immutable `sub`, `mfa_pending` → `mfa_verified` session rotation, encrypted `totp_secret` + hashed recovery codes, anti-brute-force/anti-replay) and emitted `AC-SEC-11`..`AC-SEC-15`.
   - Logged complete audit trail in `.harness/LOG.md` (`roleId`, `contextMode`, `contextRefs`, `decision_type: delta_revalidated`). Ready to highlight in future README feature list.
 
+## 2026-12-24 — `v0.6.2`: Story Delivery Hard-Gate (Mandatory `development-specialist` + Automatic Shift-Right)
+
+- **Problem identified during live `US-01` validation (`quorum-assembleias`):** Even on a scaffold story, the Orchestrator coded directly in its own context (skipping `development-specialist`), declared `US-01` "concluída", and asked the operator if they wanted to run Shift-Right or skip straight to commit/push and `US-02`.
+- **Implemented hard-gate (`v0.6.2`):**
+  1. **No inline coding:** Orchestrator is strictly a coordinator and must **never** write application/test/migration code in its own context — every `US-*` delegates to real **`development-specialist`** (`assigned_write`, `continuity`, TDD Red → Green).
+  2. **Automatic parallel Shift-Right (never optional, never ask):** Immediately after `development-specialist` finishes, run **`review-specialist` + `security-specialist`** (`read_only`, `fresh_adversarial`) in parallel. Forbidden to declare `done` or ask *"run Shift-Right or commit/advance?"*. Only purely cosmetic/docs diffs may skip `security-specialist` with explicit `security_gate: skipped (reason: ...)`.
+  3. **Mandatory `.harness/LOG.md` proof before reporting:** `dev_agent: development-specialist`, `review_gate: approved`, `security_gate: approved` (or justified `skipped`).
+
 ## 2026-12-24 — `v0.6.0`: Project Identity & Git Bootstrap Gate (Greenfield)
 
 - **Problem identified during live greenfield validation:** On `projeto-dilema-assambleia-virtual-de-moradores`, onboarding reached `onboarding_status: completed` and `work_mode: delivery` **without** confirming the official product/project name, initializing Git (`git init` + initial baseline commit), or deciding on a remote GitHub repository.
@@ -142,6 +150,13 @@
   - Root **`README.md`** (product name, 1–2 line summary, current status, stack summary, quick links to `PRODUCT-BRIEF.md`, `ARCHITECTURE.md`, `BACKLOG.md`, `.harness/SECURITY-BASELINE.md`).
   - GitHub **`description`** (1 sentence) and **4–6 relevant `topics`** (via `gh repo create` / `gh repo edit` when authenticated).
   - Optional initial Git tag (`v0.0.1-baseline`). No premature CI/CD, fake badges, or unapproved `LICENSE`.
+
+## Future topic checkpoint — 2026-12-24: Optional Polish — English Base & Prompt-0 Language Detection
+
+- **Idea (2 steps):**
+  1. **English canonical base:** translate the Blueprint and `portable-engineering-harness` (docs, templates, prompts, code) to English as the single base language.
+  2. **Prompt-0 language detection (`docs_language` & `code_language`):** detect the operator's language from Prompt 0 (chat follows it automatically) and, at the end of the first turn/Pass 0, confirm once what language to persist in `.harness/project-manifest.yaml` for **documentation/artifacts (`docs_language`)** and **code/identifiers/commits (`code_language`)** (e.g., `pt-BR` for docs + `en` for code, all `en`, or all operator language).
+- **Status:** Optional refinement checkpoint (backlog/future).
 
 ## Future topic checkpoint — 2026-12-24: Optional Polish — Agnostic `.harness/commands/` & Slash-Command Wrappers
 

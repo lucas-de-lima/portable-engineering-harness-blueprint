@@ -1,5 +1,13 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.6.2`: Story Delivery Hard-Gate
+
+- Fixed live `US-01` regression (`quorum-assembleias`) where the Orchestrator coded inline and asked to skip Shift-Right. Enforced mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, forbidden to ask/skip), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before presenting any `US-*` as complete.
+
+## 2026-12-24 — Optional refinement checkpoint: English base & Prompt-0 language detection
+
+- Recorded 2-step optional refinement in `MEMORY.md`: translate Blueprint + `portable-engineering-harness` to English as the canonical base, and add Prompt-0 language detection confirming `docs_language` and `code_language` in `.harness/project-manifest.yaml`.
+
 ## 2026-12-24 — `v0.6.1`: Presentable Repository Baseline (Git Bootstrap Gate refinement)
 
 - Extended the `v0.6.0` Git Bootstrap Gate so remote GitHub repositories are never left bare ("Add a README" / empty About): require initial root `README.md`, GitHub `description`, 4–6 `topics` (via `gh` when available), and optional `v0.0.1-baseline` tag (no premature CI/CD or unapproved `LICENSE`).
