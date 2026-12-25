@@ -4,10 +4,11 @@
  * Runs all mandatory checks in sequence and exits 1 on the FIRST failure:
  *   1. Blueprint integrity, SSOT status, and hygiene (verify-blueprint.mjs)
  *   2. Executable Harness hardening tests (test-v1-hardening.mjs)
- *   3. Target project physical Phase-A check including SKILL.md files (verify-phase-a.mjs)
+ *   3. Target project physical Phase-A check (verify-phase-a.mjs)
+ *   4. Full skills-registry.v1.json physical check (every installed_path exists & >= 100 bytes)
  *
  * Usage:
- *   node scripts/verify-all.mjs [--target <target-project-root>] [--harness <harness-root>]
+ *   node scripts/verify-all.mjs [--target <root1,root2>] [--harness <harness-root>]
  */
 
 import { spawnSync } from "node:child_process";
@@ -27,9 +28,9 @@ const HARNESS_ROOT = hIdx !== -1
   ? path.resolve(args[hIdx + 1])
   : path.resolve(BLUEPRINT_ROOT, "..", "portable-engineering-harness");
 
-const TARGET_ROOT = tIdx !== -1
-  ? path.resolve(args[tIdx + 1])
-  : path.resolve(BLUEPRINT_ROOT, "..", "quorum-assembleias");
+const rawTargets = tIdx !== -1
+  ? args[tIdx + 1].split(",").map((p) => path.resolve(p.trim())).filter(Boolean)
+  : [path.resolve(BLUEPRINT_ROOT, "..", "quorum-assembleias")];
 
 const steps = [
   {
@@ -44,24 +45,25 @@ const steps = [
   },
 ];
 
-if (fs.existsSync(TARGET_ROOT)) {
+for (const targetRoot of rawTargets) {
+  if (!fs.existsSync(targetRoot)) {
+    console.error(`[FAIL] Target directory not found: ${targetRoot}`);
+    process.exit(1);
+  }
   steps.push({
-    name: `Target Phase-A & physical SKILL.md check (${path.basename(TARGET_ROOT)})`,
+    name: `Target Phase-A check (${path.basename(targetRoot)})`,
     cmd: process.execPath,
     args: [
       path.join(HARNESS_ROOT, "scripts", "verify-phase-a.mjs"),
       "--target",
-      TARGET_ROOT,
+      targetRoot,
     ],
   });
-} else {
-  console.error(`[FAIL] Target directory not found: ${TARGET_ROOT}`);
-  process.exit(1);
 }
 
 for (let i = 0; i < steps.length; i++) {
   const step = steps[i];
-  console.log(`\n[STEP ${i + 1}/${steps.length}] ${step.name}`);
+  console.log(`\n[STEP ${i + 1}/${steps.length + 1}] ${step.name}`);
   const res = spawnSync(step.cmd, step.args, { stdio: "inherit" });
   if (res.status !== 0) {
     console.error(`\n[VERIFY-ALL FAIL] Stopped at step ${i + 1}: ${step.name} (exit=${res.status ?? 1})`);
@@ -69,4 +71,33 @@ for (let i = 0; i < steps.length; i++) {
   }
 }
 
-console.log(`\n[VERIFY-ALL PASS] All ${steps.length}/${steps.length} chained checks succeeded.`);
+// Final step: verify EVERY skill in skills-registry.v1.json exists and is non-empty (>= 100 bytes)
+console.log(`\n[STEP ${steps.length + 1}/${steps.length + 1}] Full skills-registry.v1.json physical check`);
+const registryPath = path.join(HARNESS_ROOT, "config", "skills-registry.v1.json");
+if (!fs.existsSync(registryPath)) {
+  console.error(`[VERIFY-ALL FAIL] Missing registry: ${registryPath}`);
+  process.exit(1);
+}
+const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
+const missingOrEmpty = [];
+for (const targetRoot of rawTargets) {
+  for (const entry of registry.skills || []) {
+    if (!entry.installed_path) continue;
+    const full = path.join(targetRoot, entry.installed_path);
+    if (!fs.existsSync(full)) {
+      missingOrEmpty.push(`${path.basename(targetRoot)}: MISSING ${entry.installed_path}`);
+      continue;
+    }
+    const stat = fs.statSync(full);
+    if (stat.size < 100) {
+      missingOrEmpty.push(`${path.basename(targetRoot)}: EMPTY/STUB (${stat.size}B) ${entry.installed_path}`);
+    }
+  }
+}
+if (missingOrEmpty.length > 0) {
+  console.error(`\n[VERIFY-ALL FAIL] ${missingOrEmpty.length} skill(s) missing or empty in target(s):`);
+  for (const item of missingOrEmpty) console.error(`  - ${item}`);
+  process.exit(1);
+}
+
+console.log(`\n[VERIFY-ALL PASS] All ${steps.length + 1}/${steps.length + 1} chained checks succeeded.`);
