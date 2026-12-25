@@ -105,4 +105,26 @@ if (missingOrEmpty.length > 0) {
   process.exit(1);
 }
 
-console.log(`\n[VERIFY-ALL PASS] All ${steps.length + 1}/${steps.length + 1} chained checks succeeded.`);
+// Cross-check: every skill_id -> role_id in skills-registry.v1.json MUST exist in roles-catalog.v1.json
+console.log(`\n[STEP ${steps.length + 2}/${steps.length + 2}] Cross-check skills-registry.v1.json <-> roles-catalog.v1.json`);
+const rolesCatalogPath = path.join(HARNESS_ROOT, "config", "roles-catalog.v1.json");
+const rolesCatalog = JSON.parse(fs.readFileSync(rolesCatalogPath, "utf8").replace(/^\uFEFF/, ""));
+const roleList = rolesCatalog.roles || rolesCatalog;
+const unmapped = [];
+for (const s of skillEntries) {
+  for (const rid of s.role_ids || []) {
+    const r = roleList.find((x) => x.roleId === rid || x.id === rid);
+    if (!r) continue;
+    const cs = r.curated_skills || [];
+    if (!cs.some((c) => (typeof c === "string" ? c : c.skill_id) === s.skill_id || (typeof c === "string" && c.includes(s.skill_id)))) {
+      unmapped.push(`${s.skill_id} -> ${rid}`);
+    }
+  }
+}
+if (unmapped.length > 0) {
+  console.error(`\n[VERIFY-ALL FAIL] ${unmapped.length} role->skill mapping(s) missing in roles-catalog.v1.json:`);
+  for (const u of unmapped) console.error(`  - ${u}`);
+  process.exit(1);
+}
+
+console.log(`\n[VERIFY-ALL PASS] All ${steps.length + 2}/${steps.length + 2} chained checks succeeded.`);
