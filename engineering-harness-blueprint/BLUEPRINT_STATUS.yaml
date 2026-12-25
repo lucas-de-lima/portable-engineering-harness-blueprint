@@ -7,8 +7,8 @@ product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "1.2.0-blueprint"
-executable_harness_latest_verified: "1.2.0"
+release_version: "1.2.1-blueprint"
+executable_harness_latest_verified: "1.2.1"
 active_build_plan: 29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md
 active_work_item: null
 next_required_work_item: "Design & build Harness CLI / unified version-bump, path-registry, and atomic propagation script"
