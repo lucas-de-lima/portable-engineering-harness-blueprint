@@ -8,6 +8,15 @@
 
 ## Open checkpoint — 2026-12-25: Harness CLI / Unified Sync & Registry Scripts
 
+## Recurring failure & inviolable lesson — 2026-12-25: NEVER declare done before physical verification
+
+- **What kept failing:** Multiple times in a row, work was reported as "done" after only updating paper/JSON (`BLUEPRINT_STATUS.yaml`, `skills-registry.v1.json`, stale target folder name), without physically verifying on disk (`SKILL.md` actually downloaded & installed at `installed_path`, real `<target-project>` path, `portable-engineering-harness` state, and `MEMORY.md` SSOT).
+- **Mandatory local gates now enforced:**
+  1. Root `AGENTS.md` + `engineering-harness-blueprint/AGENTS.md`: **NO task is complete** until `node scripts/verify-all.mjs` exits `0`.
+  2. `scripts/verify-all.mjs` chains 4 fail-fast checks: `verify-blueprint.mjs` → `test-v1-hardening.mjs` → `verify-phase-a.mjs` → full `skills-registry.v1.json` physical check (`>= 100` bytes).
+  3. `harness-update.mjs --apply` fails closed (`ok: false`, `exit 1`) if any `skills-registry.v1.json` `SKILL.md` is missing or empty (`< 100` bytes).
+  4. Local `.git/hooks/pre-push` executes `node scripts/verify-all.mjs` before allowing any push.
+
 - **Problem:** Repeated manual drift when bumping versions, finding/updating renamed target-project paths, and propagating across Blueprint → `portable-engineering-harness` → installed target projects.
 - **Desired capability:** Build a lightweight CLI/script suite (zero-dependency Node `.mjs`) providing:
   1. Single-command version bump + SSOT validation across Blueprint & `portable-engineering-harness`.

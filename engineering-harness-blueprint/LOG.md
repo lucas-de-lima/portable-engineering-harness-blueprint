@@ -398,3 +398,8 @@
   - `review-specialist` (read-only) → `approved`, 0 blocking findings
   - `node .harness/runner.mjs` (`run-2026-12-23T01-36-41-747Z`, `completed`) + `MEMORY.md`/`LOG.md` updated.
 - Moved `ai-memory` `unrelated-personal-project`/GABS rule out of global cross-project `scope: "profile"` and pinned it inside `default/unrelated-personal-project-scope`.
+
+## 2026-12-25 — Recurring failure logged & local hard gates enforced
+
+- **Failure:** Repeatedly reported tasks complete after updating metadata/JSON (`BLUEPRINT_STATUS.yaml`, `skills-registry.v1.json`, stale target path) without verifying physical state on disk (actual `SKILL.md` downloads/installs, real `<target-project>` path, and `portable-engineering-harness` version).
+- **Fix enforced:** Added root `AGENTS.md`, updated `engineering-harness-blueprint/AGENTS.md`, chained 4/4 fail-fast checks in `scripts/verify-all.mjs` (including full `skills-registry.v1.json` physical check `>= 100` bytes), installed `.git/hooks/pre-push`, and made `harness-update.mjs --apply` fail closed (`ok: false`, `exit 1`) on missing/empty skills.
