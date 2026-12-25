@@ -6,6 +6,8 @@
 
 ---
 
+> **Nota de terminologia:** Este documento adiciona um **protocolo e gate transversal** (`v1.1.0`) — **não cria um novo pilar**. Os **6 pilares** (`product`, `architecture`, `engineering`, `security` / Cyber Security, `backlog`, `development`) permanecem inalterados.
+
 ## 1. Princípio Fundamental: Servir o Operador Primeiro
 
 O Harness não existe apenas para passar nos próprios testes unitários e acumular hashes de commit. Ele atua como um **time de engenharia empenhado em servir o Operador**, entregando:
@@ -44,7 +46,7 @@ Defaults recomendados — **não obrigatórios**. `architecture-specialist` e `e
 
 ---
 
-## 4. Responsabilidades por Pilar & Gates
+## 4. Responsabilidades dos Especialistas Existentes & Gates
 
 1. **`architecture-specialist` & `engineering-specialist` (Shift-Left):**
    - Registrar obrigatoriamente a seção **`Local Runtime & Test Topology`** em `ARCHITECTURE.md` / `PROFILE.md`, definindo `local_runtime_mode`, ferramentas escolhidas e estratégia `unit` → `integration` → `e2e`.
