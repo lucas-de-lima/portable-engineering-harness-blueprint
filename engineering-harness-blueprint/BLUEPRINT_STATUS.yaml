@@ -7,12 +7,13 @@ product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "1.0.0-blueprint"
-executable_harness_latest_verified: "1.0.0"
-active_build_plan: 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md
+release_version: "1.1.0-blueprint"
+executable_harness_latest_verified: "1.1.0"
+active_build_plan: 28_LOCAL_RUNTIME_E2E_AND_OPERATOR_HANDOFF.md
 active_work_item: null
 next_required_work_item: null
-next_required_work: "None — Blueprint and executable Harness (portable-engineering-harness v1.0.0) are complete and aligned."
+next_required_work: "None — Blueprint, portable-engineering-harness (v1.1.0), and target project are aligned."
+status_updated_at: "2026-12-25T17:04:00-03:00"
 readiness_matrix:
   core_orchestration_windows: live_verified
   six_pillars_and_challenger: live_verified
