@@ -1,3 +1,5 @@
+# SINGLE SOURCE OF TRUTH (SSOT) for Blueprint & executable Harness version/status.
+# Do NOT duplicate version numbers or completion status in other docs; reference this file.
 schema_version: 2
 workspace_kind: blueprint_package
 product_id: portable-engineering-harness
@@ -5,12 +7,12 @@ product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "0.7.0-blueprint"
-executable_harness_latest_verified: "0.6.2"
+release_version: "1.0.0-blueprint"
+executable_harness_latest_verified: "1.0.0"
 active_build_plan: 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md
 active_work_item: null
-next_required_work_item: "Propagate Wave 1 (v0.7.0) from 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md to portable-engineering-harness"
-next_required_work: "Follow Section 8 of 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md in the separate harness_source repository (portable-engineering-harness)"
+next_required_work_item: null
+next_required_work: "None — Blueprint and executable Harness (portable-engineering-harness v1.0.0) are complete and aligned."
 readiness_matrix:
   core_orchestration_windows: live_verified
   six_pillars_and_challenger: live_verified
@@ -19,4 +21,4 @@ readiness_matrix:
   providers_windows: partial_live_verified
   linux_wsl2: unsupported
   harness2_eval: synthetic_only
-status_updated_at: "2026-12-24T21:10:00-03:00"
+status_updated_at: "2026-12-25T16:31:00-03:00"

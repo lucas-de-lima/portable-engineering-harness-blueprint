@@ -3,8 +3,8 @@
 ## Canonical context
 
 - Workspace: `engineering-harness-blueprint` (`workspace_kind=blueprint_package`).
-- Product state: `ready_for_target_use` (see `BLUEPRINT_STATUS.yaml` as sole source of truth — currently `0.7.0-blueprint`, latest verified executable Harness `0.6.2`); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
-- Current request: maintain canonical Blueprint specifications, enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`, and propagate approved waves (`v0.7.0` → `v1.0.0`) from `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` into `portable-engineering-harness`.
+- Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
+- Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 - Build & evolution plan authority: `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` (with `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` as historical foundation record and `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` for the 6th Pillar).
 
 ## Initial discovery checkpoint — 2026-11-19
