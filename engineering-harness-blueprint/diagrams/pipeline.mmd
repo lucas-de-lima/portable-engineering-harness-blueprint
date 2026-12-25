@@ -13,16 +13,16 @@ flowchart TD
   APPROVAL -->|No / revise| ARCH
   APPROVAL -->|Yes| BACKLOG["Backlog Specialist: Epics, Stories, Tasks + AC-SEC-*"]
   MODE -->|Pre-Backlog Security Retro-Trigger| SEC_L
-  BACKLOG --> DEV["Development Specialists: Dependency Vetting (Gate 1), Test First, Implement, Verify"]
-  DEV --> QA["Parallel Independent Review (review-specialist + security-specialist Shift-Right) & QA"]
-  QA -->|Fail or Blocking Security Finding| DEV
-  QA -->|Pass| HOMOLOG["Prepare Homologation Evidence"]
+  BACKLOG --> DEV["Development Specialists (feat/us-XX from main, T0/T1/T2, TDD, Gate 1)"]
+  DEV --> QA["Parallel Shift-Right (review-specialist + security-specialist) & verify-delivery-gate"]
+  QA -->|CRITICAL/HIGH or MEDIUM| DEV
+  QA -->|Pass + LOW to TECH-DEBT.md| HOMOLOG["Merge feat/us-XX -> homolog (never bulk-merge to main)"]
   HOMOLOG --> CLIENT{"Homologation approved?"}
   CLIENT -->|No / changes| BACKLOG
   CLIENT -->|Yes, GMUD not required| STOP["Handoff and Stop Before Production"]
-  CLIENT -->|Yes, GMUD required| GMUD["Prepare and Record Post-Homologation GMUD"]
-  GMUD -->|Pending / rejected| WAIT
-  GMUD -->|Authorized| STOP
+  CLIENT -->|Yes, GMUD required| GMUD["Create gmud/<id> from main + cherry-pick approved commits (verify-git-gate)"]
+  GMUD -->|Pending / rejected / conflict| WAIT
+  GMUD -->|Operator authorized| STOP
   SEC_L -->|Structural security conflict| ESC["Escalation to Architecture Specialist"]
   DEV -->|Architecture conflict| ESC
   ESC --> SOLVE["Architect supplies evidence and proposed solution"]

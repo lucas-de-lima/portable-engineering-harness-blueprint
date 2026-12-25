@@ -114,10 +114,10 @@ Uma definição com ciclo não intencional, autoridade incompatível, ausência 
 
 ## 8. Finalização e limites
 
-- Arquitetura: pipeline de arquitetura encerra quando Lucas seleciona uma alternativa; os artefatos resultantes viram baseline versionado.
-- Backlog: encerra com hierarquia e relações de escopo entregues.
-- Desenvolvimento: encerra no escopo limitado acordado (épico, feature ou outra unidade), com QA, revisão, verificações e prontidão para homologação; o mestre espera Lucas selecionar o próximo escopo.
-- Pipeline mestre: instala/análise, segue a sequência necessária para o problema e para no resultado solicitado. Um legado sem solicitação de mudança pode encerrar após baseline `as-is`.
+- Arquitetura: pipeline de arquitetura encerra quando o Dono do Produto / Operador seleciona uma alternativa; os artefatos resultantes viram baseline versionado.
+- Backlog: encerra com hierarquia e relações de escopo entregues (incluindo critérios `AC-SEC-*`).
+- Desenvolvimento: encerra no escopo limitado acordado (épico, feature ou história em branch `feat/us-XX-*` → `homolog`, nunca direto em `main`), com QA, Shift-Right paralelo (`review-specialist` + `security-specialist`, política `CRITICAL`/`HIGH`/`MEDIUM`/`LOW` de `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`), `verify-delivery-gate.mjs` e prontidão para homologação; o Orchestrator espera o Operador selecionar o próximo escopo ou autorizar GMUD via `cherry-pick`.
+- Pipeline mestre: instala/analisa, aplica o tier proporcional (`T0`/`T1`/`T2`) e para no resultado solicitado. Um legado sem solicitação de mudança pode encerrar após baseline `as-is`.
 - Todas: podem parar para HITL quando a intenção do produto não estiver clara ou quando uma decisão reservada não puder ser tomada pelo Harness.
 
 ## 9. Regra de custo e esforço proporcional

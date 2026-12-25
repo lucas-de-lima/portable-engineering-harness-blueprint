@@ -95,7 +95,7 @@ Keep a small, representative set of repeatable tasks to compare changes to:
 - Delegation strategy.
 - Verification policy.
 
-Use Harness²'s Propose–Probe–Compose concepts where practical. Run candidate and baseline under comparable task/model/budget/seed conditions. Record all changed variables. A candidate must not be judged better merely because the model changed or the task became easier.
+Use Harness²'s Propose–Probe–Compose concepts where practical. Because cloud frontier LLMs are non-deterministic even at low temperature, run candidate and baseline across **multi-trial evaluations (`N >= 3` trials per task, tracking `pass@k` / pass-rate stability)** under comparable task/model/budget conditions, feeding anonymized failure fixtures extracted from governance OTel spans (`delegation.skill_loaded`, `pillar.challenge_verdict`, `review.verdict`, `security.verdict`, `runner.exit_code`). Record all changed variables. A candidate must not be judged better from a single anecdotal run or merely because the model changed.
 
 A separate coding-benchmark framework is not required for initial implementation. External benchmarks such as SWE-bench Verified or Terminal-Bench may be explored later.
 

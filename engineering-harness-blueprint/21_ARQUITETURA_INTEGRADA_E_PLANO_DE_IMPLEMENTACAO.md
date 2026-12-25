@@ -2,7 +2,7 @@
 
 **Produto:** Portable Engineering Harness  
 **Autoridade do produto:** Lucas de Lima  
-**Estado:** plano de referência consolidado para revisão; nenhum código do Harness iniciado  
+**Estado:** arquitetura de referência histórica (ver `BLUEPRINT_STATUS.yaml` para estado real, `16`/`26` para o modelo de 6 pilares + `Orchestrator` + `challenger-specialist` e `27` para governança Git/GMUD, Self-Update e Hardening `v0.7.0`–`v1.0.0`)  
 **Autoridade para decisões:** `13_LUCAS_PRODUCT_VISION_AND_DECISIONS.md`; contratos de apoio nos documentos 15–20; workspace/modes e build backlog nos documentos 23–24.
 
 ## 1. Resumo executivo

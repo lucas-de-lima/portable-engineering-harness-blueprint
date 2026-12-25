@@ -6,12 +6,13 @@
 | Main Agent / Orchestrator | The primary agent responsible for user task, pipeline and convergence. |
 | Pipeline | E2E task execution graph of stages, gates, transitions and artifacts. |
 | Stage | Independently invocable unit of pipeline work; not necessarily an agent. |
-| Agent | LLM-driven executor/persona used where reasoning or delegated context is useful. |
+| Agent | A real delegated LLM execution with scoped role, context, curated skills, and tools (never same-context persona switching). |
 | Subagent / specialist agent | A real delegated agent execution with a scoped role/context/tools. The Harness requires specialist agents; which ones are invoked depends on the task. |
-| Master Agent | Delivery manager and coordinator that composes pipelines, delegates, tracks state, and escalates; not a substitute persona for specialist agents. |
-| Pillar | One of the four responsibility areas: architecture, engineering, backlog management, development. Each can contain multiple agent specialties. |
-| Pipeline instance | A frozen, traceable execution of a selected pipeline definition for a specific request/run. |
-| GMUD | Post-homologation audit/change authorization gate when a project's/client's process requires it. It is not a branch strategy. |
+| Orchestrator (formerly Master Agent) | Delivery manager and coordinator that composes pipelines, delegates to real specialists, enforces gates, tracks state, and escalates; never writes application code inline or substitutes for specialist agents. |
+| Pillar | One of the six responsibility areas: Product, Architecture, Engineering, Cyber Security (cross-cutting Shift-Left + Shift-Right), Backlog Management, and Development. |
+| GMUD | Post-homologation change-authorization process promoted via a dedicated `gmud/<id>-<slug>` branch created from `main` using `cherry-pick` of approved commits only (never bulk-merging `homolog` into `main`). |
+| Workspace Trust Gate | Security gate requiring explicit operator confirmation before loading repo-local `.harness/` overrides, runners, or skills from an untrusted/newly cloned repository. |
+| Complexity Tiers (`T0` / `T1` / `T2`) | Proportional governance levels: `T0` (trivial/docs/hotfix fast-path), `T1` (standard backlog story), `T2` (architectural/high-risk full 6-pillar flow). |
 | Skill | Reusable procedure/instruction package for a recurring activity. |
 | Tool | Concrete operation such as reading a file, querying graph, running tests, or calling an API. |
 | Artifact | Durable output from a pipeline stage, such as spec, plan, report, handoff or trace reference. |

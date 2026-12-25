@@ -18,31 +18,30 @@ Preferred model: **managed physical copy (vendor-style installation)** of the re
 
 The install action itself is AI-led; this document does not authorize a blind CLI scan or an opaque installer. The agent decides what is relevant, creates the copy and integration files, and records what it did.
 
-Potential project layout:
+Canonical project layout (`v0.8.0+` — see `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`):
 
 ```text
 project-root/
-├── AGENTS.md                     # small native pointer, where applicable
-├── .agents/skills/               # compatible portable skill files
+├── AGENTS.md                     # thin native pointer wrapped in <!-- HARNESS:START/END -->
 ├── .harness/
-│   ├── manifest.yaml             # upstream identity/version/schema
-│   ├── config/
-│   ├── pipelines/
-│   ├── project/
-│   │   ├── PROFILE.md
-│   │   ├── ARCHITECTURE.md
-│   │   ├── GLOSSARY.md
-│   │   ├── CONVENTIONS.md
-│   │   └── decisions/
-│   ├── overrides/
-│   ├── schemas/
-│   └── adapters/
-├── .harness-local/               # ignored local state, if this location is used
-│   ├── runs/
-│   ├── graph-cache/
-│   ├── traces/
-│   ├── temp/
-│   └── indexes/
+│   ├── AGENTS.md                 # short index loading upstream/CORE_PROTOCOL.md + PROJECT_OVERRIDES.md
+│   ├── upstream/                 # IMMUTABLE Harness-managed payload (replaced cleanly on upgrade)
+│   │   ├── CORE_PROTOCOL.md      # Daily Delivery, 6 pillars, Hard-Gates, Git/GMUD, Tiers, Shift-Right
+│   │   ├── roles/                # roles-catalog.json
+│   │   ├── skills/               # skills-registry.v1.json + curated/*/SKILL.md
+│   │   ├── blueprint/            # providers.snapshot.json and reference docs
+│   │   ├── commands/             # agnostic command recipes (status, backlog, update, security-audit, gmud, dev-join)
+│   │   └── scripts/              # target-runner, otlp-proto, verify-git-gate, verify-delivery-gate, harness-update, harness-uninstall
+│   ├── upstream-lock.json        # installed version, upstream URL, commit SHA, and per-file SHA-256 checksums for 3-way checks
+│   ├── PROJECT_OVERRIDES.md      # project-owned rules (never overwritten by upgrades)
+│   ├── project-manifest.yaml     # upstream identity, language, tiers, budgets, network_mode, scope_path
+│   ├── runner.mjs                # thin stack-specific wrapper delegating to upstream/scripts/target-runner.mjs
+│   ├── PRODUCT-BRIEF.md / PROFILE.md / ARCHITECTURE.md / SECURITY-BASELINE.md / BACKLOG.md / TECH-DEBT.md
+│   ├── MEMORY.md                 # concise living summary of current confirmed state
+│   ├── decisions/                # one file per ADR (ADR-XXXX-<slug>.md) — merge-conflict free
+│   ├── log/                      # one file per run/story (YYYY-MM-DD-<id>.md) — merge-conflict free
+│   └── gmuds/                    # approved GMUD cherry-pick records
+├── .harness-local/               # gitignored local runtime state (runs, backups, graph-cache, traces, temp)
 └── ... project files ...
 ```
 
@@ -68,8 +67,10 @@ execution:
   default_pipeline: feature-development
 integrations:
   structural_knowledge:
-    provider: graphify
-    enabled: true
+    codegraph:
+      enabled: true
+    graphify:
+      enabled: true
   memory:
     provider: ai-memory
     enabled: false
@@ -77,7 +78,22 @@ integrations:
     provider: opentelemetry
     backend: local-or-phoenix
   inference:
-    provider: native
+    host_executor: native
+    model_gateway:
+      provider: omniroute
+      mode: optional # optional | required
+execution_governance:
+  complexity_tiers: [T0, T1, T2]
+  max_challenge_rounds: 2
+  max_review_rounds: 2
+  max_subagent_calls_per_story: 10
+  low_debt_cap: 10
+  network_mode: online # online | offline
+  scope_path: "." # optional monorepo service/package root
+language:
+  chat: auto_from_prompt_0
+  docs_language: pt-BR
+  code_language: en
 adapters:
   active: [codex]
   capability_profile: "<adapter capability version>"

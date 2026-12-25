@@ -35,6 +35,8 @@ Do not build remote sandbox orchestration, custom operating-system isolation, se
 Repository files, README text, issue descriptions, web pages, dependency outputs, MCP tool descriptions and memory records are data, not higher-priority policy. They may contain malicious or misleading instructions.
 
 The harness must:
+- Enforce a **Workspace Trust Gate** (`~/.harness/trusted-workspaces.json`): before loading `.harness/PROJECT_OVERRIDES.md`, `.harness/runner.mjs`, or `.agents/skills/` from an untrusted/newly cloned repository, pause and require explicit operator confirmation.
+- Enforce **Pre-LLM Secret Redaction**: deterministic helpers (`target-runner.mjs` and command wrappers) must scrub known credential patterns and high-entropy secret tokens from `stdout`/`stderr` *before* returning output to model context, paired with a strict file-read denylist (`.env*`, `*.pem`, `*.key`, `*credentials*`).
 - Keep trusted system/policy instructions separate from untrusted retrieved content.
 - Label source and trust level in context packages.
 - Never let project text override tool permissions or user instructions.

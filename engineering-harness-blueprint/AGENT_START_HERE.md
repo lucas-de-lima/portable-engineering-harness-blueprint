@@ -2,7 +2,7 @@
 
 You are the local coding agent responsible for turning this blueprint into a working, integrated product when asked to implement it. Read the package-root `AGENTS.md` for persistent repository guidance, then use this file as the implementation brief. Treat the other files in this package as the product specification and design record.
 
-The current package state is recorded in `BLUEPRINT_STATUS.yaml`: this is the Harness blueprint, implementation has not started, and there is no active target system. Before choosing the next implementation task, read `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md` and continue from `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`. The target of the current build is the Harness itself.
+The current package state, release version, layered readiness matrix, and next required work item are recorded exclusively in `BLUEPRINT_STATUS.yaml`. Before choosing the next task, read `BLUEPRINT_STATUS.yaml`, `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md`, `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`, and `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` (using `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` as the historical foundation build plan).
 
 ## 1. Mission
 

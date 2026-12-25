@@ -1,8 +1,8 @@
 # Repository Guidance — Engineering Harness Blueprint
 
-This directory is the specification package for the Portable Engineering Harness. It does not yet contain the Harness implementation.
+This directory is the canonical specification package for the Portable Engineering Harness. Executable code lives in the separate `harness_source` repository (`portable-engineering-harness`), never inside this package.
 
-`BLUEPRINT_STATUS.yaml` is the current package state. It explicitly says the Harness is under construction, implementation has not started, and no target system is active. The first build work item is `H0-01` in `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`.
+`BLUEPRINT_STATUS.yaml` is the **sole source of truth** for current release version, implementation readiness (layered by dimension), active build/evolution plan, and next required work item. Do not rely on historical status prose in older design records (`01`–`24`); always consult `BLUEPRINT_STATUS.yaml`, `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`, and `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` for current state and superseding contracts.
 
 ## Start here
 
@@ -20,7 +20,7 @@ This directory is the specification package for the Portable Engineering Harness
 - Until a release-ready decision is recorded, work in a `harness_source` repository is `harness_build`; do not treat the Harness source as a managed target system or invent target-system feature work.
 - A fixture used to validate the Harness is `harness_fixture`/`harness_verification`, not the user's undisclosed product.
 - Pipelines may be composed dynamically, but every run must preserve authority, evidence, safety, and production-boundary rules.
-- An approved architecture baseline cannot be reopened without the architect's evidence-backed proposal and Lucas's explicit authorization.
+- An approved architecture baseline cannot be reopened without the architect's evidence-backed proposal and explicit Product Owner / Operator authorization.
 - The project artifacts are the canonical memory. External memory and knowledge graphs provide retrieval, not authority over project decisions.
 - CodeGraph and Graphify are intended to work together; validate their roles, provenance, freshness, and access from specialist agents.
 - Development includes appropriate test-first work, verification, independent review, and QA, and stops before production deployment. GMUD is a post-homologation change-authorization process when required, not a branch strategy.

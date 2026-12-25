@@ -183,9 +183,10 @@ Para mudanca de codigo:
 - QA verifica testes
 - Orchestrator coordena sem substituir especialistas e sem poder de perdoar findings de seguranca
 - especialistas estrategicos (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`) exercem postura **Challenger** (questionam versoes, riscos e escolhas antigas sem alterar nada sem aprovacao)
-- findings bloqueantes (`CRITICAL`/`HIGH` de review ou de cyber security) impedem encerramento e exigem correcao + teste de regressao (ou aceite explicito de risco residual pelo dono do produto / operador gravado em `.harness/SECURITY-BASELINE.md`)
+- findings bloqueantes (`CRITICAL`/`HIGH` de review ou de cyber security) impedem encerramento e exigem correcao + teste de regressao (ou aceite explicito de risco residual pelo dono do produto / operador gravado em `.harness/SECURITY-BASELINE.md`); `MEDIUM` e corrigido antes de fechar por padrao; `LOW` e registrado em `.harness/TECH-DEBT.md` com `low_debt_cap: 10` (ver `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`)
+- nenhuma entrega em `work_mode: delivery` faz commit ou push direto em `main`: usar `feat/us-XX-<slug>` (a partir de `main`) -> `homolog` -> `gmud/<id>-<slug>` via `cherry-pick`, validado por `verify-git-gate.mjs` e `verify-delivery-gate.mjs`
 
-Somente quando aplicavel: arquitetura autoriza fronteiras, Lucas autoriza
+Somente quando aplicavel: arquitetura autoriza fronteiras, o Dono do Produto / Operador autoriza
 reopening reservado, homologacao externa autoriza release e producao permanece
 fora do scope normal do agente.
 

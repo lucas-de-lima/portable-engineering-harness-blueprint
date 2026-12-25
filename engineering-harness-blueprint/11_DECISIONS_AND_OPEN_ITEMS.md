@@ -9,7 +9,7 @@
 | D-003 | Deterministic scripts/helpers are allowed only as scoped tools under AI orchestration. |
 | D-004 | Pipeline is the named E2E task-execution flow. |
 | D-005 | Pipeline stages are independently invocable units, not necessarily individual agents. |
-| D-006 | The Master Agent owns coordination; genuine specialist agents form four pillars, with task-dependent invocation and no persona fallback. |
+| D-006 | The Orchestrator owns coordination; genuine specialist agents form six pillars (Product, Architecture, Engineering, Cyber Security cross-cutting, Backlog Management, Development) plus `challenger-specialist`, with task-dependent invocation and no persona fallback. |
 | D-007 | The harness core is version-controlled upstream and can be cloned or carried on USB. |
 | D-008 | Project instances are copied/managed inside each project and versioned with that project's Git repository. |
 | D-009 | Project-specific knowledge/customization is separate from generic core. |
@@ -22,7 +22,7 @@
 | D-016 | OpenTelemetry-compatible observability and evaluation are included. Phoenix is optional. |
 | D-017 | No separate coding-benchmark framework is mandatory in the first version; Harness² provides an evaluation/benchmark reference. |
 | D-018 | Do not build a custom sandbox platform initially; reuse native executor controls and add minimal policies. |
-| D-019 | Superceded on 2026-11-20: OmniRoute is the required local/loopback gateway for initial-release model calls; direct provider is deferred. |
+| D-019 | Unified (v0.7.0-blueprint): The host coding executor (Codex, Claude Code, Antigravity, OpenCode) uses its native LLM transport; OmniRoute is an optional local/loopback gateway, becoming fail-closed required only when a project profile sets `model_gateway.mode: required` for Harness-initiated calls or centralized data-class routing. |
 | D-020 | No endless user-facing micro-prototype/approval loop. Deliver a coherent integrated implementation and consolidated E2E validation. |
 | D-021 | The final documentation package is the handoff to the local agent; it should not require the local agent to reconstruct decisions from conversation history. |
 

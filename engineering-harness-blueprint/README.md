@@ -1,8 +1,8 @@
 # Portable Engineering Harness — Blueprint
 
-**Status:** Architecture and implementation brief for a local coding agent  
-**Purpose:** Build a portable, project-agnostic, AI-first software engineering harness.  
-**Package type:** Documentation/specification bundle; this ZIP intentionally contains no implementation code.
+**Status:** Canonical specification & evolution blueprint (see [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml) for live release version and readiness matrix)  
+**Purpose:** Build and evolve a portable, project-agnostic, AI-first software engineering harness.  
+**Package type:** Documentation/specification repository; executable code lives separately in `portable-engineering-harness`.
 
 ## Start here
 
@@ -18,9 +18,10 @@
 10. Before implementing providers or running upstream installers, use [`22_PLANO_DE_AMARRACAO_E_INTEGRACAO_FUNCIONAL.md`](22_PLANO_DE_AMARRACAO_E_INTEGRACAO_FUNCIONAL.md) as the shared-capability and functional-installation contract.
 11. Read [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml), [`23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md`](23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md), and [`24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`](24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md) to determine whether work is on the Harness itself and which task comes next.
 12. For autonomous testing of an existing target, use [`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`](25_VALIDACAO_AUTONOMA_DE_PROJETOS.md).
-13. For the **6th Pillar (Cyber Security, Open-Source Supply Chain & Execution Plan for `v0.4.0`)**, read [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md).
+13. For the **6th Pillar (Cyber Security, Open-Source Supply Chain & Execution Plan)**, read [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md).
+14. For **Hardening, Git/GMUD Release Governance, Shift-Right Severity Policy, Self-Update (`upstream/` vs. `overrides/`), Tiers `T0`/`T1`/`T2`, Multi-Dev & `v0.7.0`→`v1.0.0` Evolution**, read [`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`](27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md).
 
-**Precedence:** where original requirements conflict with Lucas's clarified decisions in document 13 or its operational specifications in documents 15–21, the clarified decisions and newer specifications govern. Document 13 marks confirmed choices versus proposals; documents 15–21 do not imply implementation has started.
+**Precedence:** always consult [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml) for current state. Where earlier documents (`01`–`24`) conflict with newer operational specifications (`25`–`27`), the newer specifications govern.
 
 ## What this blueprint specifies
 
@@ -82,9 +83,12 @@ The system combines these capability areas:
 | `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md` | Workspace identities and explicit modes distinguishing Harness construction from target-system delivery |
 | `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` | Ordered build backlog, phase dependencies/gates, handoff contract, and complete readiness definition |
 | `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` | Stack-agnostic autonomous target-project validation procedure |
-| `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` | 6th Pillar (Cyber Security) Shift-Left/Shift-Right architecture, 3-gate Open-Source Supply Chain governance, `SECURITY-BASELINE.md` contract, pre-Backlog Retro-Trigger, and step-by-step implementation brief for `portable-engineering-harness` `v0.4.0` |
+| `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` | 6th Pillar (Cyber Security) Shift-Left/Shift-Right architecture, 3-gate Open-Source Supply Chain governance, `SECURITY-BASELINE.md` contract, and pre-Backlog Retro-Trigger |
+| `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` | Unified hardening & evolution spec (`v0.7.0`–`v1.0.0`): Git/GMUD cherry-pick governance, Shift-Right severity policy + `TECH-DEBT.md`, `upstream/` vs. project self-update/uninstall, deterministic gates, `T0/T1/T2` tiers, Workspace Trust Gate, multi-dev/offline/monorepo, Prompt-0 language, and `.harness/upstream/commands/` |
+| `examples/AI_FIRST_BOOTSTRAP_PROMPT.md` | Example bootstrap prompt for AI-first target onboarding |
 | `examples/GREENFIELD_BRAINSTORM_PROMPT.md` | Example prompts for Pass 0 greenfield Product Discovery (3 input tiers) |
-| `BLUEPRINT_STATUS.yaml` | Current package/product status, active target flag, and first build work item |
+| `BLUEPRINT_STATUS.yaml` | Sole source of truth for release version, layered readiness matrix, and next required work item |
+| `MEMORY.md` / `LOG.md` / `PACKAGE_MANIFEST.json` | Durable blueprint memory, chronological build log, and SHA-256 package integrity manifest (verified by `scripts/verify-blueprint.mjs`) |
 | `references/SOURCE_CATALOG.md` | All supplied and added links |
 | `references/INTEGRATION_NOTES.md` | Repository-level notes, overlaps, caveats and selection guidance |
 | `diagrams/*.mmd` | Mermaid architecture and pipeline diagrams |

@@ -3,9 +3,9 @@
 ## Canonical context
 
 - Workspace: `engineering-harness-blueprint` (`workspace_kind=blueprint_package`).
-- Product state: `under_construction`; executable source repository is `M:\Projetos\portable-engineering-harness`.
-- Current request: continue the Harness build, retain durable memory/log/status/run evidence at every checkpoint, and use `.mts` for new executable TypeScript modules.
-- Build plan authority: `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`.
+- Product state: `ready_for_target_use` (see `BLUEPRINT_STATUS.yaml` as sole source of truth — currently `0.7.0-blueprint`, latest verified executable Harness `0.6.2`); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
+- Current request: maintain canonical Blueprint specifications, enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`, and propagate approved waves (`v0.7.0` → `v1.0.0`) from `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` into `portable-engineering-harness`.
+- Build & evolution plan authority: `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` (with `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` as historical foundation record and `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` for the 6th Pillar).
 
 ## Initial discovery checkpoint — 2026-11-19
 
@@ -15,7 +15,7 @@
 
 ## Build bootstrap checkpoint — 2026-11-19
 
-- Lucas approved `M:\Projetos\portable-engineering-harness` as the separate `harness_source` repository and Codex on native Windows as the initial executor candidate.
+- Lucas approved `<harness_source>` as the separate `harness_source` repository and Codex on native Windows as the initial executor candidate.
 - Created and initialized the source repository with Git; the initial commit is `199526a` (`chore: bootstrap harness source and build state`).
 - Completed `H0-01` and `H0-02` in the source repository: source identity, version and pre-release license state; build manifest; durable run record; and handoff.
 - Completed `H0-06`: source storage and recovery policy separates canonical repository artifacts from local sessions, caches, backups, temporary data, and secrets.
@@ -33,7 +33,7 @@
 
 ## Implementation checkpoint — 2026-11-21
 
-- The executable source repository `M:\Projetos\portable-engineering-harness` now contains implemented work through `H3-02`.
+- The executable source repository `<harness_source>` now contains implemented work through `H3-02`.
 - H2-09 completed Master synthesis and layered escalation.
 - H3-01 completed durable project storage layout and atomic-persistence behavior.
 - H3-02 completed canonical repository memory and a stable artifact index.
@@ -122,14 +122,14 @@
   2. `createDelegationRequest` enforces `contextMode`, sets `isolateAuthorReasoning: true` for `"fresh_adversarial"`, and accepts `previousDecisionRef` + `operatorDelta` for delta re-validation.
   3. Binary **Delta Re-validation Gate** in `AI_FIRST_BOOTSTRAP.md` and `.harness/AGENTS.md`: classify operator replies as `option_selected` (may confirm directly) vs. `delta_proposed` (must re-route `previousDecisionRef` + `operatorDelta` to affected pillars before `CONFIRMED`).
   4. Auditable `LOG.md` fields: `roleId`, `contextMode`, `contextRefs`, `decision_type` (`option_selected` | `delta_revalidated`).
-- **Live E2E validation — SUCCESS (2026-12-24):** Tested on `projeto-dilema-assambleia-virtual-de-moradores` right after introducing unvetted requirements (Google OAuth 2.0/OIDC + 2FA TOTP).
+- **Live E2E validation — SUCCESS (2026-12-24):** Tested on `pilot-greenfield-b` right after introducing unvetted requirements (Google OAuth 2.0/OIDC + 2FA TOTP).
   - Orchestrator automatically separated `option_selected` (Whisper self-hosted + Go session) from `delta_proposed` (OAuth + 2FA TOTP).
   - Dispatched parallel real subagents: `architecture-specialist` (`continuity` with literal refs) separated global identity tables from RLS multi-tenant tables (`users`, `user_identities`, `unit_invites`, `totp_factors`, `totp_recovery_codes`, `sessions.aal`), while a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` (OAuth PKCE/`nonce`, `email_verified=true` + immutable `sub`, `mfa_pending` → `mfa_verified` session rotation, encrypted `totp_secret` + hashed recovery codes, anti-brute-force/anti-replay) and emitted `AC-SEC-11`..`AC-SEC-15`.
   - Logged complete audit trail in `.harness/LOG.md` (`roleId`, `contextMode`, `contextRefs`, `decision_type: delta_revalidated`). Ready to highlight in future README feature list.
 
 ## 2026-12-24 — `v0.6.2`: Story Delivery Hard-Gate (Mandatory `development-specialist` + Automatic Shift-Right)
 
-- **Problem identified during live `US-01` validation (`quorum-assembleias`):** Even on a scaffold story, the Orchestrator coded directly in its own context (skipping `development-specialist`), declared `US-01` "concluída", and asked the operator if they wanted to run Shift-Right or skip straight to commit/push and `US-02`.
+- **Problem identified during live `US-01` validation (`pilot-greenfield-c`):** Even on a scaffold story, the Orchestrator coded directly in its own context (skipping `development-specialist`), declared `US-01` "concluída", and asked the operator if they wanted to run Shift-Right or skip straight to commit/push and `US-02`.
 - **Implemented hard-gate (`v0.6.2`):**
   1. **No inline coding:** Orchestrator is strictly a coordinator and must **never** write application/test/migration code in its own context — every `US-*` delegates to real **`development-specialist`** (`assigned_write`, `continuity`, TDD Red → Green).
   2. **Automatic parallel Shift-Right (never optional, never ask):** Immediately after `development-specialist` finishes, run **`review-specialist` + `security-specialist`** (`read_only`, `fresh_adversarial`) in parallel. Forbidden to declare `done` or ask *"run Shift-Right or commit/advance?"*. Only purely cosmetic/docs diffs may skip `security-specialist` with explicit `security_gate: skipped (reason: ...)`.
@@ -137,7 +137,7 @@
 
 ## 2026-12-24 — `v0.6.0`: Project Identity & Git Bootstrap Gate (Greenfield)
 
-- **Problem identified during live greenfield validation:** On `projeto-dilema-assambleia-virtual-de-moradores`, onboarding reached `onboarding_status: completed` and `work_mode: delivery` **without** confirming the official product/project name, initializing Git (`git init` + initial baseline commit), or deciding on a remote GitHub repository.
+- **Problem identified during live greenfield validation:** On `pilot-greenfield-b`, onboarding reached `onboarding_status: completed` and `work_mode: delivery` **without** confirming the official product/project name, initializing Git (`git init` + initial baseline commit), or deciding on a remote GitHub repository.
 - **Implemented mechanism (`v0.6.0`):**
   1. **End of Pass 0 (`PRODUCT-BRIEF.md`):** ask the operator for the product/project name; if undefined, `product-specialist` offers **up to 5 provisional name suggestions** and records `working_title` (`project_name_status: provisional`).
   2. **Onboarding Exit Gate (before `onboarding_status: completed` / `work_mode: delivery`):**
@@ -164,37 +164,37 @@
   1. **Deterministic enforcement outside prompt prose:** `v0.6.2` live `US-01` regression + repeated `PACKAGE_MANIFEST.json` hash drift + `BLUEPRINT_STATUS.yaml` stuck at `0.4.0-blueprint` while Harness is `0.6.2` prove that critical gates (manifest integrity, `dev_agent`/`review_gate`/`security_gate` proof, `write_scope` diff checks) need deterministic scripts/CI hooks, not prompt discipline alone.
   2. **Token/cost budgets, model tiering, and `T0`/`T1`/`T2` complexity tiers (Fast-Path / Hotfix):** With 6 pillars + Delta Gate + mandatory `development-specialist` + automatic parallel Shift-Right, a single story now spawns 6–8 subagents. Needs cost/token caps, model-tier routing by role, `max_challenge_rounds` circuit-breaker, and formal `T0` (trivial/hotfix) vs. `T1` (standard) vs. `T2` (architectural) tiers.
   3. **Physical separation `upstream/` (immutable) vs. `overrides/` (local) + `upstream-lock.json` + clean `uninstall`:** Must be built into the existing **Self-Update Mechanism** checkpoint so frequent Harness upgrades (`0.2.0` → `0.6.2`) never collide with project customizations.
-  4. **Upstream hygiene:** Target-project and personal references (`gatekeeper`, `ValAgentBridge`, `projeto-dilema-assambleia-virtual-de-moradores`, `quorum-assembleias`) continue accumulating in upstream `MEMORY.md`/`LOG.md` and should be anonymized or separated from the portable Blueprint.
+  4. **Upstream hygiene:** Target-project and personal references (`pilot-brownfield-a`, `unrelated-personal-project`, `pilot-greenfield-b`, `pilot-greenfield-c`) continue accumulating in upstream `MEMORY.md`/`LOG.md` and should be anonymized or separated from the portable Blueprint.
 - **Maintained (still open in `v0.6.2`):**
-  1. **Single Source of Truth & doc reconciliation:** Sync `BLUEPRINT_STATUS.yaml` (`0.4.0-blueprint` → `0.6.2`), remove stale `"implementation has not started"` / `H0-01` prose from `AGENTS.md`, `AGENT_START_HERE.md`, `MEMORY.md`, `13`, `14`, `21`, `24`; resolve OmniRoute mandatory (`D-019`/`13`/`22`) vs. optional (`01`/`02`/`05`/`19`/`architecture.mmd`); sync `challenger-specialist` + 6 pillars into `13`, `17`, `21`, `22`, `24`; finish replacing hardcoded `"Lucas"` in legacy docs `13`–`24` and H3 policies; align pillar order (`13` vs. `17`), `.harness/` layout (`18` vs. `04`/`25`), and `work_mode` enums (`23` vs. `04`/`0.6.0`); use tiered readiness status (`live_verified` vs. `synthetic_only` vs. `unsupported`).
+  1. **Single Source of Truth & doc reconciliation:** Sync `BLUEPRINT_STATUS.yaml` (`0.4.0-blueprint` → `0.6.2`), remove stale `"initial foundation build (historical H0 note)"` / `H0-01` prose from `AGENTS.md`, `AGENT_START_HERE.md`, `MEMORY.md`, `13`, `14`, `21`, `24`; resolve OmniRoute mandatory (`D-019`/`13`/`22`) vs. optional (`01`/`02`/`05`/`19`/`architecture.mmd`); sync `challenger-specialist` + 6 pillars into `13`, `17`, `21`, `22`, `24`; finish replacing hardcoded `"Lucas"` in legacy docs `13`–`24` and H3 policies; align pillar order (`13` vs. `17`), `.harness/` layout (`18` vs. `04`/`25`), and `work_mode` enums (`23` vs. `04`/`0.6.0`); use tiered readiness status (`live_verified` vs. `synthetic_only` vs. `unsupported`).
   2. **Harness-level security (distinct from target-app AppSec in Doc 26):** Add **Workspace Trust Gate** before loading `.harness/` or `.agents/skills/` from cloned/third-party repos, and **pre-LLM secret redaction** (before tool stdout/stderr reaches the model, not just at trace export).
   3. **Team & enterprise readiness:** Conflict-free per-run/per-ADR files instead of monolithic `MEMORY.md`/`LOG.md` for multi-dev Git workflows, `dev_join` onboarding for a 2nd developer, human-commit drift reconciliation ("living brownfield"), monorepo/cross-repo scoping, full offline/air-gapped matrix, rollback/compensating actions on mid-stage timeout, multi-trial statistical eval (`pass@k`) + OTel-to-Harness² feedback bridge, and pruning over-engineered legacy items (Anthropic continuous crawler, distributed `caused_by` event-sourcing, 20+ theoretical sub-roles).
-- **Status:** Recorded as an open checkpoint to address in sequence alongside the other 4 open checkpoints below.
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`) — READY FOR PROPAGATION (`v0.7.0`–`v1.0.0`).
 
 ## Open checkpoint — 2026-12-24: Git Branching & GMUD Release Governance (No Direct Push to `main`)
 
-- **Problem identified during live `US-01`..`US-04` loop (`quorum-assembleias`):** The Orchestrator committed and pushed every story directly to `origin/main`.
+- **Problem identified during live `US-01`..`US-04` loop (`pilot-greenfield-c`):** The Orchestrator committed and pushed every story directly to `origin/main`.
 - **Target enterprise-grade flow (to design & propagate in a future version):**
   1. **No direct commits/pushes to `main`** during delivery loops.
   2. **Dedicated branch per unit of work:** `feat/us-XX-<slug>` (optionally rolled up into `feat/<epic>-<slug>` when epics exist).
   3. **Integration branch (`homolog`, and optional `develop`):** approved `US-*` branches (after Shift-Right `review-specialist` + `security-specialist`) merge into `homolog` for validation/testing.
   4. **Never bulk-merge `homolog` → `main`:** `homolog` may hold a mix of approved, pending, and rejected changes.
   5. **GMUD (Gestão de Mudanças) promotion via `cherry-pick`:** for operator-approved items only, cut a `gmud/<id>-<source-branch>` branch from `main`, `cherry-pick` the exact approved commit/PR hash(es), and merge into `main` only with explicit operator/GMUD authorization (ties directly into `release-readiness-specialist`).
-- **Status:** Open high-priority design checkpoint.
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` §2) — READY FOR PROPAGATION (`v0.7.0`).
 
 ## Future topic checkpoint — 2026-12-24: Shift-Right Severity Remediation Policy (`CRITICAL` / `HIGH` / `MEDIUM` / `LOW`)
 
 - **Open reflection:** Define a clear remediation policy for findings emitted by `review-specialist` and `security-specialist` during Shift-Right:
   - Currently `CRITICAL` and `HIGH` strictly block delivery.
   - Question to decide: require fixing `MEDIUM` (and/or `LOW`) immediately before closing the story — leveraging low AI cost to keep debt at zero — **vs.** deferring `LOW` items into a tracked debt list/backlog with a cap so they never silently pile up into hundreds of unresolved warnings.
-- **Status:** Open for reflection (future refinement).
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` §3) — READY FOR PROPAGATION (`v0.7.0`).
 
 ## Future topic checkpoint — 2026-12-24: Optional Polish — English Base & Prompt-0 Language Detection
 
 - **Idea (2 steps):**
   1. **English canonical base:** translate the Blueprint and `portable-engineering-harness` (docs, templates, prompts, code) to English as the single base language.
   2. **Prompt-0 language detection (`docs_language` & `code_language`):** detect the operator's language from Prompt 0 (chat follows it automatically) and, at the end of the first turn/Pass 0, confirm once what language to persist in `.harness/project-manifest.yaml` for **documentation/artifacts (`docs_language`)** and **code/identifiers/commits (`code_language`)** (e.g., `pt-BR` for docs + `en` for code, all `en`, or all operator language).
-- **Status:** Optional refinement checkpoint (backlog/future).
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` §7.1) — READY FOR PROPAGATION (`v1.0.0`).
 
 ## Future topic checkpoint — 2026-12-24: Optional Polish — Agnostic `.harness/commands/` & Slash-Command Wrappers
 
@@ -202,7 +202,7 @@
 - **Recommended portable design (low priority / post-`US-01` validation):**
   1. Keep **executor-agnostic Markdown recipes** in `.harness/commands/` (e.g., `status.md`, `backlog.md`) as the single source of truth.
   2. Only later generate thin IDE-specific slash-command wrappers (Claude Code, Antigravity, OpenCode, Codex) to avoid cross-IDE maintenance drift while the core Harness is still stabilizing.
-- **Status:** Optional polish checkpoint (backlog/future).
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` §7.2) — READY FOR PROPAGATION (`v1.0.0`).
 
 ## Future topic checkpoint — 2026-12-24: Self-Update Mechanism for Installed Target `.harness/`
 
@@ -211,7 +211,7 @@
   1. Each installed `.harness/` records its **current installed version** (e.g., `0.4.0`) and the **canonical upstream repository URL** (`https://github.com/lucas-de-lima/portable-engineering-harness`).
   2. The Harness can check upstream on GitHub for a newer version (`local_version < remote_version`).
   3. When an update is available, the Harness intelligently pulls/applies the update to itself (with operator approval, preserving all target-project canonical artifacts such as `PRODUCT-BRIEF.md`, `PROFILE.md`, `ARCHITECTURE.md`, `SECURITY-BASELINE.md`, `MEMORY.md`, `LOG.md`, `decisions/`, and `runs/`).
-- **Status:** Recorded as an open checkpoint to explore and design in a future session.
+- **Status:** SPECIFIED IN BLUEPRINT (`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` §4) — READY FOR PROPAGATION (`v0.8.0`).
 
 ## 6th Pillar (Cyber Security & Open-Source Supply Chain) Blueprint checkpoint — 2026-12-24 (SPECIFIED — READY FOR EXECUTOR)
 
@@ -228,11 +228,11 @@
      - `affaan-m/ECC` (`MIT`): `security-review`, `security-bounty-hunter`, `web-perimeter-owasp-2025-audit`, `cloud-infrastructure-security`, `production-audit`, `agent-security-hardening`.
      - `mattpocock/skills` (`MIT`): `grill-with-docs`.
   5. **Pre-Backlog Security Retro-Trigger:** Documented in `04` (Section 9) and `26` (Section 7) so an already-onboarded target project paused right before Backlog decomposition (such as Lucas's active project) can upgrade `.harness/`, run Shift-Left `security-specialist` against existing `PRODUCT-BRIEF.md` + `PROFILE.md` + `ARCHITECTURE.md` without losing confirmed work, lock `SECURITY-BASELINE.md`, and feed `AC-SEC-*` directly into Backlog cards.
-- **Next step (delegated to executor agent):** Execute **Section 8 of `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`** in `M:\Projetos\portable-engineering-harness` to release `v0.4.0`, then apply the upgraded payload + Security Retro-Trigger to the paused target project.
+- **Next step (delegated to executor agent):** Execute **Section 8 of `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`** in `<harness_source>` to release `v0.4.0`, then apply the upgraded payload + Security Retro-Trigger to the paused target project.
 
 ## Greenfield validation checkpoint — 2026-12-23 (SUCCESS)
 
-- **Live greenfield test (`projeto-dilema-assambleia-virtual-de-moradores`, empty dir + raw dump):**
+- **Live greenfield test (`pilot-greenfield-b`, empty dir + raw dump):**
   - **Pass 0 (Product Discovery):** `Orchestrator` delegated to real `product-specialist` (read `grill-me`, `product-brainstorming`, `write-spec`), distilled structured mirror, ran 6 business `grill-me` questions, and ran `challenger-specialist` (caught 5 concrete risks: legal `1 voto por unidade`, video cost/peak, LGPD/RLS, CSV import for administradoras, sync/async vote idempotency). Closed with owner-approved `PRODUCT-BRIEF.md`.
   - **Architecture & Engineering:** Parallel delegation to `architecture-specialist` + `engineering-specialist` → `challenger-specialist` (caught 4 required mitigations: RLS `SET LOCAL`/pooler, LiveKit JWT hardening, vote integrity/UTC, media egress bounds/DLQ).
 - **Phase A guardrail added:** Created `portable-engineering-harness/scripts/verify-phase-a.mjs` (zero-dependency, read-only) to verify all required files and **every physical `SKILL.md` referenced in `roles-catalog.json`**. Exit code `1` on any missing file; verified `PASSED` (exit code `0`) after populating all 25 curated `SKILL.md` files (including `anthropics/knowledge-work-plugins` Product Management skills).
@@ -256,28 +256,28 @@
 - **Two-phase installation vs. onboarding clarification (2026-12-18):** Updated `AGENTS.md`, `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md` to explicitly separate **Phase A (Physical Harness Installation / Vendor copy of the portable payload with `onboarding_status: pending`, permitted when owner-authorized)** from **Phase B (AI-First Onboarding Passes 0–6, restricted exclusively to the target project's own agent session)**.
 - **Pillar orchestration, curated skills, and onboarding Turn-1 safeguards (2026-12-18):** Target-project audit revealed Turn 1 skipped `providers.snapshot.json`, `ai-memory`, bundled onboarding with `US-01`, and omitted specialist-pillar delegation + curated skills ("agentic vibe coding"). Updated `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md` to mandate: (1) reading `providers.snapshot.json`, `roles/roles-catalog.json`, `skills/skills-registry.v1.json`, and querying `ai-memory` in Pass 1; (2) reporting every provider/step including explicit justification when deferred; (3) Master delegation to pillar specialists equipped with curated `SKILL.md` files (exported into `.harness/roles/` and `.harness/skills/`); and (4) completing `onboarding_status: completed` before starting any backlog story.
 - **Non-negotiable specialist skill loading (2026-12-18):** Follow-up trace audit showed `engineering-specialist` and `backlog-specialist` responded without reading their `SKILL.md` files because `roles-catalog.json` lacked explicit `curated_skills` paths and `skills-registry.v1.json` used short aliases. Mapped exact `role_ids` in `skills-registry.v1.json`, embedded `curated_skills` per `roleId` in `roles-catalog.v1.json`, and enforced passing + reading those `SKILL.md` paths on every specialist delegation in `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `AI_FIRST_BOOTSTRAP.md`, and `.harness/AGENTS.md`.
-- **Gatekeeper E2E validation & newly discovered "Gap da Passividade" (2026-12-18 — OPEN FOR NEXT SESSION):**
-  - Clean two-phase separation (`Phase A` physical install vs. `Phase B` AI-first onboarding), Master + pillar delegation (`backlog-specialist`, `development-specialist` with `tdd/SKILL.md`, `review-specialist` read-only with `code-review/SKILL.md`), `runner.mjs` (`target-runner.mjs` + `otlp-proto-exporter.mjs`), live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence were all verified end-to-end on `M:\Projetos\gatekeeper` through `US-01`.
+- **Pilot-Brownfield-A E2E validation & newly discovered "Gap da Passividade" (2026-12-18 — OPEN FOR NEXT SESSION):**
+  - Clean two-phase separation (`Phase A` physical install vs. `Phase B` AI-first onboarding), Master + pillar delegation (`backlog-specialist`, `development-specialist` with `tdd/SKILL.md`, `review-specialist` read-only with `code-review/SKILL.md`), `runner.mjs` (`target-runner.mjs` + `otlp-proto-exporter.mjs`), live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence were all verified end-to-end on `<pilot-brownfield-a>` through `US-01`.
   - **New gap identified by Lucas ("Gap da Passividade" / lack of Challenger posture):** Master and specialists accepted `Go 1.23` from old docs passively even though `go1.27.2` was installed locally, without questioning version currency, legacy-vs-refactor intent, or suboptimal choices (e.g., `Bcrypt` vs `Argon2id`).
   - **4 agreed root causes:** (1) defensive "onboarding is not a migration" rule in `04_AI_FIRST_ONBOARDING.md` has no critical-challenge counterweight; (2) passive specialist `mission`s in `role-registry.mjs` / `roles-catalog.v1.json` lack a constructive-challenge / "challenger" intelligence mandate; (3) `grill-me` is underused and omitted from `engineering-specialist`; (4) no mandatory "Critical Challenges / Risks / Modernization" section is required before `CONFIRMED` (synthesized by Master from specialist challenges, not invented by Master alone).
   - **Lucas's verdict & nuance for next session:** Apply "challenger" intelligence to strategic specialists (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`). **Soften absolute "never" phrasing:** agents *should not accept outdated versions, legacy stacks, or old doc choices passively unless the operator explicitly stated from the outset to preserve them (e.g., keep legacy version / no refactoring) — and even then, confirm with the operator before locking `CONFIRMED`*.
-  - **Open items to resume next session:** (1) Update `04_AI_FIRST_ONBOARDING.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`; (2) Update `portable-engineering-harness` (`src/application/role-registry.mjs`, `config/roles-catalog.v1.json`, `config/skills-registry.v1.json`, `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`); (3) Sync `gatekeeper/.harness/` (`AGENTS.md`, `roles/`, `skills/`, `blueprint/`) so `US-02`+ benefit from Challenger posture.
+  - **Open items to resume next session:** (1) Update `04_AI_FIRST_ONBOARDING.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`; (2) Update `portable-engineering-harness` (`src/application/role-registry.mjs`, `config/roles-catalog.v1.json`, `config/skills-registry.v1.json`, `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`); (3) Sync `pilot-brownfield-a/.harness/` (`AGENTS.md`, `roles/`, `skills/`, `blueprint/`) so `US-02`+ benefit from Challenger posture.
 - **Gap da Passividade implemented in Blueprint & Harness (2026-12-22):**
   - Updated `04_AI_FIRST_ONBOARDING.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md` with the Challenger posture on strategic specialists (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`), the `"Critical Challenges / Risks / Modernization"` synthesis gate before `CONFIRMED`, `grill-me` added to `engineering-specialist`, and the softened operator-intent nuance (do not accept outdated versions/legacy stacks passively unless explicitly preserved from the outset — and even then, confirm with the operator).
-  - Propagated to `M:\Projetos\portable-engineering-harness` (`src/application/role-registry.mjs`, `config/roles-catalog.v1.json`, `config/skills-registry.v1.json`, `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`).
-  - Audited `M:\Projetos\gatekeeper\.harness/` in read-only mode (no writes performed). The sync is **small/surgical** (4 files: `.harness/blueprint/25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, `.harness/roles/roles-catalog.json`, `.harness/skills/skills-registry.v1.json`), awaiting owner decision between surgical sync vs. full reinstall.
+  - Propagated to `<harness_source>` (`src/application/role-registry.mjs`, `config/roles-catalog.v1.json`, `config/skills-registry.v1.json`, `docs/bootstrap/AI_FIRST_BOOTSTRAP.md`).
+  - Audited `<pilot-brownfield-a>\.harness/` in read-only mode (no writes performed). The sync is **small/surgical** (4 files: `.harness/blueprint/25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `.harness/blueprint/AI_FIRST_BOOTSTRAP.md`, `.harness/roles/roles-catalog.json`, `.harness/skills/skills-registry.v1.json`), awaiting owner decision between surgical sync vs. full reinstall.
 - **Canonical propagation rule (recorded 2026-12-22):**
   1. Always update **Blueprint** (`engineering-harness-blueprint`) first (the source spec).
   2. Propagate changes into **`portable-engineering-harness`** (the executable package generated from the Blueprint).
   3. Update the **target project** (`.harness/`) **only from `portable-engineering-harness`** (never directly from the Blueprint): small/surgical changes may be synced in place when owner-authorized; medium/large changes require deleting `<target>/.harness/` and reinstalling Phase A from `portable-engineering-harness`.
-- **Gatekeeper surgical sync completed (2026-12-22):** Synced the 4 updated files (`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `AI_FIRST_BOOTSTRAP.md`, `roles-catalog.json`, `skills-registry.v1.json`) into `M:\Projetos\gatekeeper\.harness/` with owner approval. Ready for clean-session `US-02` validation.
+- **Pilot-Brownfield-A surgical sync completed (2026-12-22):** Synced the 4 updated files (`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `AI_FIRST_BOOTSTRAP.md`, `roles-catalog.json`, `skills-registry.v1.json`) into `<pilot-brownfield-a>\.harness/` with owner approval. Ready for clean-session `US-02` validation.
 - **US-02 clean-session validation & `challenger-specialist` design (2026-12-22):**
   - Clean 1-line prompt (`"Quero implementar a US-02 do backlog do projeto"`) auto-discovered `.harness/`, delegated to all 4 specialists (`backlog`, `engineering`, `development` with TDD Red→Green, `review` read-only), verified `SKILL.md` reads (`tdd`, `backend-patterns`, `change-impact`), ran `runner.mjs`, and updated `MEMORY.md`/`LOG.md`.
-  - Also fixed `ai-memory` cross-project `profile/` entry (`ValAgentBridge`/GABS): moved and pinned into `default/lucas-de-lima-mods-valheim-oficina` (`_rules/operacoes-reutilizaveis-na-bridge.md`) and deleted from `scope: "profile"`.
+  - Also fixed `ai-memory` cross-project `profile/` entry (`unrelated-personal-project`/GABS): moved and pinned into `default/unrelated-personal-project-scope` (`_rules/operacoes-reutilizaveis-na-bridge.md`) and deleted from `scope: "profile"`.
   - Adopted **Option C (Hybrid):** added dedicated **`challenger-specialist`** (`cross_cutting`, `read_only`) with curated skills `grill-me`, `grill-with-docs`, `change-impact`, `agent-security-hardening`. Invoked at the **end of each pillar** before handoff to Master (or via `challenge_pending` mechanical routing by Master when nested delegation is unsupported), keeping the Master purely a coordinator.
 - **US-03 & US-04 clean-session validation PASSED 10/10 (2026-12-22):**
   - `US-03` revealed the exact reason `challenger-specialist` was not yet triggered: the rule had been synced to `AI_FIRST_BOOTSTRAP.md` and `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, but not to the **Daily Delivery Protocol** in `.harness/AGENTS.md`.
-  - Updated `04_AI_FIRST_ONBOARDING.md`, `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, and `gatekeeper/.harness/AGENTS.md` (10 roles, step 3: `End-of-Pillar Challenge`).
+  - Updated `04_AI_FIRST_ONBOARDING.md`, `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md`, and `pilot-brownfield-a/.harness/AGENTS.md` (10 roles, step 3: `End-of-Pillar Challenge`).
   - `US-04` (Login & JWT Auth) with a 1-line prompt (`"Quero implementar a US-04 do backlog do projeto"`) passed end-to-end with zero babysitting:
     - `backlog-specialist`: read `grill-with-docs`, `to-spec` → `AC-01..AC-08`.
     - `engineering-specialist`: read all 7 skills (including `grill-me`) → emitted `challenge_pending`.

@@ -210,6 +210,15 @@ Record:
 - Human approval if required.
 - Rollback reference.
 
+### 3.13 Hardening & Operational Contracts (`v0.7.0`–`v1.0.0`, see Doc 27)
+
+- **`ExecutorAdapter` Capability Matrix:** declares `executor_id`, `supports_subagents`, `supports_nested_delegation` (triggers `challenge_pending` mechanical routing when `false`), `supports_hooks`, `supports_mcp`, `sandbox_mode`, and `known_gaps`.
+- **`upstream-lock.json`:** tracks `harness_version`, `upstream_repo`, `commit_sha`, `installed_at`, and `managed_files: { "<relative_path>": "<sha256>" }` for 3-way conflict detection during `harness-update.mjs`.
+- **`evidence-index.json`:** SHA-256 inventory of all artifacts emitted by `target-runner.mjs` (`run.json`, `events.jsonl`, `checkpoint.json`, `handoff.md`, test/audit logs).
+- **`gmud-record` (`.harness/gmuds/<gmud-id>.yaml`):** records `gmud_id`, `target_branch: main`, `gmud_branch: gmud/<id>-<slug>`, `cherry_pick_commits: []`, `homolog_evidence_ref`, `operator_approved: true|false`, and `approved_at`.
+- **`tech-debt-item` (`.harness/TECH-DEBT.md`):** tracks deferred `LOW` (and owner-waived `MEDIUM`) findings with `id`, `story_origin`, `file:line`, `severity`, `summary`, `status: open|resolved`, governed by `low_debt_cap` (default `10`).
+- **`BudgetPolicy` & `LanguagePolicy` (in `project-manifest.yaml`):** defines `complexity_tiers` (`T0`/`T1`/`T2`), `max_challenge_rounds` (`2`), `max_review_rounds` (`2`), `max_subagent_calls_per_story` (`10`), `model_tiering`, `network_mode` (`online|offline`), `scope_path`, and `language: { chat, docs_language, code_language }`.
+
 ## 4. Artifact relationship graph
 
 ```mermaid

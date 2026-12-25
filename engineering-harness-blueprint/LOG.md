@@ -1,8 +1,14 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-24 — `v0.7.0-blueprint`: Unified Hardening Specification (Doc 27) & Deterministic Verifier
+
+- Authored `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` specifying concrete solutions for all 6 open checkpoints across 4 propagation waves (`v0.7.0` → `v1.0.0`): Git Branching & GMUD (`feat/us-XX-*` → `homolog` → `gmud/*` cherry-pick + `verify-git-gate.mjs`), Shift-Right severity remediation (`MEDIUM` fix-before-close, `LOW` capped at 10 in `TECH-DEBT.md`), physical `upstream/` vs. project separation + `upstream-lock.json` + `harness-update.mjs` / `harness-uninstall.mjs`, `verify-delivery-gate.mjs` + Tiers `T0/T1/T2` + Budgets + Workspace Trust Gate + Pre-LLM secret redaction, multi-dev/Brownfield/monorepo/offline/rollback/`Harness²`, Prompt-0 language detection + English `upstream/` base, and `.harness/upstream/commands/`.
+- Reconciled `04`, `06`, `07`, `08`, `09`, `11`, `12`, `13`, `14`, `16`, `21`, `24`, `25`, `AGENTS.md`, `AGENT_START_HERE.md`, `README.md`, root `README.md`, `BLUEPRINT_STATUS.yaml` (layered `readiness_matrix`), and `diagrams/pipeline.mmd`.
+- Added deterministic zero-dependency verifier `scripts/verify-blueprint.mjs` + `.github/workflows/verify-blueprint.yml`, anonymized private pilot names/host paths across `MEMORY.md`, `LOG.md`, and Doc 26, and verified 100% PASS on `PACKAGE_MANIFEST.json`.
+
 ## 2026-12-24 — Open checkpoint: Git Branching & GMUD Release Governance (no direct push to `main`)
 
-- Identified during live `US-01`..`US-04` loop (`quorum-assembleias`): all stories were pushed directly to `origin/main`. Recorded high-priority design checkpoint in `MEMORY.md`: dedicated `feat/us-XX-*` (and optional `feat/<epic>-*`) branches → `homolog` (optional `develop`) → **never bulk-merge `homolog` into `main`** → promote only operator-approved items via `gmud/<id>-<source>` branch using `cherry-pick` from `main`.
+- Identified during live `US-01`..`US-04` loop (`pilot-greenfield-c`): all stories were pushed directly to `origin/main`. Recorded high-priority design checkpoint in `MEMORY.md`: dedicated `feat/us-XX-*` (and optional `feat/<epic>-*`) branches → `homolog` (optional `develop`) → **never bulk-merge `homolog` into `main`** → promote only operator-approved items via `gmud/<id>-<source>` branch using `cherry-pick` from `main`.
 
 ## 2026-12-24 — Open checkpoint: Blueprint Hardening & Consistency Audit (`v0.6.2` Delta)
 
@@ -14,7 +20,7 @@
 
 ## 2026-12-24 — `v0.6.2`: Story Delivery Hard-Gate
 
-- Fixed live `US-01` regression (`quorum-assembleias`) where the Orchestrator coded inline and asked to skip Shift-Right. Enforced mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, forbidden to ask/skip), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before presenting any `US-*` as complete.
+- Fixed live `US-01` regression (`pilot-greenfield-c`) where the Orchestrator coded inline and asked to skip Shift-Right. Enforced mandatory `development-specialist` delegation, automatic parallel Shift-Right (`review-specialist` + `security-specialist`, forbidden to ask/skip), and required `.harness/LOG.md` proof (`dev_agent`, `review_gate`, `security_gate`) before presenting any `US-*` as complete.
 
 ## 2026-12-24 — Optional refinement checkpoint: English base & Prompt-0 language detection
 
@@ -36,11 +42,11 @@
 
 ## 2026-12-24 — Open checkpoint: Project Identity & Git Bootstrap Gate (Greenfield)
 
-- Identified during live greenfield validation (`projeto-dilema-assambleia-virtual-de-moradores`): onboarding transitioned to `completed` / `work_mode: delivery` without confirming an official product/project name, running `git init` + initial baseline commit, or deciding on a remote GitHub repository. Opened as the next design checkpoint (fix the mechanism, not a prompt workaround).
+- Identified during live greenfield validation (`pilot-greenfield-b`): onboarding transitioned to `completed` / `work_mode: delivery` without confirming an official product/project name, running `git init` + initial baseline commit, or deciding on a remote GitHub repository. Opened as the next design checkpoint (fix the mechanism, not a prompt workaround).
 
 ## 2026-12-24 — `v0.5.0` Live E2E Validation SUCCESS (6th Pillar + Delta Re-validation Gate)
 
-- Verified live on `projeto-dilema-assambleia-virtual-de-moradores`: adding Google OAuth 2.0/OIDC + 2FA TOTP triggered `delta_proposed` automatically (while keeping Whisper self-hosted + Go session as `option_selected`).
+- Verified live on `pilot-greenfield-b`: adding Google OAuth 2.0/OIDC + 2FA TOTP triggered `delta_proposed` automatically (while keeping Whisper self-hosted + Go session as `option_selected`).
 - Parallel real subagents executed with exact `contextMode`: `architecture-specialist` (`continuity`) separated global identity vs. RLS multi-tenant tables, and a fresh `security-specialist` (`fresh_adversarial`) caught `TM-10`..`TM-14` and produced `AC-SEC-11`..`AC-SEC-15`. Audit trail recorded in target `.harness/LOG.md`. Marked for future README feature list.
 
 ## 2026-12-24 — `v0.5.0`: Context Isolation (`continuity` vs. `fresh_adversarial`) & Delta Re-validation Gate
@@ -69,7 +75,7 @@
 
 ## 2026-12-23 — Greenfield Pass 0 E2E validation SUCCESS & Phase A guardrail (`verify-phase-a.mjs`)
 
-- **Live greenfield E2E validation:** Tested `v0.3.0` in an empty directory with a raw brainstorming dump (`projeto-dilema-assambleia-virtual-de-moradores`). Verified Turn-1 auto-load, real `product-specialist` delegation with physical `SKILL.md` reads, `grill-me` interview, `challenger-specialist` review, `PRODUCT-BRIEF.md` gate, and parallel `architecture-specialist` + `engineering-specialist` → `challenger-specialist` flow.
+- **Live greenfield E2E validation:** Tested `v0.3.0` in an empty directory with a raw brainstorming dump (`pilot-greenfield-b`). Verified Turn-1 auto-load, real `product-specialist` delegation with physical `SKILL.md` reads, `grill-me` interview, `challenger-specialist` review, `PRODUCT-BRIEF.md` gate, and parallel `architecture-specialist` + `engineering-specialist` → `challenger-specialist` flow.
 - **Guardrail added:** Created `portable-engineering-harness/scripts/verify-phase-a.mjs` so Phase A can never pass silently with missing `SKILL.md` files (caught all 25 missing skills on first run; passed with exit code `0` once all 25 skills including `anthropics/knowledge-work-plugins` were copied).
 - **Status:** Checkpoint marked **SUCCESS** and pushed to `main` on both repositories.
 
@@ -81,19 +87,19 @@
 - **Rename & authority abstraction:** Renamed **`Master` → `Orchestrator`** across active Blueprint docs, `README.md` (index), `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, `MEMORY.md`, and `LOG.md`, and abstracted target-project authority to **Dono do Produto / Operador**.
 - **Catalog & example:** Registered `anthropics/knowledge-work-plugins` in `references/SOURCE_CATALOG.md` (item 36) and created `examples/GREENFIELD_BRAINSTORM_PROMPT.md`.
 
-## 2026-12-18 — Gatekeeper E2E validation checkpoint & "Gap da Passividade" (Challenger posture) logged for next session
+## 2026-12-18 — Pilot-Brownfield-A E2E validation checkpoint & "Gap da Passividade" (Challenger posture) logged for next session
 
-- **Gatekeeper E2E validation (`US-01`):** Verified two-phase installation/onboarding separation, Master + specialist pillar delegation with curated `SKILL.md` reading (`tdd/SKILL.md`, `code-review/SKILL.md`), TDD Red → Green, read-only independent review, `target-runner.mjs` recovery from Windows `-race` failure, live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence.
+- **Pilot-Brownfield-A E2E validation (`US-01`):** Verified two-phase installation/onboarding separation, Master + specialist pillar delegation with curated `SKILL.md` reading (`tdd/SKILL.md`, `code-review/SKILL.md`), TDD Red → Green, read-only independent review, `target-runner.mjs` recovery from Windows `-race` failure, live Phoenix OTLP protobuf (`HTTP 200`), and canonical + `ai-memory` persistence.
 - **New finding ("Gap da Passividade"):** Lucas observed that Master and specialists accepted `Go 1.23` from old docs without questioning `go1.27.2` installed locally or asking about modernization/refactoring intent.
 - **Verdict recorded (pending implementation in next session):** Add "challenger" intelligence to strategic specialists (`architecture-specialist`, `engineering-specialist`, `backlog-specialist`, `review-specialist`), add `grill-me` to `engineering-specialist`, and require a specialist-backed Critical Challenges / Risks / Modernization check before `CONFIRMED` — with Lucas's nuance: do not accept old versions/legacy stacks passively *unless* the operator explicitly stated from the outset to preserve them, and still confirm with the operator.
-- **Next session resume point:** Implement this fix in Blueprint (`04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`), propagate to `portable-engineering-harness`, and sync `gatekeeper/.harness/` before `US-02`.
+- **Next session resume point:** Implement this fix in Blueprint (`04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`), propagate to `portable-engineering-harness`, and sync `pilot-brownfield-a/.harness/` before `US-02`.
 
 ## 2026-12-18 — Mandatory specialist skill loading per roleId
 
 - Screenshot audit of target subagent traces showed `architecture-specialist` read its curated `SKILL.md` files, whereas `engineering-specialist` and `backlog-specialist` acted from prompt instructions alone without reading their `SKILL.md` files.
 - Updated `04_AI_FIRST_ONBOARDING.md`, `25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`, and `portable-engineering-harness/docs/bootstrap/AI_FIRST_BOOTSTRAP.md` to make passing and reading mapped `SKILL.md` files non-negotiable for every specialist delegation.
 - Enriched `portable-engineering-harness/config/skills-registry.v1.json` with exact `role_ids` and `config/roles-catalog.v1.json` with explicit `curated_skills` paths per `roleId`.
-- Updated `MEMORY.md`, `BLUEPRINT_STATUS.yaml`, `PACKAGE_MANIFEST.json`, and (with owner permission) `gatekeeper/.harness/` (`roles-catalog.json`, `skills-registry.v1.json`, `AGENTS.md`, `blueprint/`).
+- Updated `MEMORY.md`, `BLUEPRINT_STATUS.yaml`, `PACKAGE_MANIFEST.json`, and (with owner permission) `pilot-brownfield-a/.harness/` (`roles-catalog.json`, `skills-registry.v1.json`, `AGENTS.md`, `blueprint/`).
 
 ## 2026-12-18 — Pillar orchestration, curated skills payload, and onboarding Turn-1 safeguards
 
@@ -181,7 +187,7 @@
 
 ## 2026-11-19 — Harness source bootstrap completed
 
-- **Decision recorded:** Lucas approved `M:\Projetos\portable-engineering-harness` and Codex on native Windows as the initial executor candidate.
+- **Decision recorded:** Lucas approved `<harness_source>` and Codex on native Windows as the initial executor candidate.
 - **H0-01 completed:** separate executable repository created, Git initialized, source identity/version/license state created, and blueprint link recorded.
 - **H0-02 completed:** durable `harness-build.yaml`, run record, and handoff created in the source repository.
 - **Evidence:** source commit `199526a` (`chore: bootstrap harness source and build state`); working tree clean after commit.
@@ -384,11 +390,11 @@
 
 - Recorded canonical propagation rule: **Blueprint → `portable-engineering-harness` → target `.harness/`** (surgical sync when small & owner-approved; delete + reinstall Phase A from `portable-engineering-harness` when medium/large).
 - Implemented **Option C (Hybrid):** dedicated `challenger-specialist` (`cross_cutting`, `read_only`) with curated skills `grill-me`, `grill-with-docs`, `change-impact`, `agent-security-hardening`, invoked at the end of each pillar (or via `challenge_pending` mechanical routing by Master when nested delegation is unsupported).
-- Verified clean-session `US-04` (Login & JWT Auth) in `M:\Projetos\gatekeeper` with a 1-line prompt (zero babysitting):
+- Verified clean-session `US-04` (Login & JWT Auth) in `<pilot-brownfield-a>` with a 1-line prompt (zero babysitting):
   - `backlog-specialist` → `AC-01..AC-08`
   - `engineering-specialist` → read all 7 skills (incl. `grill-me`), emitted `challenge_pending`
   - `challenger-specialist` (separate read-only subagent) → read all 4 skills, returned `PROCEED` with security guardrails (`JWT_SECRET` ≥ 32B, `JWT_TTL > 0`, `WithValidMethods(HS256)`, `http.MaxBytesReader`, dummy bcrypt, log redaction)
   - `development-specialist` → TDD Red→Green across 8 packages
   - `review-specialist` (read-only) → `approved`, 0 blocking findings
   - `node .harness/runner.mjs` (`run-2026-12-23T01-36-41-747Z`, `completed`) + `MEMORY.md`/`LOG.md` updated.
-- Moved `ai-memory` `ValAgentBridge`/GABS rule out of global cross-project `scope: "profile"` and pinned it inside `default/lucas-de-lima-mods-valheim-oficina`.
+- Moved `ai-memory` `unrelated-personal-project`/GABS rule out of global cross-project `scope: "profile"` and pinned it inside `default/unrelated-personal-project-scope`.

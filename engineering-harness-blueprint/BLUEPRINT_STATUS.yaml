@@ -1,13 +1,22 @@
-schema_version: 1
+schema_version: 2
 workspace_kind: blueprint_package
 product_id: portable-engineering-harness
 product_status: ready_for_target_use
 implementation_status: complete
 work_mode_default: blueprint_maintenance
 harness_release_state: ready_for_target_use
-release_version: "0.4.0-blueprint"
-active_build_plan: 26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md
+release_version: "0.7.0-blueprint"
+executable_harness_latest_verified: "0.6.2"
+active_build_plan: 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md
 active_work_item: null
-next_required_work_item: "Propagate 6th Pillar (Cyber Security / security-specialist) to portable-engineering-harness v0.4.0"
-next_required_work: "Follow Section 8 of 26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md in M:\\Projetos\\portable-engineering-harness"
-status_updated_at: "2026-12-24T15:40:00-03:00"
+next_required_work_item: "Propagate Wave 1 (v0.7.0) from 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md to portable-engineering-harness"
+next_required_work: "Follow Section 8 of 27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md in the separate harness_source repository (portable-engineering-harness)"
+readiness_matrix:
+  core_orchestration_windows: live_verified
+  six_pillars_and_challenger: live_verified
+  security_pillar_shift_left_right: live_verified
+  story_delivery_hard_gate_and_delta_gate: live_verified
+  providers_windows: partial_live_verified
+  linux_wsl2: unsupported
+  harness2_eval: synthetic_only
+status_updated_at: "2026-12-24T21:10:00-03:00"

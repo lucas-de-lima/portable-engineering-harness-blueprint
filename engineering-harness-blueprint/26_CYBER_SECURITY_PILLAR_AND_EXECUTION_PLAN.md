@@ -204,10 +204,10 @@ Quando um projeto-alvo já concluiu `Pass 0` (Produto) e `Arquitetura + Engenhar
 ## 8. Plano de Execução Cirúrgico para o Agente Implementador (`portable-engineering-harness` → `v0.4.0`)
 
 > **Instrução para o próximo agente executor:**  
-> O Blueprint oficial já foi atualizado e validado. Sua missão é propagar esta especificação para o repositório executável **`M:\Projetos\portable-engineering-harness`**, seguindo rigorosamente a regra canônica (`Blueprint -> portable-engineering-harness -> target .harness/`), mantendo 100% dos testes existentes verdes e adicionando cobertura para o 6º Pilar. **Não modifique nenhum projeto-alvo durante a etapa de build do `portable-engineering-harness` sem autorização explícita do Lucas.**
+> O Blueprint oficial já foi atualizado e validado. Sua missão é propagar esta especificação para o repositório executável **`portable-engineering-harness` (`harness_source`)**, seguindo rigorosamente a regra canônica (`Blueprint -> portable-engineering-harness -> target .harness/`), mantendo 100% dos testes existentes verdes e adicionando cobertura para o 6º Pilar. **Não modifique nenhum projeto-alvo durante a etapa de build do `portable-engineering-harness` sem autorização explícita do Dono do Produto / Operador.**
 
 ### Passo 1 — Sincronizar e Pinar Fontes de Skills (`ECC` + `Trail of Bits`)
-1. Verificar o cache local em `M:\Projetos\portable-engineering-harness\.harness-local\skills-sources\`:
+1. Verificar o cache local em `<harness_source>/.harness-local/skills-sources/`:
    - `ecc` e `matt-pocock` já estão cacheados.
    - Clonar (shallow/pinned) `https://github.com/trailofbits/skills` em `.harness-local/skills-sources/trailofbits` e registrar o commit SHA exato, data de verificação e licença `CC-BY-SA-4.0`.
 2. Inspecionar a estrutura exata das 4 skills no clone de `trailofbits/skills` (`plugins/sharp-edges`, `plugins/insecure-defaults`, `plugins/supply-chain-risk-auditor`, `plugins/differential-review` — confirmando os paths exatos das `SKILL.md` e eventuais subarquivos de referência necessários para que cada skill seja autossuficiente).

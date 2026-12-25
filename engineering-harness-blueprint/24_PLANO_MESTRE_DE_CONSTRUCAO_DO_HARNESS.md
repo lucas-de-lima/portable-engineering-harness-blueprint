@@ -2,7 +2,7 @@
 
 **Produto em construção:** Portable Engineering Harness  
 **Autoridade:** Lucas de Lima  
-**Estado inicial:** plano detalhado; implementação do produto ainda não iniciada  
+**Estado:** backlog mestre de construção da fundação (`H0`–`H8`, concluído na base inicial; ver `BLUEPRINT_STATUS.yaml` para versão/matriz de prontidão atual e `26`–`27` para a evolução `v0.4.0` → `v1.0.0`)  
 **Modo de trabalho enquanto no repositório-fonte:** `harness_build`  
 **Identidade e seleção de modo:** documento `23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md`  
 **Especificações técnicas:** documentos `13` e `15`–`22`; instrução persistente em `AGENTS.md`.

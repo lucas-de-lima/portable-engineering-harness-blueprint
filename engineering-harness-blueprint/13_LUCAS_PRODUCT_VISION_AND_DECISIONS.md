@@ -3,7 +3,7 @@
 **Record type:** conversation-derived product decision record and design addendum  
 **Author / product owner:** Lucas de Lima  
 **Captured:** 2026-11-19  
-**Status:** vision and decisions captured; implementation has not started
+**Status:** historical foundation decision record (captured 2026-11-19). For current release status, 6-pillar model (`Orchestrator` + `product-specialist` + `security-specialist` + `challenger-specialist`), unified OmniRoute rule, and `v0.7.0`–`v1.0.0` hardening contracts, see `BLUEPRINT_STATUS.yaml`, `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`, and `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`.
 
 ## 1. Authority and purpose
 

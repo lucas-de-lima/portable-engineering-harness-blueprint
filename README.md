@@ -53,6 +53,7 @@ engineering-harness-blueprint/
   24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md
   25_VALIDACAO_AUTONOMA_DE_PROJETOS.md
   26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md
+  27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md
   AGENTS.md
   AGENT_START_HERE.md
   BLUEPRINT_STATUS.yaml
@@ -78,7 +79,11 @@ For implementation or maintenance work:
    for the stack-neutral autonomous validation procedure.
 6. Consult [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](engineering-harness-blueprint/26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md)
    for the 6th Pillar (`security-specialist`), open-source supply-chain governance,
-   pre-Backlog Retro-Trigger, and the `v0.4.0` execution plan.
+   and pre-Backlog Retro-Trigger.
+7. Consult [`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`](engineering-harness-blueprint/27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md)
+   for Git/GMUD cherry-pick governance, Shift-Right severity remediation, Self-Update
+   (`upstream/` vs. project overrides), deterministic gates, complexity tiers
+   (`T0`/`T1`/`T2`), multi-dev readiness, and the `v0.7.0`→`v1.0.0` evolution plan.
 
 ## Core invariants
 
@@ -111,8 +116,8 @@ The specification starts with requirements and architecture, then covers:
 The blueprint package is integrity-checked with:
 
 - [PACKAGE_MANIFEST.json](engineering-harness-blueprint/PACKAGE_MANIFEST.json)
-- Relative file sizes.
-- SHA-256 hashes for every recorded package file.
+- Relative file sizes and SHA-256 hashes for every recorded package file.
+- Deterministic verifier: `node scripts/verify-blueprint.mjs` (and `--fix` to resync manifest hashes).
 
 ## Status
 

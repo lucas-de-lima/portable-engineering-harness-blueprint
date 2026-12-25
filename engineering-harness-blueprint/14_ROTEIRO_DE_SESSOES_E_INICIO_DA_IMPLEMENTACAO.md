@@ -1,7 +1,7 @@
 # 14 — Roteiro de sessões de concepção e início da implementação
 
 **Responsável pelo produto:** Lucas de Lima  
-**Estado:** roteiro recomendado; nenhuma implementação do harness começou  
+**Estado:** registro histórico do roteiro inicial de concepção (ver `BLUEPRINT_STATUS.yaml` para estado atual e `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` para evolução ativa)  
 **Base obrigatória:** ler `13_LUCAS_PRODUCT_VISION_AND_DECISIONS.md` e os artefatos já produzidos antes de cada sessão
 
 ## 1. Objetivo
