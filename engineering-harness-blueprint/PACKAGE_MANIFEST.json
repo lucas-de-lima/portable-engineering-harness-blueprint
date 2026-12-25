@@ -161,8 +161,8 @@
         },
         {
             "path": "BLUEPRINT_STATUS.yaml",
-            "bytes": 1210,
-            "sha256": "e5e9d3443f2465a13c6a1bc083b7fd852355d9d2419d8a74ef74f1dd1419941b"
+            "bytes": 1144,
+            "sha256": "e7c03783352ffa58f6e08a8cf9845c8d19a132eb82531db4b80b69b60e2401ee"
         },
         {
             "path": "LOG.md",
