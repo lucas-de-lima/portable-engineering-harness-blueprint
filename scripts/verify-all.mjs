@@ -79,9 +79,14 @@ if (!fs.existsSync(registryPath)) {
   process.exit(1);
 }
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
+const skillEntries = registry.curated_skills;
+if (!Array.isArray(skillEntries) || skillEntries.length === 0) {
+  console.error(`[VERIFY-ALL FAIL] skills-registry.v1.json has no 'curated_skills' entries!`);
+  process.exit(1);
+}
 const missingOrEmpty = [];
 for (const targetRoot of rawTargets) {
-  for (const entry of registry.skills || []) {
+  for (const entry of skillEntries) {
     if (!entry.installed_path) continue;
     const full = path.join(targetRoot, entry.installed_path);
     if (!fs.existsSync(full)) {
