@@ -101,10 +101,12 @@ console.log("[BUILD 1/5] Verifying Blueprint integrity & hygiene...");
 const bpRes = spawnSync(process.execPath, [path.join(BLUEPRINT_ROOT, "scripts", "verify-blueprint.mjs")], { stdio: "inherit" });
 if (bpRes.status !== 0) fail("Blueprint", "verify-blueprint.mjs failed");
 
-// 2. Verify Harness tests
-console.log("\n[BUILD 2/5] Running Harness hardening tests...");
+// 2. Verify Harness tests & Blueprint unit tests
+console.log("\n[BUILD 2/5] Running Harness hardening & Blueprint unit tests...");
 const testRes = spawnSync(process.execPath, [path.join(HARNESS_ROOT, "scripts", "test-v1-hardening.mjs")], { stdio: "inherit" });
 if (testRes.status !== 0) fail("Harness Tests", "test-v1-hardening.mjs failed");
+const unitRes = spawnSync(process.execPath, ["--test", path.join(BLUEPRINT_ROOT, "scripts", "test-blueprint-unit.mjs")], { stdio: "inherit" });
+if (unitRes.status !== 0) fail("Blueprint Unit Tests", "test-blueprint-unit.mjs failed");
 
 // 3. Stage clean output directory & copy upstream/ via harness-update.mjs logic (without failing before skills are copied)
 console.log(`\n[BUILD 3/5] Assembling .harness/ payload in ${OUT_ROOT}...`);
