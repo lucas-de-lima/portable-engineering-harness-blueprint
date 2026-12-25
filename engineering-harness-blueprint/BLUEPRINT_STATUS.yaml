@@ -11,9 +11,9 @@ release_version: "1.2.0-blueprint"
 executable_harness_latest_verified: "1.2.0"
 active_build_plan: 29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md
 active_work_item: null
-next_required_work_item: null
-next_required_work: "None — Blueprint, portable-engineering-harness (v1.2.0), and target project are aligned."
-status_updated_at: "2026-12-25T17:38:00-03:00"
+next_required_work_item: "Design & build Harness CLI / unified version-bump, path-registry, and atomic propagation script"
+next_required_work: "Create a single-command CLI to bump version SSOT, track renamed target paths, and propagate Blueprint -> portable-engineering-harness -> registered targets without manual drift"
+status_updated_at: "2026-12-25T17:43:00-03:00"
 readiness_matrix:
   core_orchestration_windows: live_verified
   six_pillars_and_challenger: live_verified

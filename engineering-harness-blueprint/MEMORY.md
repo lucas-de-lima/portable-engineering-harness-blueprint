@@ -5,6 +5,15 @@
 - Workspace: `engineering-harness-blueprint` (`workspace_kind=blueprint_package`).
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
+
+## Open checkpoint — 2026-12-25: Harness CLI / Unified Sync & Registry Scripts
+
+- **Problem:** Repeated manual drift when bumping versions, finding/updating renamed target-project paths, and propagating across Blueprint → `portable-engineering-harness` → installed target projects.
+- **Desired capability:** Build a lightweight CLI/script suite (zero-dependency Node `.mjs`) providing:
+  1. Single-command version bump + SSOT validation across Blueprint & `portable-engineering-harness`.
+  2. Local registry of installed target-project paths (detecting renames/missing paths instead of blindly writing to stale paths).
+  3. One-shot atomic propagation (`Blueprint → harness_source → all registered targets`) with clear diff summary and exit-code checks.
+- **Status:** OPEN (queued for next Blueprint/Harness wave).
 - Build & evolution plan authority: `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` (with `24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md` as historical foundation record and `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md` for the 6th Pillar).
 
 ## Initial discovery checkpoint — 2026-11-19
