@@ -176,8 +176,8 @@
         },
         {
             "path": "README.md",
-            "bytes": 12174,
-            "sha256": "518e4572578e67ee861a8237570cebacf62a89236d75bf051aee6a626ef7d50b"
+            "bytes": 12535,
+            "sha256": "885b6b3ea08bba1d7c85d7b2a4316295af677f1e8f1160e2abd75c3214e9c2ba"
         },
         {
             "path": "diagrams/architecture.mmd",

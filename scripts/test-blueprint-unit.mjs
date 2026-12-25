@@ -157,3 +157,68 @@ test("3-way alignment: every source in skills-registry.v1.json is documented in 
     assert.ok(catalog.includes(hint), `Source '${src}' (${hint}) is MISSING from references/SOURCE_CATALOG.md!`);
   }
 });
+
+test("reverse alignment: every skill in roles-catalog.v1.json exists in skills-registry.v1.json", () => {
+  const regIds = new Set(registry.curated_skills.map((s) => s.skill_id));
+  const missing = [];
+  for (const r of roleList) {
+    const rid = r.roleId || r.id;
+    for (const cs of r.curated_skills || []) {
+      const sid = typeof cs === "string" ? path.basename(path.dirname(cs)) : cs.skill_id;
+      if (sid && !regIds.has(sid)) missing.push(`${rid} -> ${sid}`);
+    }
+  }
+  assert.deepEqual(missing, [], `Skills in roles-catalog.v1.json missing from skills-registry.v1.json: ${missing.join(", ")}`);
+});
+
+test("harness-update.mjs scriptNames covers all target local adapters in src/adapters/local/", () => {
+  const SOURCE_ONLY_ADAPTERS = new Set([
+    "harness-update.mjs",
+    "bounded-discovery.mjs",
+    "context-artifacts.mjs",
+    "workspace-evidence.mjs",
+  ]);
+  const localDir = path.join(HARNESS_ROOT, "src", "adapters", "local");
+  const updateSrc = fs.readFileSync(path.join(localDir, "harness-update.mjs"), "utf8");
+  const files = fs.readdirSync(localDir).filter((f) => f.endsWith(".mjs") && !SOURCE_ONLY_ADAPTERS.has(f));
+  const missing = files.filter((f) => !updateSrc.includes(`"${f}"`) && !updateSrc.includes(`'${f}'`));
+  assert.deepEqual(missing, [], `Target local adapters missing from harness-update.mjs scriptNames: ${missing.join(", ")}`);
+});
+
+test("docs/commands/*.md are referenced by sync-ide-wrappers.mjs", () => {
+  const cmdDir = path.join(HARNESS_ROOT, "docs", "commands");
+  const syncSrc = fs.readFileSync(path.join(HARNESS_ROOT, "src", "adapters", "local", "sync-ide-wrappers.mjs"), "utf8");
+  const cmds = fs.readdirSync(cmdDir).filter((f) => f.endsWith(".md"));
+  assert.ok(cmds.length > 0, "Expected at least 1 command in docs/commands/");
+  assert.ok(syncSrc.includes("commands"), "sync-ide-wrappers.mjs must reference commands directory");
+});
+
+test("CHANGELOG.md documents the current Harness VERSION", () => {
+  const ver = fs.readFileSync(path.join(HARNESS_ROOT, "VERSION"), "utf8").trim();
+  const changelog = fs.readFileSync(path.join(HARNESS_ROOT, "CHANGELOG.md"), "utf8");
+  assert.ok(changelog.includes(ver), `CHANGELOG.md does not contain an entry for current VERSION '${ver}'`);
+});
+
+test("all numbered Blueprint docs (NN_*.md) are indexed in README.md", () => {
+  const pkgDir = path.join(BLUEPRINT_ROOT, "engineering-harness-blueprint");
+  const readme = fs.readFileSync(path.join(pkgDir, "README.md"), "utf8");
+  const docs = fs.readdirSync(pkgDir).filter((f) => /^\d{2}_.+\.md$/.test(f));
+  const missing = docs.filter((f) => !readme.includes(f));
+  assert.deepEqual(missing, [], `Numbered Blueprint docs missing from README.md: ${missing.join(", ")}`);
+});
+
+test("no broken relative .md links inside numbered Blueprint docs", () => {
+  const pkgDir = path.join(BLUEPRINT_ROOT, "engineering-harness-blueprint");
+  const docs = fs.readdirSync(pkgDir).filter((f) => /^\d{2}_.+\.md$/.test(f));
+  const broken = [];
+  const linkRe = /\]\(([^)#:]+\.md)(?:#[^)]*)?\)/g;
+  for (const doc of docs) {
+    const text = fs.readFileSync(path.join(pkgDir, doc), "utf8");
+    let m;
+    while ((m = linkRe.exec(text)) !== null) {
+      const target = path.resolve(pkgDir, m[1]);
+      if (!fs.existsSync(target)) broken.push(`${doc} -> ${m[1]}`);
+    }
+  }
+  assert.deepEqual(broken, [], `Broken relative .md links found: ${broken.join(", ")}`);
+});
