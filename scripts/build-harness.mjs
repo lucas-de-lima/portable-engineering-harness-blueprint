@@ -50,6 +50,13 @@ function fail(step, msg) {
 }
 
 function findSkillFile(sourcesRoot, skillId, relHint) {
+  const aliases = {
+    "web-quality-seo": path.join(sourcesRoot, "web-quality-skills", "skills", "seo", "SKILL.md"),
+    "roadmap-management": path.join(sourcesRoot, "anthropic-pm", "product-management", "skills", "roadmap-update", "SKILL.md"),
+    "user-research-synthesis": path.join(sourcesRoot, "anthropic-pm", "product-management", "skills", "synthesize-research", "SKILL.md"),
+    "stakeholder-comms": path.join(sourcesRoot, "anthropic-pm", "product-management", "skills", "stakeholder-update", "SKILL.md"),
+  };
+  if (aliases[skillId] && fs.existsSync(aliases[skillId])) return aliases[skillId];
   const candidates = [
     path.join(sourcesRoot, "ecc", "skills", skillId, "SKILL.md"),
     path.join(sourcesRoot, "anthropics-skills", "skills", skillId, "SKILL.md"),
@@ -111,8 +118,8 @@ const { applyUpdateFromSource } = await import(
 const applied = applyUpdateFromSource({ targetRoot: OUT_ROOT, fromSource: HARNESS_ROOT });
 console.log(`  upstream/ assembled (version=${applied.version}, managedFiles=${applied.managedFileCount})`);
 
-// 4. Copy ALL curated SKILL.md files from skills-sources/
-console.log("\n[BUILD 4/5] Installing physical curated SKILL.md files...");
+// 4. Copy ALL curated SKILL.md files from skills-sources/ (skills-registry.v1.json + any extra in roles-catalog.v1.json)
+console.log("\n[BUILD 4/5] Installing physical curated SKILL.md files & Phase-A scaffold...");
 const sourcesRoot = path.join(HARNESS_ROOT, ".harness-local", "skills-sources");
 const registryPath = path.join(HARNESS_ROOT, "config", "skills-registry.v1.json");
 const rolesPath = path.join(HARNESS_ROOT, "config", "roles-catalog.v1.json");
@@ -121,9 +128,25 @@ const rolesCatalog = JSON.parse(fs.readFileSync(rolesPath, "utf8").replace(/^\uF
 const skillEntries = registry.curated_skills || [];
 if (skillEntries.length === 0) fail("Skills", "skills-registry.v1.json has empty curated_skills");
 
+// Collect union of all skills from registry + roles-catalog.v1.json
+const allSkillsMap = new Map();
+for (const entry of skillEntries) {
+  allSkillsMap.set(entry.skill_id, { skill_id: entry.skill_id, source: entry.source, path: entry.path, installed_path: entry.installed_path });
+}
+const roleList = rolesCatalog.roles || rolesCatalog;
+for (const r of roleList) {
+  for (const cs of r.curated_skills || []) {
+    const sid = typeof cs === "string" ? path.basename(path.dirname(cs)) : cs.skill_id;
+    const ipath = typeof cs === "string" ? cs : cs.path;
+    if (sid && ipath && !allSkillsMap.has(sid)) {
+      allSkillsMap.set(sid, { skill_id: sid, source: "roles-catalog", path: null, installed_path: ipath });
+    }
+  }
+}
+
 let installedCount = 0;
 const missingSources = [];
-for (const entry of skillEntries) {
+for (const entry of allSkillsMap.values()) {
   const srcFile = findSkillFile(sourcesRoot, entry.skill_id, entry.path);
   if (!srcFile) {
     missingSources.push(`${entry.skill_id} (source=${entry.source}, path=${entry.path})`);
@@ -137,13 +160,39 @@ for (const entry of skillEntries) {
 if (missingSources.length > 0) {
   fail("Skills Copy", `Could not find ${missingSources.length} SKILL.md source(s):\n  - ${missingSources.join("\n  - ")}`);
 }
-console.log(`  Installed ${installedCount}/${skillEntries.length} physical SKILL.md files.`);
+console.log(`  Installed ${installedCount}/${allSkillsMap.size} physical SKILL.md files (registry + roles-catalog).`);
+
+// Write minimal Phase-A scaffold files
+fs.writeFileSync(
+  path.join(OUT_ROOT, "AGENTS.md"),
+  "<!-- HARNESS:START -->\nBefore doing any work, read `.harness/AGENTS.md`.\n<!-- HARNESS:END -->\n",
+  "utf8"
+);
+fs.writeFileSync(
+  path.join(OUT_ROOT, ".gitignore"),
+  "<!-- HARNESS:START -->\n.harness/runs/\n.harness-local/\n<!-- HARNESS:END -->\n",
+  "utf8"
+);
+fs.writeFileSync(
+  path.join(OUT_ROOT, ".harness", "AGENTS.md"),
+  "# Harness Thin Index\n\nRead `.harness/upstream/CORE_PROTOCOL.md` and `.harness/PROJECT_OVERRIDES.md`.\n",
+  "utf8"
+);
+fs.writeFileSync(
+  path.join(OUT_ROOT, ".harness", "project-manifest.yaml"),
+  `schema_version: 2\nharness_version: "${applied.version}"\nonboarding_status: pending\nwork_mode: onboarding\n`,
+  "utf8"
+);
+fs.writeFileSync(
+  path.join(OUT_ROOT, ".harness", "MEMORY.md"),
+  "# Project Memory\n\nOnboarding pending.\n",
+  "utf8"
+);
 
 // 5. Full non-naive verification on the built artifact
-console.log("\n[BUILD 5/5] Verifying built package (roles, skills, SHA-256, version parity)...");
+console.log("\n[BUILD 5/5] Verifying built package (Phase-A, roles, skills, SHA-256, version parity)...");
 const errors = [];
 const hashMap = new Map();
-const roleList = rolesCatalog.roles || rolesCatalog;
 
 for (const entry of skillEntries) {
   const full = path.join(OUT_ROOT, entry.installed_path);
