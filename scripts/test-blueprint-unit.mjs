@@ -134,3 +134,26 @@ test("CORE_PROTOCOL.md preserves v1.1/v1.2 invariants", () => {
   assert.match(proto, /Vertical Slices/i);
   assert.match(proto, /Operator Inspection Handoff/i);
 });
+
+test("3-way alignment: every source in skills-registry.v1.json is documented in SOURCE_CATALOG.md", () => {
+  const catalog = fs.readFileSync(
+    path.join(BLUEPRINT_ROOT, "engineering-harness-blueprint", "references", "SOURCE_CATALOG.md"),
+    "utf8"
+  );
+  const sourceUrlHints = {
+    ecc: "github.com/affaan-m/ECC",
+    "matt-pocock": "github.com/mattpocock/skills",
+    mattpocock: "github.com/mattpocock/skills",
+    trailofbits: "github.com/trailofbits/skills",
+    "trail-of-bits": "github.com/trailofbits/skills",
+    "anthropic-pm": "github.com/anthropics/knowledge-work-plugins",
+    "anthropics-skills": "github.com/anthropics/skills",
+    "addyosmani-web-quality-skills": "github.com/addyosmani/web-quality-skills",
+  };
+  const usedSources = new Set(registry.curated_skills.map((s) => s.source));
+  for (const src of usedSources) {
+    const hint = sourceUrlHints[src];
+    assert.ok(hint, `Source '${src}' in skills-registry.v1.json has no mapped URL in SOURCE_CATALOG.md check!`);
+    assert.ok(catalog.includes(hint), `Source '${src}' (${hint}) is MISSING from references/SOURCE_CATALOG.md!`);
+  }
+});

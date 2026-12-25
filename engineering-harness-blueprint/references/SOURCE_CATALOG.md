@@ -90,6 +90,14 @@ The following official/current sources were checked on **2026-11-19** for the de
     https://github.com/trailofbits/skills  
     *Adopted (under **CC-BY-SA-4.0**, with mandatory Trail of Bits attribution and license preservation on derived `SKILL.md` files) alongside `affaan-m/ECC` (`MIT`) to power the **6th Pillar — Cyber Security (`security-specialist`)**: `sharp-edges` (secure-by-default / footgun analysis), `insecure-defaults` (fail-open configuration detection), `supply-chain-risk-auditor` (external library/lockfile/OSV/install-script/maintainer auditing), and `differential-review` (adversarial PR/diff security auditing). See `26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`.*
 
+38. **Anthropic — Official Agent Skills (`anthropics/skills`)**  
+    https://github.com/anthropics/skills  
+    *Adopted as official skill source for UI/UX & browser verification (`frontend-design`, `webapp-testing`). See `29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md`.*
+
+39. **Addy Osmani — Web Quality Skills (`addyosmani/web-quality-skills`)**  
+    https://github.com/addyosmani/web-quality-skills  
+    *Adopted for SEO, Core Web Vitals, semantic HTML, and Lighthouse auditing (`web-quality-seo`). See `29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md`.*
+
 ## Research interpretation
 
 The external sources inform methods and integrations but do not overrule product choices recorded by Lucas. For example, recommendations to use fewer agents do not remove the required specialist agents; they inform how many specialists a task should invoke.
