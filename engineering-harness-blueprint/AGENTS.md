@@ -51,5 +51,10 @@ This directory is the canonical specification package for the Portable Engineeri
   A conversation summary or transcript is not durable evidence.
 - Changes to this blueprint package must update `PACKAGE_MANIFEST.json` and
   verify its recorded byte sizes and SHA-256 hashes.
+- **INVIOLABLE SKILL & COMPLETION GATE:** No request, update, or propagation is
+  complete until `node scripts/verify-all.mjs` exits `0` from the repository
+  root. Registering a skill name in JSON without physically downloading and
+  installing its real `SKILL.md` file (`>= 100` bytes) at its exact
+  `installed_path` is a **hard failure**.
 
 This file guides work on the blueprint package. The executable Harness repository must receive its own root `AGENTS.md` and executor-specific entrypoints based on these specifications.
