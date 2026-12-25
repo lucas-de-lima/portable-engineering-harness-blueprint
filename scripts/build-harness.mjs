@@ -120,9 +120,26 @@ const { applyUpdateFromSource } = await import(
 const applied = applyUpdateFromSource({ targetRoot: OUT_ROOT, fromSource: HARNESS_ROOT });
 console.log(`  upstream/ assembled (version=${applied.version}, managedFiles=${applied.managedFileCount})`);
 
-// 4. Copy ALL curated SKILL.md files from skills-sources/ (skills-registry.v1.json + any extra in roles-catalog.v1.json)
+// 4. Copy ALL curated SKILL.md files from skills-sources/ (auto-cloning missing upstream repos)
 console.log("\n[BUILD 4/5] Installing physical curated SKILL.md files & Phase-A scaffold...");
 const sourcesRoot = path.join(HARNESS_ROOT, ".harness-local", "skills-sources");
+fs.mkdirSync(sourcesRoot, { recursive: true });
+const upstreamRepos = [
+  ["ecc", "https://github.com/affaan-m/ECC.git"],
+  ["matt-pocock", "https://github.com/mattpocock/skills.git"],
+  ["trailofbits", "https://github.com/trailofbits/skills.git"],
+  ["anthropic-pm", "https://github.com/anthropics/knowledge-work-plugins.git"],
+  ["anthropics-skills", "https://github.com/anthropics/skills.git"],
+  ["web-quality-skills", "https://github.com/addyosmani/web-quality-skills.git"],
+];
+for (const [dirName, repoUrl] of upstreamRepos) {
+  const dest = path.join(sourcesRoot, dirName);
+  if (!fs.existsSync(dest)) {
+    console.log(`  [AUTO-CLONE] Missing ${dirName} — cloning from ${repoUrl}...`);
+    const cRes = spawnSync("git", ["clone", "--depth", "1", repoUrl, dest], { stdio: "inherit" });
+    if (cRes.status !== 0) fail("Auto-Clone", `Failed to clone ${repoUrl} into ${dest}`);
+  }
+}
 const registryPath = path.join(HARNESS_ROOT, "config", "skills-registry.v1.json");
 const rolesPath = path.join(HARNESS_ROOT, "config", "roles-catalog.v1.json");
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8").replace(/^\uFEFF/, ""));
