@@ -1,5 +1,12 @@
 # Build Log — Portable Engineering Harness
 
+## 2026-12-25 — `v1.3.0-blueprint`: GMUD Triad, Audit Bundle & Visual E2E Gates (Doc 30)
+
+- Authored `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` addressing all 12 findings from the Quorum audit post-mortem (`2026-12-25`), including 2 operator-added findings (un-delegated E2E validation and missing Playwright screenshot inspection with UTF-8 mojibake in PostgreSQL-seeded UI strings).
+- Preserved the 6 pillars invariant by designing a **GMUD Triad** (`backlog-management` + `development-specialist` + `challenger` in `fresh_adversarial` *Grill Me with Docs* mode) instead of creating a new pillar/specialist.
+- Enforced mandatory **Audit Bundle**, physical Shift-Right gate, real-layer status taxonomy (`domain_only` | `vertical_slice_local` | `homolog_integrated` | `production_ready`), open `TECH-DEBT.md` count, mandatory E2E specialist delegation, desktop+mobile screenshots, and automated anti-mojibake DOM assertions.
+- Updated `BLUEPRINT_STATUS.yaml` to `1.3.0-blueprint` and synchronized `PACKAGE_MANIFEST.json`.
+
 ## 2026-12-24 — `v0.7.0-blueprint`: Unified Hardening Specification (Doc 27) & Deterministic Verifier
 
 - Authored `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` specifying concrete solutions for all 6 open checkpoints across 4 propagation waves (`v0.7.0` → `v1.0.0`): Git Branching & GMUD (`feat/us-XX-*` → `homolog` → `gmud/*` cherry-pick + `verify-git-gate.mjs`), Shift-Right severity remediation (`MEDIUM` fix-before-close, `LOW` capped at 10 in `TECH-DEBT.md`), physical `upstream/` vs. project separation + `upstream-lock.json` + `harness-update.mjs` / `harness-uninstall.mjs`, `verify-delivery-gate.mjs` + Tiers `T0/T1/T2` + Budgets + Workspace Trust Gate + Pre-LLM secret redaction, multi-dev/Brownfield/monorepo/offline/rollback/`Harness²`, Prompt-0 language detection + English `upstream/` base, and `.harness/upstream/commands/`.

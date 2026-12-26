@@ -6,6 +6,12 @@
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 
+## Open checkpoint — 2026-12-25: Propagate `v1.3.0` (Doc 30) — GMUD Triad, Audit Bundle & Visual E2E Gates
+
+- Authored `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` (`v1.3.0-blueprint`) addressing P0–P3 findings from the Quorum post-mortem (`#1`–`#12`), including UTF-8 mojibake / missing screenshot inspection in E2E and un-delegated E2E verification.
+- Preserves the 6 pillars invariant via the **GMUD Triad** (`backlog-management` + `development-specialist` + `challenger` *Grill Me with Docs*).
+- Next step: propagate Doc 30 rules into `portable-engineering-harness` (`v1.3.0`) and validate with `node scripts/verify-all.mjs`.
+
 ## Open checkpoint — 2026-12-25: Harness CLI / Unified Sync & Registry Scripts
 
 ## Recurring failure & inviolable lesson — 2026-12-25: NEVER declare done before physical verification

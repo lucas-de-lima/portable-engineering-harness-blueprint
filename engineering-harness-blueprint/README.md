@@ -87,6 +87,7 @@ The system combines these capability areas:
 | `27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md` | Unified hardening & evolution spec (`v0.7.0`–`v1.0.0`): Git/GMUD cherry-pick governance, Shift-Right severity policy + `TECH-DEBT.md`, `upstream/` vs. project self-update/uninstall, deterministic gates, `T0/T1/T2` tiers, Workspace Trust Gate, multi-dev/offline/monorepo, Prompt-0 language, and `.harness/upstream/commands/` |
 | `28_LOCAL_RUNTIME_E2E_AND_OPERATOR_HANDOFF.md` | Cross-cutting protocol/gate (`v1.1.0`, NOT a new pillar): Local Runtime modes, E2E Test Pyramid, `--mvp-close`, and Operator Inspection Handoff |
 | `29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md` | Frontend, UI/UX, Accessibility (WCAG 2.2 AA), SEO, E2E (`ui-demo` mandatory) & Vertical Slices (`v1.2.0`) |
+| `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` | GMUD Triad (*Grill Me with Docs*), Mandatory Audit Bundle, real-layer status taxonomy, open `TECH-DEBT.md` count, mandatory E2E specialist delegation & screenshot/anti-mojibake gates (`v1.3.0`) |
 | `examples/AI_FIRST_BOOTSTRAP_PROMPT.md` | Example bootstrap prompt for AI-first target onboarding |
 | `examples/GREENFIELD_BRAINSTORM_PROMPT.md` | Example prompts for Pass 0 greenfield Product Discovery (3 input tiers) |
 | `BLUEPRINT_STATUS.yaml` | Sole source of truth for release version, layered readiness matrix, and next required work item |
