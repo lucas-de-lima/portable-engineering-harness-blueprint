@@ -10,7 +10,7 @@
 
 ## 1. Contrato de Entrada (`.harness/design-refs/`)
 
-- **Fase 1 (obrigatória):** o operador deposita as referências visuais em `.harness/design-refs/`, podendo fornecer:
+- **Fase 1 (obrigatória):** o operador pode tanto **anexar/colar diretamente no chat** (e o Orquestrador salva e organiza automaticamente em `.harness/design-refs/<screen-slug>.(html|png|jpg|webp)`) quanto depositar manualmente os arquivos em `.harness/design-refs/`:
   - **Imagens:** `PNG`, `JPG` ou `WebP` (prints, mockups gerados por IA, exportações do Figma/Canva).
   - **Protótipos `HTML`:** arquivos HTML/CSS aprovados pelo operador (renderizados pelo próprio Playwright na mesma viewport do app real para comparação fiel).
 - **Fase 2 (futura):** integrações diretas via API/MCP (Figma, Canva, etc.).

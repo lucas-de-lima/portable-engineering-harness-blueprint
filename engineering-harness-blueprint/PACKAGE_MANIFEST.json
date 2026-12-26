@@ -156,8 +156,8 @@
     },
     {
       "path": "31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md",
-      "bytes": 3357,
-      "sha256": "1eb2dd4a275094abc5de3ad7eac95281f2af84a24b6e93fd3052811483fd03e2"
+      "bytes": 3507,
+      "sha256": "33acc96eb2ceb3104ed16659932ef05fea62499cabc532d4dbd289b9403de0ac"
     },
     {
       "path": "AGENT_START_HERE.md",
@@ -172,7 +172,7 @@
     {
       "path": "BLUEPRINT_STATUS.yaml",
       "bytes": 1323,
-      "sha256": "60630953d2ab08550fb9f2398b7582e75b0449ed90d11abc05072eb75fed8f4b"
+      "sha256": "a7d5235a13dacbb0f7fad7cfbd70baabfb0e2ab0658b3f93880897fca11b8e8b"
     },
     {
       "path": "diagrams/architecture.mmd",
