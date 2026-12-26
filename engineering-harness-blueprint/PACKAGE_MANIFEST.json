@@ -167,7 +167,7 @@
     {
       "path": "BLUEPRINT_STATUS.yaml",
       "bytes": 1323,
-      "sha256": "0ab12177a428d735cca6202953b921d01f0b915ae26d50c8b9af1d4b04513acd"
+      "sha256": "25cbd89949c356376c0be2c1dc23580fc1706870d4d08a5e38f78e0bfc4c00c8"
     },
     {
       "path": "diagrams/architecture.mmd",
