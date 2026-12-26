@@ -56,5 +56,11 @@ This directory is the canonical specification package for the Portable Engineeri
   root. Registering a skill name in JSON without physically downloading and
   installing its real `SKILL.md` file (`>= 100` bytes) at its exact
   `installed_path` is a **hard failure**.
+- **INVIOLABLE GLOBAL RELEASE GATE:** When closing a checkpoint or propagating
+  changes to `portable-engineering-harness`, the task is **NOT** complete until
+  the release is tagged (`v<X.Y.Z>`), pushed, published via GitHub Releases
+  (`.github/workflows/release.yml` / `scripts/release.mjs`), and verified live
+  via the GitHub Releases API (`/releases/latest`) so any target installation
+  worldwide can fetch it with `harness-update.mjs`.
 
 This file guides work on the blueprint package. The executable Harness repository must receive its own root `AGENTS.md` and executor-specific entrypoints based on these specifications.
