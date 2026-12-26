@@ -6,6 +6,12 @@
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 
+## Open checkpoint — 2026-12-25: Clarify Specialist Visual Screenshot QA Ownership (`v1.3.2` / `v1.4.0`)
+
+- **Context:** In the Quorum `v1.3.1` validation run, `review-specialist` already inspected the desktop/mobile screenshots and caught a real mobile defect (`Entrar` button wrapping).
+- **Refinement queued for next pass:** Make Section 7 of `CORE_PROTOCOL.md` (and Doc 30) explicit that **visual inspection of screenshots is the specialist's own responsibility** (`review-specialist` / `challenger-specialist` must emit an explicit visual findings list), while sharing screenshot paths with the operator is **optional** convenience rather than a QA handoff.
+- **Longer-term vision (Design-to-Code Visual Parity Loop):** This is the foundation (first 1%) for a future closed-loop visual fidelity capability where the operator supplies reference designs (Figma, Canva, AI-generated UI mockups, screenshots), and the frontend agent iteratively builds → captures Playwright screenshots → compares **rendered UI × reference design** → critiques differences → fixes until visual parity is achieved. Requires dedicated validation when scoped.
+
 ## Open checkpoint — 2026-12-25: Propagate `v1.3.0` (Doc 30) — GMUD Triad, Audit Bundle & Visual E2E Gates
 
 - Authored `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` (`v1.3.0-blueprint`) addressing P0–P3 findings from the Quorum post-mortem (`#1`–`#12`), including UTF-8 mojibake / missing screenshot inspection in E2E and un-delegated E2E verification.
