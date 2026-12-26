@@ -6,17 +6,19 @@
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 
-## Open checkpoint — 2026-12-25: Clarify Specialist Visual Screenshot QA Ownership (`v1.3.2` / `v1.4.0`)
+## Closed checkpoint — 2026-12-25: Mechanical SHA-Locked Shift-Right Gate (`verify-delivery-gate.mjs`) — **implemented locally, pending release**
 
-- **Context:** In the Quorum `v1.3.1` validation run, `review-specialist` already inspected the desktop/mobile screenshots and caught a real mobile defect (`Entrar` button wrapping).
-- **Refinement queued for next pass:** Make Section 7 of `CORE_PROTOCOL.md` (and Doc 30) explicit that **visual inspection of screenshots is the specialist's own responsibility** (`review-specialist` / `challenger-specialist` must emit an explicit visual findings list), while sharing screenshot paths with the operator is **optional** convenience rather than a QA handoff.
-- **Longer-term vision (Design-to-Code Visual Parity Loop):** This is the foundation (first 1%) for a future closed-loop visual fidelity capability where the operator supplies reference designs (Figma, Canva, AI-generated UI mockups, screenshots), and the frontend agent iteratively builds → captures Playwright screenshots → compares **rendered UI × reference design** → critiques differences → fixes until visual parity is achieved. Requires dedicated validation when scoped.
+- Implemented `computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha` / `audited_diff_hash` staleness checks, and `TECH-DEBT.md` `low_debt_cap` enforcement in `src/adapters/local/verify-delivery-gate.mjs`.
+- Pending owner confirmation to release/propagate as `v1.4.0`.
 
-## Open checkpoint — 2026-12-25: Propagate `v1.3.0` (Doc 30) — GMUD Triad, Audit Bundle & Visual E2E Gates
+## Open checkpoint — 2026-12-25: Design-to-Code Visual Parity Loop (Future Vision)
 
-- Authored `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` (`v1.3.0-blueprint`) addressing P0–P3 findings from the Quorum post-mortem (`#1`–`#12`), including UTF-8 mojibake / missing screenshot inspection in E2E and un-delegated E2E verification.
-- Preserves the 6 pillars invariant via the **GMUD Triad** (`backlog-management` + `development-specialist` + `challenger` *Grill Me with Docs*).
-- Next step: propagate Doc 30 rules into `portable-engineering-harness` (`v1.3.0`) and validate with `node scripts/verify-all.mjs`.
+- **Delivered part (v1.3.2):** Specialist-owned visual screenshot QA (`review-specialist` / `challenger-specialist` emit explicit visual findings; operator link is optional).
+- **Longer-term vision (still open):** Closed-loop visual fidelity capability where the operator supplies reference designs (Figma, Canva, AI-generated UI mockups, screenshots), and the frontend agent iteratively builds → captures Playwright screenshots → compares **rendered UI × reference design** → critiques differences → fixes until visual parity is achieved. Requires dedicated validation when scoped.
+
+## Closed checkpoint — 2026-12-25: Propagate `v1.3.0` (Doc 30) — GMUD Triad, Audit Bundle & Visual E2E Gates
+
+- Shipped and verified globally through `v1.3.0` → `v1.3.4` (`github:v1.3.4`).
 
 ## Open checkpoint — 2026-12-25: Harness CLI / Unified Sync & Registry Scripts
 
