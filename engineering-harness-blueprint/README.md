@@ -88,6 +88,7 @@ The system combines these capability areas:
 | `28_LOCAL_RUNTIME_E2E_AND_OPERATOR_HANDOFF.md` | Cross-cutting protocol/gate (`v1.1.0`, NOT a new pillar): Local Runtime modes, E2E Test Pyramid, `--mvp-close`, and Operator Inspection Handoff |
 | `29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md` | Frontend, UI/UX, Accessibility (WCAG 2.2 AA), SEO, E2E (`ui-demo` mandatory) & Vertical Slices (`v1.2.0`) |
 | `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` | GMUD Triad (*Grill Me with Docs*), Mandatory Audit Bundle, real-layer status taxonomy, open `TECH-DEBT.md` count, mandatory E2E specialist delegation & screenshot/anti-mojibake gates (`v1.3.0`) |
+| `31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md` | Design-to-Code Visual Parity Loop (`v1.5.0`, **experimental / pending live validation**): `.harness/design-refs/` (images + HTML prototypes), hybrid visual diff + `review-specialist` critique, `max_visual_rounds: 3`, and auto-derived mobile viewport rule |
 | `examples/AI_FIRST_BOOTSTRAP_PROMPT.md` | Example bootstrap prompt for AI-first target onboarding |
 | `examples/GREENFIELD_BRAINSTORM_PROMPT.md` | Example prompts for Pass 0 greenfield Product Discovery (3 input tiers) |
 | `BLUEPRINT_STATUS.yaml` | Sole source of truth for release version, layered readiness matrix, and next required work item |

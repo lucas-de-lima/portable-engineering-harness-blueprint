@@ -155,6 +155,11 @@
       "sha256": "181bcc76b5feacd6798d303ba29d49949ed00a3767f143c36b60473107218e46"
     },
     {
+      "path": "31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md",
+      "bytes": 3357,
+      "sha256": "1eb2dd4a275094abc5de3ad7eac95281f2af84a24b6e93fd3052811483fd03e2"
+    },
+    {
       "path": "AGENT_START_HERE.md",
       "bytes": 11493,
       "sha256": "578261e2724ed90fd9a29aad81b8df4ad5899f7605ca3d28c0bbe5f5e051da46"
@@ -167,7 +172,7 @@
     {
       "path": "BLUEPRINT_STATUS.yaml",
       "bytes": 1323,
-      "sha256": "cfc52a1c20ffae43cb48349a314b3fd30949969f100ea3487577a11e5344715b"
+      "sha256": "60630953d2ab08550fb9f2398b7582e75b0449ed90d11abc05072eb75fed8f4b"
     },
     {
       "path": "diagrams/architecture.mmd",
@@ -201,13 +206,13 @@
     },
     {
       "path": "MEMORY.md",
-      "bytes": 50890,
-      "sha256": "e126d0e4bfdbff966d9291dbc67c9aa01c866df1d92c64ea095695bf532aff93"
+      "bytes": 50850,
+      "sha256": "44c31d0abfdd35bd1f4f6a0642d9da869c5b2759222f92fa1a578d6d9770f029"
     },
     {
       "path": "README.md",
-      "bytes": 12788,
-      "sha256": "b2d2c48f9f6612bea7ef4d6fd59c4d85d543497b976350b290179990db9ffd18"
+      "bytes": 13091,
+      "sha256": "4aee1a8926de4881a1634ded41d2846b2c61abf6cd9b532a52b20f1acfad308a"
     },
     {
       "path": "references/INTEGRATION_NOTES.md",

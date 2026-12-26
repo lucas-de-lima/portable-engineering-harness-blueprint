@@ -11,10 +11,10 @@
 - Implemented `computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha` / `audited_diff_hash` staleness checks, and `TECH-DEBT.md` `low_debt_cap` enforcement in `src/adapters/local/verify-delivery-gate.mjs`.
 - Pending owner confirmation to release/propagate as `v1.4.0`.
 
-## Open checkpoint — 2026-12-25: Design-to-Code Visual Parity Loop (Future Vision)
+## Open checkpoint — 2026-12-25: Validate Design-to-Code Visual Parity Loop (Doc 31, `v1.5.0`) — **EXPERIMENTAL**
 
-- **Delivered part (v1.3.2):** Specialist-owned visual screenshot QA (`review-specialist` / `challenger-specialist` emit explicit visual findings; operator link is optional).
-- **Longer-term vision (still open):** Closed-loop visual fidelity capability where the operator supplies reference designs (Figma, Canva, AI-generated UI mockups, screenshots), and the frontend agent iteratively builds → captures Playwright screenshots → compares **rendered UI × reference design** → critiques differences → fixes until visual parity is achieved. Requires dedicated validation when scoped.
+- **Spec & protocol shipped (`v1.5.0`):** `31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md` + Section 8 of `CORE_PROTOCOL.md` (`.harness/design-refs/` accepting images and interactive `HTML` prototypes, hybrid visual diff evidence + `review-specialist` 4-layer critique, `max_visual_rounds: 3`, auto-derived mobile viewport unless operator defers).
+- **Internal validation note:** **Needs relentless live field testing** with both `HTML` prototypes and raster image mockups (`PNG`/`JPG`/`WebP`) before marking `live_verified`.
 
 ## Closed checkpoint — 2026-12-25: Propagate `v1.3.0` (Doc 30) — GMUD Triad, Audit Bundle & Visual E2E Gates
 
