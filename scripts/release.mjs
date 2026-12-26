@@ -110,9 +110,12 @@ if (dryRun) {
 }
 
 // 4. Commit, tag & push both repos
+const bpTag = `v${version}-blueprint`;
 run("git", ["add", "-A"], BLUEPRINT_ROOT);
 run("git", ["commit", "-m", `chore(release): ${message} (${version})`], BLUEPRINT_ROOT);
+run("git", ["tag", "-a", bpTag, "-m", `${bpTag} — ${message}`], BLUEPRINT_ROOT);
 run("git", ["push", "origin", "HEAD"], BLUEPRINT_ROOT);
+run("git", ["push", "origin", bpTag], BLUEPRINT_ROOT);
 
 const tag = `v${version}`;
 run("git", ["add", "-A"], HARNESS_ROOT);
