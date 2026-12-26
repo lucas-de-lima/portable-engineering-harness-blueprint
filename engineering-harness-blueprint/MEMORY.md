@@ -6,6 +6,23 @@
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 
+## Open checkpoint — 2026-12-26: Multi-Domain Adaptability & Context-Contemplative Harness (Beyond Software Engineering)
+
+- **Problem & field evidence (anonymized):**
+  - The Harness generated from this Blueprint is currently tightly coupled to traditional software engineering assumptions (code repositories, software architectures, TDD/build runners, software-centric product specs).
+  - **Game modding workshop (C# mods + creative/product workshop):** Because modding involves C#, the Harness partially recognized the code layer, **but collided completely on the product/domain layer** — failing to interpret the workshop as a product and even recommending **skipping onboarding altogether** so as "not to contaminate what already existed", instead of understanding the core essence ("cerne") of the workshop and adapting around it.
+  - **Terminal roguelike game (Go):** The Harness integrated reasonably well with the Go/terminal code structure, yet still showed noticeable friction with domain-specific semantics — showing that even code-adjacent niches expose rigidity.
+- **Unbounded target-domain spectrum (*ad infinitum*) to contemplate:**
+  1. **Low-code / No-code Management & Operations (e.g., ERP management):** Little or no source code; focused on operational workflows, rules, configurations, and governance.
+  2. **Real-Time Monitoring & Telemetry Operations:** Ingesting live logs, structured data streams, commands, and real-time histories of tools and machines.
+  3. **Creative / Editorial / Authoring Projects (e.g., book & series writing):** Operator shares raw imagination/essays; AI refines them into pages, chapters, and series (e.g., per-chapter folders with Markdown drafts, memory/refinement/review files) and generates visual illustrations for scenes — serving both beginner and veteran writers integrating AI into writing, revision, and content-creation workflows.
+  4. **Lightweight Operational & Notes Workspaces with MCPs/Automations:** Note-driven operations (ordering products, managing inventory, stocktaking, cash-register closing) connected to multiple MCP servers and automations, with zero traditional application code.
+- **Desired capability & design direction:**
+  1. **Contemplative, story-driven discovery:** Combine the operator's narrative/context with workspace inspection during Pass 0 / Pass 1 to understand the **essence of the project and its environment** before imposing structure — never refusing to onboard simply because a repo is not a standard software app.
+  2. **Adaptive 6-pillar & gate reinterpretation:** Define how each of the **6 pillars** (`product`, `architecture`, `engineering`, `security`, `backlog`, `development`) — plus onboarding artifacts and delivery/verification gates — adapts its mental model, vocabulary, artifacts, skills, and Definition of Done to the target domain (e.g., narrative bible/worldbuilding/continuity/editorial QA for a book; MCP/automation reliability & safety for an ops/notes workspace; telemetry/runbooks for monitoring; product+creative loop for a modding workshop).
+  3. **Domain profile classification:** Introduce an explicit domain adaptability contract (e.g., software engineering, hybrid creative/code, operations/monitoring, creative authoring, notes+MCP automation, or custom operator-defined domain) so non-code gates never block valid non-software work while preserving authority, evidence, safety, and quality discipline.
+- **Status:** OPEN (queued for next Blueprint design & specification wave).
+
 ## Closed checkpoint — 2026-12-25: Mechanical SHA-Locked Shift-Right Gate (`verify-delivery-gate.mjs`) — **implemented locally, pending release**
 
 - Implemented `computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha` / `audited_diff_hash` staleness checks, and `TECH-DEBT.md` `low_debt_cap` enforcement in `src/adapters/local/verify-delivery-gate.mjs`.
