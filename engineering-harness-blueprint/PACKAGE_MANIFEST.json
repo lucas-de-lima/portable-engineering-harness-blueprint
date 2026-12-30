@@ -160,6 +160,11 @@
             "sha256": "33acc96eb2ceb3104ed16659932ef05fea62499cabc532d4dbd289b9403de0ac"
         },
         {
+            "path": "33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md",
+            "bytes": 9042,
+            "sha256": "be2b3e67f24e2cbfc887786f72ab758a2d7f05898224f618381b6fdce465882f"
+        },
+        {
             "path": "AGENTS.md",
             "bytes": 7115,
             "sha256": "ebd55ca8cfe63ca03288ceb0dd1a14a0a55a27882f098aafc946001e1ec37033"
@@ -171,23 +176,23 @@
         },
         {
             "path": "BLUEPRINT_STATUS.yaml",
-            "bytes": 1276,
-            "sha256": "91455e4df1e08d0583ea2d15edc5b229bac7b5609fff24ed20170b34745c49df"
+            "bytes": 1297,
+            "sha256": "4bf765a1d263a7fcedb0fcd0e8321bdc19bdcc013e3e28dd0f06e217281f35ab"
         },
         {
             "path": "LOG.md",
-            "bytes": 39817,
-            "sha256": "bd04f4fbebe10e59a8bbd587de777a545aafe0b9db0f6a5a0a01fb1a31cf2806"
+            "bytes": 42052,
+            "sha256": "f4f08c6470b927171e2e8fbc5a6483808a30d954e2271817f53f3c5f6b098076"
         },
         {
             "path": "MEMORY.md",
-            "bytes": 54372,
-            "sha256": "133bce088f59a1789a35f7389614588e800fa5bab6acfd4f44dbea94299c4e00"
+            "bytes": 56055,
+            "sha256": "361de1e87f9f926150578d9771fe489a6f62230bf3c423a759bfbf52d06b27a8"
         },
         {
             "path": "README.md",
-            "bytes": 13091,
-            "sha256": "4aee1a8926de4881a1634ded41d2846b2c61abf6cd9b532a52b20f1acfad308a"
+            "bytes": 13706,
+            "sha256": "b7ea25ba4e8e6a5779a4e8e9da0d233b9f6c9ac9fb788786ae1469e84c0b999e"
         },
         {
             "path": "diagrams/architecture.mmd",
@@ -206,8 +211,8 @@
         },
         {
             "path": "examples/AI_FIRST_BOOTSTRAP_PROMPT.md",
-            "bytes": 3955,
-            "sha256": "f56849ed045320285cd431a94d1bf982474cf8bee6bcfcbe1e614ee58ba2c709"
+            "bytes": 2886,
+            "sha256": "1b2ec0603d93cfb6d67267ef383b7e572a511a7b36b2f3e232eb7679b69e3c94"
         },
         {
             "path": "examples/GREENFIELD_BRAINSTORM_PROMPT.md",

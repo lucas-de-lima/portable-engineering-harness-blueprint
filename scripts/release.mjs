@@ -1,21 +1,20 @@
 #!/usr/bin/env node
 /**
- * Unified Release & Global Availability Gate (zero dependencies).
+ * Unified Release & Global Availability Gate (v1.6.0, zero dependencies).
  *
- * Automates:
- *   1. Bumps BLUEPRINT_STATUS.yaml (release_version + executable_harness_latest_verified)
- *      and portable-engineering-harness/VERSION
- *   2. Recomputes engineering-harness-blueprint/PACKAGE_MANIFEST.json (bytes + SHA-256)
- *   3. Runs node scripts/verify-all.mjs (fail-closed)
- *   4. Commits & pushes both repos, creates & pushes tag v<version> on Harness
- *   5. Verifies the GitHub Release API (/releases/latest) serves v<version> globally
+ * Improvements over v1.5:
+ *   1. Pre-validates `CHANGELOG.md` entry for `<version>` BEFORE mutating any files.
+ *   2. Non-destructive `--dry-run` (restores original file contents cleanly after verification).
+ *   3. Delegates `PACKAGE_MANIFEST.json` refresh to `verify-blueprint.mjs --fix` (4-space JSON,
+ *      covering ALL changed Blueprint files instead of only `BLUEPRINT_STATUS.yaml`).
+ *   4. Global verification confirms that GitHub Releases `/releases/latest` serves `v<version>`
+ *      AND has uploaded both `harness-bundle-v<version>.tar.gz` and `SHA256SUMS.txt` assets!
  *
  * Usage:
  *   node scripts/release.mjs <version> [--dry-run] [--message "release summary"]
  */
 
 import { spawnSync } from "node:child_process";
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,7 +33,16 @@ const msgIdx = args.indexOf("--message");
 const message = msgIdx !== -1 && args[msgIdx + 1] ? args[msgIdx + 1] : `release v${version}`;
 
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error("Usage: node scripts/release.mjs <X.Y.Z> [--dry-run] [--message \"summary\"]");
+  console.error('Usage: node scripts/release.mjs <X.Y.Z> [--dry-run] [--message "summary"]');
+  process.exit(1);
+}
+
+// 0. Pre-flight check: CHANGELOG.md must already document <version>
+const changelogPath = path.join(HARNESS_ROOT, "CHANGELOG.md");
+const changelogText = fs.existsSync(changelogPath) ? fs.readFileSync(changelogPath, "utf8") : "";
+const escapedVer = version.replace(/\./g, "\\.");
+if (!new RegExp(`^##\\s+\\[${escapedVer}\\]`, "m").test(changelogText)) {
+  console.error(`[RELEASE PREFLIGHT FAIL] ${changelogPath} is missing '## [${version}]' section. Add release notes first.`);
   process.exit(1);
 }
 
@@ -42,74 +50,86 @@ function run(cmd, cmdArgs, cwd = BLUEPRINT_ROOT) {
   console.log(`> (${path.basename(cwd)}) ${cmd} ${cmdArgs.join(" ")}`);
   const res = spawnSync(cmd, cmdArgs, { cwd, stdio: "inherit" });
   if (res.status !== 0) {
-    console.error(`[RELEASE FAIL] Command failed (exit=${res.status ?? 1}): ${cmd} ${cmdArgs.join(" ")}`);
-    process.exit(res.status || 1);
+    throw new Error(`Command failed (exit=${res.status ?? 1}): ${cmd} ${cmdArgs.join(" ")}`);
   }
-}
-
-function updateManifest(files) {
-  const mPath = path.join(BP_DIR, "PACKAGE_MANIFEST.json");
-  const m = JSON.parse(fs.readFileSync(mPath, "utf8"));
-  for (const rel of files) {
-    const buf = fs.readFileSync(path.join(BP_DIR, rel));
-    const sha = crypto.createHash("sha256").update(buf).digest("hex");
-    const entry = m.files.find((x) => x.path === rel);
-    if (entry) {
-      entry.bytes = buf.length;
-      entry.sha256 = sha;
-    } else {
-      m.files.push({ path: rel, bytes: buf.length, sha256: sha });
-    }
-  }
-  m.files.sort((a, b) => a.path.localeCompare(b.path));
-  fs.writeFileSync(mPath, JSON.stringify(m, null, 2) + "\n", "utf8");
 }
 
 async function verifyGlobalRelease(expectedTag) {
-  const maxAttempts = 12;
+  const expectedBundle = `harness-bundle-${expectedTag}.tar.gz`;
+  const maxAttempts = 24; // up to ~2 minutes for GitHub Actions ubuntu-latest bundle build + upload
+  const headers = { "User-Agent": "portable-engineering-harness-release-check" };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+
   for (let i = 1; i <= maxAttempts; i++) {
-    const res = await fetch(GH_RELEASES_LATEST, {
-      headers: { "User-Agent": "portable-engineering-harness-release-check" },
-    });
+    const res = await fetch(GH_RELEASES_LATEST, { headers });
     if (res.ok) {
       const data = await res.json();
       if (data.tag_name === expectedTag) {
-        console.log(`[GLOBAL VERIFY PASS] GitHub Releases latest is ${data.tag_name} (${data.html_url})`);
-        return;
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const bundle = assets.find((a) => a.name === expectedBundle && a.state === "uploaded" && a.size > 0);
+        const sums = assets.find((a) => a.name === "SHA256SUMS.txt" && a.state === "uploaded" && a.size > 0);
+        if (bundle && sums) {
+          console.log(
+            `[GLOBAL VERIFY PASS] GitHub Releases latest is ${data.tag_name} with assets '${bundle.name}' (${bundle.size}B) + 'SHA256SUMS.txt' (${data.html_url})`
+          );
+          return;
+        }
+        console.log(
+          `[WAIT ${i}/${maxAttempts}] Tag ${data.tag_name} is live, waiting for '${expectedBundle}' + 'SHA256SUMS.txt' assets...`
+        );
+      } else {
+        console.log(`[WAIT ${i}/${maxAttempts}] latest is ${data.tag_name}, waiting for ${expectedTag}...`);
       }
-      console.log(`[WAIT ${i}/${maxAttempts}] latest is ${data.tag_name}, waiting for ${expectedTag}...`);
     } else {
       console.log(`[WAIT ${i}/${maxAttempts}] GitHub API HTTP ${res.status}, retrying...`);
     }
     await new Promise((r) => setTimeout(r, 5000));
   }
-  console.error(`[RELEASE FAIL] GitHub Releases /latest did not report ${expectedTag} in time.`);
+  console.error(`[RELEASE FAIL] GitHub Releases /latest did not serve ${expectedTag} + ${expectedBundle} in time.`);
   process.exit(1);
 }
 
-// 1. Bump SSOT versions
 const statusPath = path.join(BP_DIR, "BLUEPRINT_STATUS.yaml");
-let statusText = fs.readFileSync(statusPath, "utf8");
-statusText = statusText
-  .replace(/release_version:\s*"[^"]+"/, `release_version: "${version}-blueprint"`)
-  .replace(/executable_harness_latest_verified:\s*"[^"]+"/, `executable_harness_latest_verified: "${version}"`)
-  .replace(/status_updated_at:\s*"[^"]+"/, `status_updated_at: "${new Date().toISOString()}"`);
-fs.writeFileSync(statusPath, statusText, "utf8");
+const manifestPath = path.join(BP_DIR, "PACKAGE_MANIFEST.json");
+const versionPath = path.join(HARNESS_ROOT, "VERSION");
 
-fs.writeFileSync(path.join(HARNESS_ROOT, "VERSION"), `${version}\n`, "utf8");
+const origStatus = fs.readFileSync(statusPath, "utf8");
+const origManifest = fs.readFileSync(manifestPath, "utf8");
+const origVersion = fs.readFileSync(versionPath, "utf8");
 
-// 2. Refresh PACKAGE_MANIFEST.json
-updateManifest(["BLUEPRINT_STATUS.yaml"]);
+try {
+  // 1. Bump SSOT versions
+  const updatedStatus = origStatus
+    .replace(/release_version:\s*"[^"]+"/, `release_version: "${version}-blueprint"`)
+    .replace(/executable_harness_latest_verified:\s*"[^"]+"/, `executable_harness_latest_verified: "${version}"`)
+    .replace(/status_updated_at:\s*"[^"]+"/, `status_updated_at: "${new Date().toISOString()}"`);
+  fs.writeFileSync(statusPath, updatedStatus, "utf8");
+  fs.writeFileSync(versionPath, `${version}\n`, "utf8");
 
-// 3. Mandatory fail-closed verification
-run(process.execPath, [path.join(BLUEPRINT_ROOT, "scripts", "verify-all.mjs")], BLUEPRINT_ROOT);
+  // 2. Refresh full PACKAGE_MANIFEST.json with canonical 4-space formatting
+  run(process.execPath, [path.join(BLUEPRINT_ROOT, "scripts", "verify-blueprint.mjs"), "--fix"], BLUEPRINT_ROOT);
 
-if (dryRun) {
-  console.log(`[DRY-RUN PASS] Version ${version} bumped and verified locally. Skipping commit/push/tag.`);
-  process.exit(0);
+  // 3. Mandatory fail-closed verification
+  run(process.execPath, [path.join(BLUEPRINT_ROOT, "scripts", "verify-all.mjs")], BLUEPRINT_ROOT);
+
+  if (dryRun) {
+    fs.writeFileSync(statusPath, origStatus, "utf8");
+    fs.writeFileSync(manifestPath, origManifest, "utf8");
+    fs.writeFileSync(versionPath, origVersion, "utf8");
+    console.log(`[DRY-RUN PASS] Version ${version} verified end-to-end and working tree restored cleanly.`);
+    process.exit(0);
+  }
+} catch (err) {
+  if (dryRun) {
+    fs.writeFileSync(statusPath, origStatus, "utf8");
+    fs.writeFileSync(manifestPath, origManifest, "utf8");
+    fs.writeFileSync(versionPath, origVersion, "utf8");
+  }
+  console.error(`[RELEASE FAIL] ${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
 }
 
-// 4. Commit, tag & push both repos
+// 4. Commit, tag & push both repos (never using --no-verify!)
 const bpTag = `v${version}-blueprint`;
 run("git", ["add", "-A"], BLUEPRINT_ROOT);
 run("git", ["commit", "-m", `chore(release): ${message} (${version})`], BLUEPRINT_ROOT);
@@ -124,5 +144,5 @@ run("git", ["tag", "-a", tag, "-m", `${tag} — ${message}`], HARNESS_ROOT);
 run("git", ["push", "origin", "HEAD"], HARNESS_ROOT);
 run("git", ["push", "origin", tag], HARNESS_ROOT);
 
-// 5. Verify global availability via GitHub Releases API
+// 5. Verify global availability + packaged bundle asset via GitHub Releases API
 await verifyGlobalRelease(tag);

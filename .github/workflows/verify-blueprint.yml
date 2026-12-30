@@ -1,4 +1,4 @@
-name: Verify Blueprint Integrity & Hygiene
+name: Verify Blueprint Integrity & Unit Suite
 
 on:
   push:
@@ -10,9 +10,23 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Blueprint repository
+        uses: actions/checkout@v4
+        with:
+          path: portable-engineering-harness-blueprint
+
+      - name: Checkout executable Harness repository
+        uses: actions/checkout@v4
+        with:
+          repository: lucas-de-lima/portable-engineering-harness
+          path: portable-engineering-harness
+
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - name: Run deterministic blueprint verifier
-        run: node scripts/verify-blueprint.mjs
+          node-version: "22"
+
+      - name: Run Blueprint integrity, hygiene & unit tests
+        working-directory: portable-engineering-harness-blueprint
+        run: |
+          node scripts/verify-blueprint.mjs
+          node --test scripts/test-blueprint-unit.mjs

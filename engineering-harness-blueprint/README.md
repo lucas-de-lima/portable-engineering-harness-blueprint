@@ -19,9 +19,9 @@
 11. Read [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml), [`23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md`](23_IDENTIDADE_DO_WORKSPACE_E_MODOS_DE_TRABALHO.md), and [`24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md`](24_PLANO_MESTRE_DE_CONSTRUCAO_DO_HARNESS.md) to determine whether work is on the Harness itself and which task comes next.
 12. For autonomous testing of an existing target, use [`25_VALIDACAO_AUTONOMA_DE_PROJETOS.md`](25_VALIDACAO_AUTONOMA_DE_PROJETOS.md).
 13. For the **6th Pillar (Cyber Security, Open-Source Supply Chain & Execution Plan)**, read [`26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md`](26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md).
-14. For **Hardening, Git/GMUD Release Governance, Shift-Right Severity Policy, Self-Update (`upstream/` vs. `overrides/`), Tiers `T0`/`T1`/`T2`, Multi-Dev & `v0.7.0`→`v1.0.0` Evolution**, read [`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`](27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md).
+14. For **Hardening, Local Runtime/Vertical Slices, GMUD Triad, Visual Parity, Orchestrator Hard-Lock, Packaged Release Bundles (`harness-bundle-vX.Y.Z.tar.gz`), Configurable `versioning.mode`, and `test-specialist`/`qa-specialist` Activation**, read [`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`](27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md) through [`33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md`](33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md).
 
-**Precedence:** always consult [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml) for current state. Where earlier documents (`01`–`24`) conflict with newer operational specifications (`25`–`27`), the newer specifications govern.
+**Precedence:** always consult [`BLUEPRINT_STATUS.yaml`](BLUEPRINT_STATUS.yaml) for current state. Where earlier documents (`01`–`24`) conflict with newer operational specifications (`25`–`33`), the newer specifications govern.
 
 ## What this blueprint specifies
 
@@ -89,6 +89,7 @@ The system combines these capability areas:
 | `29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md` | Frontend, UI/UX, Accessibility (WCAG 2.2 AA), SEO, E2E (`ui-demo` mandatory) & Vertical Slices (`v1.2.0`) |
 | `30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md` | GMUD Triad (*Grill Me with Docs*), Mandatory Audit Bundle, real-layer status taxonomy, open `TECH-DEBT.md` count, mandatory E2E specialist delegation & screenshot/anti-mojibake gates (`v1.3.0`) |
 | `31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md` | Design-to-Code Visual Parity Loop (`v1.5.0`, **experimental / pending live validation**): `.harness/design-refs/` (images + HTML prototypes), hybrid visual diff + `review-specialist` critique, `max_visual_rounds: 3`, and auto-derived mobile viewport rule |
+| `33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md` | Orchestrator Hard-Lock (`harness-delegate.mjs` Leases, surface skill filtering & SHA-256 Subagent Receipts, root `AGENTS.md` kernel, Git hooks, native least-privilege IDE subagents), self-contained `harness-bundle-vX.Y.Z.tar.gz` release assets, configurable `versioning.mode`, and formal `test-specialist` + `qa-specialist` activation (`v1.6.0`) |
 | `examples/AI_FIRST_BOOTSTRAP_PROMPT.md` | Example bootstrap prompt for AI-first target onboarding |
 | `examples/GREENFIELD_BRAINSTORM_PROMPT.md` | Example prompts for Pass 0 greenfield Product Discovery (3 input tiers) |
 | `BLUEPRINT_STATUS.yaml` | Sole source of truth for release version, layered readiness matrix, and next required work item |

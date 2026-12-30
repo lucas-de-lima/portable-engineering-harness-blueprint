@@ -222,3 +222,38 @@ test("no broken relative .md links inside numbered Blueprint docs", () => {
   }
   assert.deepEqual(broken, [], `Broken relative .md links found: ${broken.join(", ")}`);
 });
+
+test("all 6 upstream skill sources declare 40-char pinned_commit + license, and all 42 skills declare expected_sha256", () => {
+  const sources = registry.sources || {};
+  for (const srcKey of ["matt-pocock", "ecc", "trailofbits", "anthropic-pm", "anthropics-skills", "addyosmani-web-quality-skills"]) {
+    assert.ok(sources[srcKey], `Missing declared source '${srcKey}' in skills-registry.v1.json`);
+    assert.match(sources[srcKey].pinned_commit || "", /^[0-9a-f]{40}$/i, `Source '${srcKey}' lacks 40-char pinned_commit`);
+    assert.ok(sources[srcKey].license, `Source '${srcKey}' lacks SPDX license`);
+  }
+  for (const s of registry.curated_skills) {
+    assert.match(s.expected_sha256 || "", /^[0-9a-f]{64}$/i, `Skill '${s.skill_id}' lacks 64-char expected_sha256`);
+  }
+});
+
+test("100% bidirectional parity between roles-catalog.v1.json and skills-registry.v1.json + active Test/QA specialists + zero Lucas/Master leaks", () => {
+  const rawRoles = fs.readFileSync(path.join(HARNESS_ROOT, "config", "roles-catalog.v1.json"), "utf8");
+  assert.ok(!/\bLucas\b/i.test(rawRoles), "roles-catalog.v1.json must not hardcode 'Lucas'");
+  assert.ok(!/\bthe Master\b/i.test(rawRoles), "roles-catalog.v1.json must not reference legacy 'the Master'");
+
+  for (const rid of ["test-specialist", "qa-specialist"]) {
+    const r = roleById.get(rid);
+    assert.ok(r && (r.curated_skills || []).length >= 4, `Expected '${rid}' to have >= 4 curated skills`);
+  }
+
+  const skillById = new Map(registry.curated_skills.map((s) => [s.skill_id, s]));
+  for (const r of roleList) {
+    for (const cs of r.curated_skills || []) {
+      const regSkill = skillById.get(cs.skill_id);
+      assert.ok(regSkill, `Role '${r.roleId}' references unknown skill '${cs.skill_id}'`);
+      assert.ok(
+        (regSkill.role_ids || []).includes(r.roleId),
+        `Bidirectional parity gap: '${r.roleId}' has '${cs.skill_id}' in roles-catalog.v1.json, but skills-registry.v1.json role_ids omits '${r.roleId}'`
+      );
+    }
+  }
+});

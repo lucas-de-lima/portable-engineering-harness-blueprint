@@ -1,0 +1,6 @@
+# Local targets registry (stored in ~/.harness/targets.json; never commit host paths)
+.harness-targets.json
+.harness-local/
+dist/
+*.tar.gz
+*.tgz

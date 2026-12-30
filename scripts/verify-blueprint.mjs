@@ -1,9 +1,16 @@
 #!/usr/bin/env node
 /**
- * Deterministic Blueprint Integrity & Hygiene Verifier (zero dependencies).
+ * Deterministic Blueprint & Harness Integrity & Privacy Verifier (v1.6.0, zero dependencies).
+ *
+ * Improvements over v1.5:
+ *   1. Zero plaintext private project names in public source code — matches lowercase
+ *      tokens/slugs against SHA-256 digests so private identifiers are never exposed!
+ *   2. Scans `engineering-harness-blueprint/`, Blueprint root files (`AGENTS.md`, `README.md`,
+ *      `scripts/*.mjs`), AND public files in sibling `portable-engineering-harness` (when present).
+ *   3. Validates `PACKAGE_MANIFEST.json` completeness/SHA-256 and `BLUEPRINT_STATUS.yaml` consistency.
  *
  * Usage:
- *   node scripts/verify-blueprint.mjs         # strict check (CI / pre-commit)
+ *   node scripts/verify-blueprint.mjs         # strict check (CI / pre-commit / pre-push)
  *   node scripts/verify-blueprint.mjs --fix   # sync PACKAGE_MANIFEST.json then verify
  */
 
@@ -16,18 +23,24 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 const PKG_ROOT = path.join(REPO_ROOT, "engineering-harness-blueprint");
+const HARNESS_ROOT = path.resolve(REPO_ROOT, "..", "portable-engineering-harness");
 const MANIFEST_PATH = path.join(PKG_ROOT, "PACKAGE_MANIFEST.json");
 const STATUS_PATH = path.join(PKG_ROOT, "BLUEPRINT_STATUS.yaml");
 
 const FIX_MODE = process.argv.includes("--fix");
 
-const FORBIDDEN_PRIVATE_PATTERNS = [
-  { label: "private target 'gatekeeper'", regex: /\bgatekeeper\b/i },
-  { label: "private project 'ValAgentBridge'", regex: /\bValAgentBridge\b/i },
-  { label: "private project 'valheim'", regex: /mods-valheim-oficina/i },
-  { label: "private target 'quorum-assembleias'", regex: /quorum-assembleias/i },
-  { label: "private target 'projeto-dilema'", regex: /projeto-dilema-assambleia/i },
-  { label: "machine-specific host path 'M:\\Projetos\\'", regex: /[A-Z]:\\+Projetos\\/i },
+// SHA-256 digests of forbidden private project identifiers (never store plaintext names in public Git!)
+const FORBIDDEN_TOKEN_SHA256 = new Set([
+  "9ce00b27299cbd844c8a86508251fcdde9d040b9b1681ffd088580d489510628",
+  "929c56663d2621301ca0d80abb0642bc2eb4ff44bbda5c8181ee0d0aa9571906",
+  "f755cb021dc77fab70a9bbe5bcd1096e679826ef09e6bfc43305b956738e706b",
+  "403c623d79d6a30e392066d054c269112c61a868eb9937874b8d9d8288d710dc",
+  "4205bb1bc0c208928aeb8d14382ecdd58e7b729c071f8c8a69eec79d6bc8a775",
+]);
+
+const FORBIDDEN_PATH_PATTERNS = [
+  { label: "machine-specific Windows workspace path", regex: /[A-Z]:\\+Projetos\\/i },
+  { label: "machine-specific Windows user profile path", regex: /[A-Z]:\\+Users\\+[A-Za-z0-9._-]+\\+/i },
 ];
 
 const ENTRYPOINT_FILES = [
@@ -40,7 +53,9 @@ const ENTRYPOINT_FILES = [
 function walkFiles(dir, baseDir = dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".harness-local" || entry.name === "dist") {
+      continue;
+    }
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...walkFiles(full, baseDir));
@@ -62,6 +77,10 @@ function sha256File(filePath) {
   };
 }
 
+function sha256Token(str) {
+  return crypto.createHash("sha256").update(str.toLowerCase(), "utf8").digest("hex");
+}
+
 function readJsonNoBom(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, ""));
 }
@@ -78,11 +97,44 @@ function syncManifest() {
   console.log(`[FIX] Synchronized PACKAGE_MANIFEST.json (${manifest.files.length} files).`);
 }
 
+function scanFileHygiene(fullPath, displayLabel, errors, { skipRegexLiterals = false } = {}) {
+  const lines = fs.readFileSync(fullPath, "utf8").split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    if (!(skipRegexLiterals && line.includes("regex:"))) {
+      for (const rule of FORBIDDEN_PATH_PATTERNS) {
+        if (rule.regex.test(line)) {
+          errors.push(`[HYGIENE] ${displayLabel}:${idx + 1} contains ${rule.label}`);
+        }
+      }
+    }
+    const tokens = line.match(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/g) || [];
+    for (const tok of tokens) {
+      if (tok.length < 6) continue;
+      if (FORBIDDEN_TOKEN_SHA256.has(sha256Token(tok))) {
+        errors.push(`[HYGIENE] ${displayLabel}:${idx + 1} contains forbidden private project identifier`);
+      }
+      // Also check bare alphanumeric words split on hyphens
+      if (tok.includes("-")) {
+        for (const sub of tok.split("-")) {
+          if (sub.length >= 8 && FORBIDDEN_TOKEN_SHA256.has(sha256Token(sub))) {
+            errors.push(`[HYGIENE] ${displayLabel}:${idx + 1} contains forbidden private project sub-token`);
+          }
+        }
+      }
+    }
+  });
+}
+
 function main() {
   const errors = [];
 
   if (FIX_MODE) {
     syncManifest();
+  }
+
+  // 0. Ensure repo-local .harness-targets.json is never present inside Blueprint root
+  if (fs.existsSync(path.join(REPO_ROOT, ".harness-targets.json"))) {
+    errors.push("[HYGIENE] Repo-local .harness-targets.json found in Blueprint root; move to ~/.harness/targets.json.");
   }
 
   // 1. Verify PACKAGE_MANIFEST.json completeness & hashes
@@ -125,17 +177,37 @@ function main() {
     }
   }
 
-  // 3. Verify upstream privacy / cleanliness (no private target names or host paths)
+  // 3. Verify upstream privacy / cleanliness across Blueprint package, Blueprint root, and Harness repo
   for (const rel of diskFiles) {
     if (!/\.(md|yaml|yml|json|mmd)$/i.test(rel)) continue;
-    const lines = fs.readFileSync(path.join(PKG_ROOT, rel), "utf8").split(/\r?\n/);
-    lines.forEach((line, idx) => {
-      for (const rule of FORBIDDEN_PRIVATE_PATTERNS) {
-        if (rule.regex.test(line)) {
-          errors.push(`[HYGIENE] ${rel}:${idx + 1} contains ${rule.label}`);
-        }
-      }
-    });
+    scanFileHygiene(path.join(PKG_ROOT, rel), `blueprint/${rel}`, errors);
+  }
+  for (const rootRel of ["AGENTS.md", "README.md", ".gitignore"]) {
+    const p = path.join(REPO_ROOT, rootRel);
+    if (fs.existsSync(p)) scanFileHygiene(p, rootRel, errors);
+  }
+  for (const scriptFile of fs.readdirSync(path.join(REPO_ROOT, "scripts")).filter((f) => f.endsWith(".mjs"))) {
+    scanFileHygiene(
+      path.join(REPO_ROOT, "scripts", scriptFile),
+      `scripts/${scriptFile}`,
+      errors,
+      { skipRegexLiterals: scriptFile === "verify-blueprint.mjs" }
+    );
+  }
+  if (fs.existsSync(HARNESS_ROOT)) {
+    for (const hRel of [
+      "README.md",
+      "AGENTS.md",
+      "MEMORY.md",
+      "CHANGELOG.md",
+      "harness-build.yaml",
+      "config/providers.v1.json",
+      "config/roles-catalog.v1.json",
+      "config/skills-registry.v1.json",
+    ]) {
+      const hp = path.join(HARNESS_ROOT, hRel);
+      if (fs.existsSync(hp)) scanFileHygiene(hp, `harness/${hRel}`, errors);
+    }
   }
 
   if (errors.length > 0) {
@@ -147,7 +219,7 @@ function main() {
   }
 
   console.log(
-    `[PASS] Blueprint verified: ${manifest.files.length} manifest files valid, status consistent, 0 hygiene leaks.`
+    `[PASS] Blueprint & Harness hygiene verified: ${manifest.files.length} manifest files valid, status consistent, 0 privacy leaks.`
   );
 }
 

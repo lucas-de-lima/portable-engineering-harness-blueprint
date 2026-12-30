@@ -54,6 +54,11 @@ engineering-harness-blueprint/
   25_VALIDACAO_AUTONOMA_DE_PROJETOS.md
   26_CYBER_SECURITY_PILLAR_AND_EXECUTION_PLAN.md
   27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md
+  28_LOCAL_RUNTIME_E2E_AND_OPERATOR_HANDOFF.md
+  29_FRONTEND_UI_UX_A11Y_SEO_AND_VERTICAL_SLICES.md
+  30_GMUD_TRIAD_AUDIT_BUNDLE_AND_VISUAL_E2E_GATES.md
+  31_DESIGN_TO_CODE_VISUAL_PARITY_LOOP.md
+  33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md
   AGENTS.md
   AGENT_START_HERE.md
   BLUEPRINT_STATUS.yaml
@@ -81,9 +86,11 @@ For implementation or maintenance work:
    for the 6th Pillar (`security-specialist`), open-source supply-chain governance,
    and pre-Backlog Retro-Trigger.
 7. Consult [`27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md`](engineering-harness-blueprint/27_HARDENING_GOVERNANCE_AND_EVOLUTION_v0_7_TO_v1_0.md)
-   for Git/GMUD cherry-pick governance, Shift-Right severity remediation, Self-Update
-   (`upstream/` vs. project overrides), deterministic gates, complexity tiers
-   (`T0`/`T1`/`T2`), multi-dev readiness, and the `v0.7.0`→`v1.0.0` evolution plan.
+   through [`33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md`](engineering-harness-blueprint/33_ORCHESTRATOR_HARD_LOCK_RELEASE_BUNDLE_AND_GOVERNANCE_v1_6.md)
+   for Orchestrator Hard-Lock (`harness-delegate.mjs` Leases & Subagent Receipts), packaged
+   self-contained release bundles (`harness-bundle-vX.Y.Z.tar.gz`), configurable `versioning.mode`,
+   activated `test-specialist` / `qa-specialist`, Local Runtime/Vertical Slices/GMUD Triad,
+   and feature-flagged experimental Visual Parity.
 
 ## Core invariants
 

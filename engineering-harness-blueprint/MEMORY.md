@@ -6,6 +6,12 @@
 - Product state: see `BLUEPRINT_STATUS.yaml` as the sole source of truth (do not duplicate version or completion status here); executable source repository is the separate `harness_source` repo (`portable-engineering-harness`).
 - Current request: maintain canonical Blueprint specifications and enforce deterministic package integrity via `node scripts/verify-blueprint.mjs`.
 
+## Closed checkpoint — 2026-12-30: `v1.6.0` — Orchestrator Hard-Lock, Packaged Release Bundle, Configurable Versioning & Test/QA Activation (Doc 33)
+
+- **Packaged Global Release Asset (`harness-bundle-vX.Y.Z.tar.gz` + `SHA256SUMS.txt`):** Pinned all 6 upstream skill repositories by exact 40-char `pinned_commit` SHA and normalized-LF `expected_sha256` across all 42 curated `SKILL.md` files, added static `scanSkillSafety`, bundled `.harness/skills/NOTICE.md` + `providers.snapshot.json` + `schemas/v2/`, and updated `.github/workflows/release.yml`, `harness-update.mjs`, and `scripts/release.mjs` so global updates install all 42 skills atomically without local clones.
+- **Orchestrator Hard-Lock (`harness-delegate.mjs`, `verify-delivery-gate.mjs` v2, `harness-install-hooks.mjs`, `verify-onboarding-gate.mjs`, `harness-doctor.mjs`, `sync-ide-wrappers.mjs` v2):** Pinned compaction-proof Orchestrator Kernel + Turn-0 Intent Triage Matrix in root `AGENTS.md`; added 1-command surface/phase-filtered briefs, Leases, physical `read_only` & `test-specialist` scope locks, SHA-256 Subagent Receipts, managed Git hooks, and native least-privilege IDE subagents/skills.
+- **Configurable `versioning.mode` & Activated `test-specialist` / `qa-specialist`:** Added `feature_pr`, `homolog_stage`, `enterprise_gmud_cherrypick`, and `single_branch_snapshot` in `verify-git-gate.mjs` + `migrate-manifest.mjs`, formalized independent TDD `Red` (`test-specialist`) and independent AC/E2E QA (`qa-specialist`), moved local target registry to `~/.harness/targets.json`, and replaced plaintext private token checks in `verify-blueprint.mjs` with SHA-256 digests.
+
 ## Open checkpoint — 2026-12-26: Multi-Domain Adaptability & Context-Contemplative Harness (Beyond Software Engineering)
 
 - **Problem & field evidence (anonymized):**
@@ -23,7 +29,7 @@
   3. **Domain profile classification:** Introduce an explicit domain adaptability contract (e.g., software engineering, hybrid creative/code, operations/monitoring, creative authoring, notes+MCP automation, or custom operator-defined domain) so non-code gates never block valid non-software work while preserving authority, evidence, safety, and quality discipline.
 - **Status:** OPEN (queued for next Blueprint design & specification wave).
 
-## Closed checkpoint — 2026-12-25: Mechanical SHA-Locked Shift-Right Gate (`verify-delivery-gate.mjs`) — **implemented locally, pending release**
+## Closed checkpoint — 2026-12-25: Mechanical SHA-Locked Shift-Right Gate (`verify-delivery-gate.mjs`) — **shipped in `v1.4.0` and hardened with Subagent Receipts in `v1.6.0`**
 
 - Implemented `computeGitHeadSha`, `computeWorkingTreeDiffHash`, `--strict-sha`, `audited_head_sha` / `audited_diff_hash` staleness checks, and `TECH-DEBT.md` `low_debt_cap` enforcement in `src/adapters/local/verify-delivery-gate.mjs`.
 - Pending owner confirmation to release/propagate as `v1.4.0`.
